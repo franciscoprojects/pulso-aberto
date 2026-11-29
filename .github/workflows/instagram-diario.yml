@@ -61,6 +61,17 @@ jobs:
           git commit -qm "ensaio: ${{ steps.ronda.outputs.pacote }}"
           git push -f origin ensaio-instagram
           git checkout -q --force main 2>/dev/null || true
+      - name: Verificar páginas obrigatórias da Fase A no ar
+        id: site
+        if: steps.ronda.outputs.pacote != ''
+        run: |
+          set -eu
+          OK=true
+          for p in $(python3 -c 'import json;print(" ".join(json.load(open("jobs/instagram/auto.json"))["paginas_obrigatorias"]))'); do
+            c=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE$p" || echo 000); echo "$p -> $c"
+            [ "$c" = 200 ] || OK=false
+          done
+          echo "ok=$OK" >> "$GITHUB_OUTPUT"
       - name: Decidir se publica
         id: decidir
         if: steps.ronda.outputs.pacote != ''
@@ -69,12 +80,15 @@ jobs:
         run: |
           set -eu
           ATIVO=$(python3 -c 'import json;print(str(json.load(open("jobs/instagram/auto.json"))["ativo"]).lower())')
-          if [ "$ATIVO" = true ] || [ "$PUBLICAR" = true ]; then echo "publicar=true" >> "$GITHUB_OUTPUT"; else echo "publicar=false" >> "$GITHUB_OUTPUT"; echo "ENSAIO: auto.json inativo, não publica."; fi
-      - name: Verificar site e páginas legais no ar
-        if: steps.decidir.outputs.publicar == 'true'
-        run: |
-          set -eu
-          for p in / /sobre/ /privacidade/ /metodologia/ /contacto/; do c=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE$p"); echo "$p -> $c"; [ "$c" = 200 ] || { echo "site/página legal indisponível: não publica"; exit 1; }; done
+          OK="${{ steps.site.outputs.ok }}"
+          if [ "$PUBLICAR" = true ] || [ "$ATIVO" = true ] || [ "$ATIVO" = auto ]; then
+            if [ "$ATIVO" = auto ] && [ "$PUBLICAR" != true ]; then
+              if [ "$OK" = true ]; then echo "publicar=true" >> "$GITHUB_OUTPUT"; else echo "publicar=false" >> "$GITHUB_OUTPUT"; echo "AUTO em espera: faltam páginas obrigatórias da Fase A. Não publica."; fi
+            else
+              [ "$OK" = true ] || { echo "página obrigatória indisponível: não publica"; exit 1; }
+              echo "publicar=true" >> "$GITHUB_OUTPUT"
+            fi
+          else echo "publicar=false" >> "$GITHUB_OUTPUT"; echo "ENSAIO: auto.json inativo, não publica."; fi
       - name: Guardar pacote no repositório (URL público das imagens)
         id: commit
         if: steps.decidir.outputs.publicar == 'true'
