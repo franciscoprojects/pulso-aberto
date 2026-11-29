@@ -39,3 +39,12 @@ test('tema escuro: cores e CSS próprios', () => {
   const c = carrosselLei(lei, { consultadoEm: '2026-11-29' });
   assert.equal(c.tema, 'claro'); assert.match(c.slides[1], /fill="#0e5e6b"/);
 });
+
+test('destaque: Orçamento do Estado tem moldura, nome e série próprios; lei normal não', () => {
+  const oe = { ...lei, id: '110', numero: '110', titulo: 'Orçamento do Estado para 2027' };
+  const d = carrosselLei(oe, { consultadoEm: '2026-11-29' });
+  assert.equal(d.meta.serie, 'destaque'); assert.match(d.slides[0], /moldura/); assert.match(d.slides[0], /Orçamento do Estado 2027/);
+  assert.match(d.legenda, /Destaque: Orçamento do Estado 2027/); assert.match(d.legenda, /Proposta de Lei n\.º 110\/XVII\. Resultado da/);
+  const n = carrosselLei(lei, { consultadoEm: '2026-11-29' });
+  assert.equal(n.meta.serie, 'lei'); assert.doesNotMatch(n.slides[0], /moldura/); assert.match(n.slides[0], /PROPOSTA DE LEI|Proposta de Lei · Governo/);
+});
