@@ -64,6 +64,10 @@ out(`autor_tipo: ${tabela(contar(normas, (n) => n.ini.autor_tipo))}`);
 out(`formato do texto: ${tabela(contar(normas, (n) => n.ini.url_texto_fmt ?? 'sem'))}`);
 out(`publicadas no site (política atual: todas): ${normas.filter((n) => n.ini.publicada_no_site).length}`);
 
+out('\n### R8 com votações (fases que têm votação, por tipo) — candidatos a regra em falta');
+const r8v = normas.filter((n) => n.regra === 'R8' && n.votacoes.length);
+out(`R8 com alguma votação: ${r8v.length}`);
+out(tabela(contar(r8v, (n) => `${n.ini.tipo_desc} :: ${[...new Set(n.votacoes.map((v) => v.fase + '=' + v.resultado))].sort().join(' + ')}`)).split(' | ').slice(0, 25).join('\n'));
 out('\n### Exemplos por regra');
 for (const r of ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8']) {
   const ex = normas.filter((n) => n.regra === r).slice(0, 3).map((n) => `${n.ini.ini_id} [${n.ini.tipo_desc}] ${n.ini.marco}/${n.ini.decisao ?? '-'}`);
