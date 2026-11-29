@@ -14,6 +14,7 @@ const vars = {
   EMAIL_CONTACTO: cfg.EMAIL_CONTACTO || '[email de contacto por definir]',
   VERSAO: `v${maj}.${min}`, DATA_VERSAO: hoje, DATA_CONSULTA_AR: meta.consultado_em,
 };
+const LIGACOES = { 'Fontes e reutilização de dados': '/fontes-e-reutilizacao-de-dados/', 'Metodologia dos dados': '/metodologia/', 'Enquadramento legal': '/enquadramento-legal/', 'Política de privacidade': '/privacidade/', 'Neutralidade e financiamento': '/neutralidade-e-financiamento/', 'O que vai mudar': '/o-que-vai-mudar/' };
 mkdirSync(DESTINO, { recursive: true });
 const falhas = [];
 const pendentes = []; // textos de origem que ainda têm nota interna (pendência jurídica)
@@ -22,6 +23,7 @@ for (const f of readdirSync(ORIGEM).filter((x) => x.endsWith('.md') && x !== 'RE
   if (/Nota interna/i.test(t)) pendentes.push(f);
   t = t.split('\n').filter((l) => !/^[-*\s]*[\[*]*Nota interna/i.test(l.trim())).join('\n');
   t = t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in vars ? vars[k] : (falhas.push(`${f}: variável desconhecida ${k}`), m)));
+  t = t.replace(/«([^»]+)»/g, (m, n) => (LIGACOES[n] ? `[${n}](${LIGACOES[n]})` : m));
   if (/Nota interna/i.test(t)) falhas.push(`${f}: nota interna por remover`);
   writeFileSync(join(DESTINO, f), t);
 }

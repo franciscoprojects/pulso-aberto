@@ -8,7 +8,7 @@
 - Erros ou parcialidade: {{EMAIL_CONTACTO}}. Corrigimos e registamos a correção.
 
 ## Independência
-Não temos ligação oficial à Assembleia da República, a partidos, ao Governo ou a grupos de interesse. O projeto é gerido por uma pessoa singular. [Declarar aqui qualquer conflito de interesses relevante, se existir.]
+Não temos ligação oficial à Assembleia da República, a partidos, ao Governo ou a grupos de interesse. O projeto é gerido por uma pessoa singular. Qualquer conflito de interesses relevante será publicado aqui.
 
 ## Financiamento
 - Estado atual: **sem financiamento externo.** Os custos de infraestrutura são nulos ou suportados pelo responsável. Não aceitamos donativos nem publicidade.
