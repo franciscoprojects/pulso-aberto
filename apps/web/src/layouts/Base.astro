@@ -43,6 +43,9 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
     .wrap { max-width: 56rem; margin: 0 auto; padding: 0 16px; }
     header.site { border-bottom:1px solid var(--bd); background:var(--card); }
     header.site .wrap { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:center; justify-content:space-between; padding-top:.75rem; padding-bottom:.75rem; }
+    img.logo { display:block; width:220px; height:auto; } img.logo-escuro { display:none; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.logo-claro { display:none; } :root:not([data-theme="light"]) img.logo-escuro { display:block; } }
+    :root[data-theme="dark"] img.logo-claro { display:none; } :root[data-theme="dark"] img.logo-escuro { display:block; }
     header.site a.marca { font-weight:700; font-size:1.2rem; color:var(--fg); text-decoration:none; }
     .previa { background:var(--warn); color:#fff; text-align:center; padding:.4rem 1rem; font-size:.9rem; }
     @media (prefers-color-scheme: dark) { .previa { color:#1b1200; } }
@@ -79,7 +82,7 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   {!versao.publico && <div class="previa" role="note">Pré-visualização: ainda não é a versão pública.</div>}
   <aside class="aviso-topo" aria-label="Aviso"><strong>Votações em preparação.</strong> Estamos a tratar dos requisitos legais e de privacidade para as abrir ao público com segurança. Até lá, esta plataforma é só de consulta. <a href="/o-que-vai-mudar/">Saber mais</a></aside>
   <header class="site"><div class="wrap">
-    <a class="marca" href="/">Pulso Aberto</a>
+    <a class="marca" href="/" aria-label="Pulso Aberto, Transparência e Opinião Pública — início"><img class="logo logo-claro" src="/marca/logo-claro.svg" width="220" height="59" alt="" /><img class="logo logo-escuro" src="/marca/logo-escuro.svg" width="220" height="59" alt="" /></a>
     <nav aria-label="Principal">{[['/', 'Propostas'], ['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia']].map(([h, t]) => <a href={h} aria-current={ativo(h) ? 'page' : undefined}>{t}</a>)}<button type="button" id="tema" class="tema" hidden aria-label="Alterar o tema de cores" title="Alternar entre tema automático, claro e escuro"></button></nav>
   </div></header>
   <main id="conteudo"><div class="wrap">{trilho && <nav class="migalhas" aria-label="Localização"><ol>{trilho.map(([t, h], i) => <li>{h && i < trilho.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>}<slot /></div></main>
