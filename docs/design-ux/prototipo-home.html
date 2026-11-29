@@ -64,7 +64,8 @@ input,select{font:inherit;padding:.55rem .6rem;border:1px solid var(--ctl);borde
 .chips button[aria-pressed=true]{background:var(--sel);border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);font-weight:600}
 .chips b{font-weight:700}
 details.mais{margin:.2rem 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pri)}
-.visually{font-size:0;gap:0}.visually input{font-size:1rem}
+.principais{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+fieldset.par{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem;font-size:.9rem}fieldset.par legend{padding:0;margin-bottom:.2rem}
 .mut{color:var(--mut)}.peq{font-size:.9rem}
 .lista{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.5rem}
 .lista li{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.65rem .9rem}
@@ -108,12 +109,16 @@ footer li a{display:inline-flex;align-items:center;min-height:36px;padding:0 .3r
 
  <section id="p-propostas" role="tabpanel" aria-labelledby="t-propostas">
   <form class="filtros" onsubmit="return false" aria-label="Filtrar propostas">
-   <label class="visually">Pesquisar<input type="search" id="q" placeholder="Pesquisar nas palavras do título"></label>
-   <details class="mais"><summary>Filtros (proponente, tipo, comissão, posição de um partido…)</summary>
+   <label>Pesquisar<input type="search" id="q" placeholder="Palavras do título" autocomplete="off"></label>
+   <div class="principais">
+    <label>Proponente<select><option>Todos</option><option>PS</option><option>PSD</option></select></label>
+    <label>Tipo<select><option>Todos</option><option>Projeto de Lei</option></select></label>
+   </div>
+   <details class="mais"><summary>Mais filtros</summary>
     <div class="campos">
-     <label>Proponente<select><option>Todos</option><option>PS</option><option>PSD</option></select></label>
-     <label>Tipo<select><option>Todos</option><option>Projeto de Lei</option></select></label>
      <label>Comissão<select><option>Todas</option></select></label>
+     <fieldset class="par"><legend>Posição de um partido na votação</legend><select aria-label="Partido"><option>Partido</option><option>PS</option></select><select aria-label="Posição" disabled><option>A favor</option></select></fieldset>
+     <label>Ordenar<select><option>Última atualização</option><option>Data de entrada</option></select></label>
     </div></details>
   </form>
   <ul class="chips" aria-label="Estado da proposta" id="chips"></ul>
