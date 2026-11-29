@@ -5,30 +5,6 @@ const get = async (u) => { const r = await fetch(u, { headers: { 'user-agent': U
 const texto = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ').trim();
 const B = 'https://www.parlamento.pt';
 
-// A. Lista de deputados em funções: contar por grupo parlamentar
-const hd = await (await get(`${B}/DeputadoGP/Paginas/Deputados_ef.aspx`)).text();
-const td = texto(hd);
-console.log('DATA_LISTA', td.match(/em funções à data de (\d{4}-\d{2}-\d{2})\s*\[\s*(\d+)/)?.slice(1).join(' / '));
-const cont = {};
-for (const m of td.matchAll(/Grupo Parlamentar \/ Partido\s+([A-Za-zÀ-ú.\-]+)\s+Atividade/g)) cont[m[1]] = (cont[m[1]] ?? 0) + 1;
-console.log('CONTAGEM_LISTA', JSON.stringify(cont), 'total', Object.values(cont).reduce((a, b) => a + b, 0));
-
-// B. Página da composição: notas da XVII e título da tabela
-const hg = await (await get(`${B}/DeputadoGP/Paginas/GruposParlamentaresI.aspx`)).text();
-const tg = texto(hg);
-const iXVII = tg.indexOf('Notas');
-console.log('LEG_ATIVA', JSON.stringify([...hg.matchAll(/class="[^"]*(?:active|selected)[^"]*"[^>]*>([^<]{3,80})</gi)].map((m) => m[1].trim()).slice(0, 6)));
-console.log('NOTAS', tg.slice(iXVII, iXVII + 400), '| XVII em notas:', /XVII Legislatura/.test(tg.slice(iXVII)));
-console.log('LEGISLATURA_XVII_PERIODO', tg.match(/Legislatura XVII \[[^\]]+\]/)?.[0]);
-
-// C. Alterações que mudam a composição por grupo (não só substituições)
-const ha = texto(await (await get(`${B}/DeputadoGP/Paginas/AlteracoesComposicaoPlenario.aspx`)).text());
-const eventos = [...ha.matchAll(/(\d{4}-\d{2}-\d{2}) (Substituição de [^.]*?pelo motivo de: [A-Za-zÀ-ú ]+?)(?= \d{4}-\d{2}-\d{2} |$)/g)].map((m) => m[2]);
-const motivos = {};
-for (const e of eventos) { const mo = e.split('pelo motivo de:')[1].trim(); motivos[mo] = (motivos[mo] ?? 0) + 1; }
-console.log('MOTIVOS_ALTERACOES', JSON.stringify(motivos), 'n', eventos.length);
-console.log('OUTRAS_MENCOES', JSON.stringify([...ha.matchAll(/[^.]{0,120}(?:não inscrit|NINSC|independente|renúncia|renuncia|perda de mandato)[^.]{0,120}/gi)].map((m) => m[0]).slice(0, 5)));
-
 // D. Ficheiro aberto "Informação Base"
 const hb = await (await get(`${B}/Cidadania/Paginas/DAInformacaoBase.aspx`)).text();
 const l17 = hb.match(/<a[^>]+href="([^"]+)"[^>]*>\s*(?:<[^>]+>\s*)*XVII\s+Legislatura/i);
@@ -44,7 +20,25 @@ if (l17) {
     const d = JSON.parse(txt);
     const achar = (o, n = 0) => { if (!o || typeof o !== 'object' || n > 6) return []; if (Array.isArray(o)) return o.length && typeof o[0] === 'object' && o[0] && Object.keys(o[0]).some((k) => /gp|grupo/i.test(k)) ? [o] : o.flatMap((x) => achar(x, n + 1)); return Object.values(o).flatMap((v) => achar(v, n + 1)); };
     console.log('IB_TAMANHO', txt.length, 'chaves_topo', JSON.stringify(Object.keys(d).slice(0, 20)));
-    const arr = achar(d)[0];
-    console.log('IB_ARRAY', arr?.length, JSON.stringify(arr?.[0]).slice(0, 900));
+    console.log('IB_GRUPOS', JSON.stringify(d.GruposParlamentares).slice(0, 900));
+    console.log('IB_DETALHE', JSON.stringify(d.DetalheLegislatura).slice(0, 700));
+    const deps = d.Deputados;
+    const sit = {}; for (const x of deps) for (const y of x.DepSituacao ?? []) sit[y.sioDes] = (sit[y.sioDes] ?? 0) + 1;
+    console.log('IB_SITUACOES', JSON.stringify(sit), 'deputados', deps.length);
+    const gpv = {}; for (const x of deps) for (const g of x.DepGP ?? []) gpv[g.gpSigla] = (gpv[g.gpSigla] ?? 0) + 1;
+    console.log('IB_GP_REGISTOS', JSON.stringify(gpv), 'com_varios_gp', deps.filter((x) => (x.DepGP ?? []).length > 1).length);
+    const ativo = (per, dt, ini, fim) => per.filter((p) => (p[ini] ?? '') <= dt && (!p[fim] || p[fim] >= dt));
+    const EFETIVO = (x) => /efetiv/i.test(x);
+    for (const dt of ['2025-06-03', '2025-12-31', '2026-06-30', '2026-11-29']) {
+      const c = {}; let tot = 0;
+      for (const x of deps) {
+        const sit2 = ativo(x.DepSituacao ?? [], dt, 'sioDtInicio', 'sioDtFim');
+        if (!sit2.some((y) => EFETIVO(y.sioDes))) continue;
+        const gp = ativo(x.DepGP ?? [], dt, 'gpDtInicio', 'gpDtFim')[0]?.gpSigla ?? 'NINSC/sem GP';
+        c[gp] = (c[gp] ?? 0) + 1; tot++;
+      }
+      console.log('IB_COMPOSICAO', dt, JSON.stringify(c), 'total', tot);
+    }
+    console.log('IB_EXEMPLOS_MUDANCA_GP', JSON.stringify(deps.filter((x) => (x.DepGP ?? []).length > 1).slice(0, 3).map((x) => [x.DepNomeParlamentar, x.DepGP])).slice(0, 900));
   }
 }
