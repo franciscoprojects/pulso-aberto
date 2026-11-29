@@ -32,12 +32,12 @@ import os
 for i in range(200):
     print(f"INSERT INTO voto(ini_id,vote_key,valor,d_idade,d_genero,created_hour,janela_fecha) VALUES ('I{i%5}', x'{i+100:08x}', {1+i%5}, {i%6}, {i%3}, $hour, $((now+300)));")
 PY
-$W d1 execute $DB --remote --json --file $out/bulk.sql | jq -c '[.[].meta.rows_written] | {statements: length, rows_written_total: add}'
+$W d1 execute $DB --remote --json --file $out/bulk.sql > $out/bulk.out 2>&1 || true; head -c 600 $out/bulk.out; echo; $W d1 execute $DB --remote --json --command "SELECT count(*) AS n FROM voto" | jq -c '.[0].results'
 echo "== 7) Agregacao: 200 contadores com upsert num lote"
 python3 - <<PY > $out/agg.sql
 for i in range(200):
     print(f"INSERT INTO agregado(ini_id,dim,bucket,valor,tier,n) VALUES ('I{i%5}','idade',{i%6},{1+i%5},'A',1) ON CONFLICT(ini_id,dim,bucket,valor,tier) DO UPDATE SET n=n+1;")
 PY
-$W d1 execute $DB --remote --json --file $out/agg.sql | jq -c '[.[].meta.rows_written] | {statements: length, rows_written_total: add}'
+$W d1 execute $DB --remote --json --file $out/agg.sql > $out/agg.out 2>&1 || true; head -c 600 $out/agg.out; echo; $W d1 execute $DB --remote --json --command "SELECT count(*) AS n, sum(n) AS soma FROM agregado" | jq -c '.[0].results'
 echo "== 8) Marcar 200 votos como fechados (UPDATE em lote por faixa de id)"
 $W d1 execute $DB --remote --json --command "UPDATE voto SET janela_fecha=NULL, texto=NULL WHERE id>2 AND id<=202" | rw
