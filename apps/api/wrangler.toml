@@ -1,0 +1,16 @@
+name = "pulso-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# IDs de base de dados não são segredos.
+[[d1_databases]]
+binding = "REF"
+database_name = "pulso-ref"
+database_id = "01d96b4f-a11d-46b6-9928-65315c419b13"
+migrations_dir = "../../migrations/ref"
+
+[[d1_databases]]
+binding = "VOTOS"
+database_name = "pulso-votos"
+database_id = "d11cb53a-409f-4ee6-ab34-4263bea69b84"
+migrations_dir = "../../migrations/votos"

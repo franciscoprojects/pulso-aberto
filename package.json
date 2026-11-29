@@ -1,0 +1,11 @@
+{
+  "name": "pulso-aberto",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*", "jobs/*"],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
