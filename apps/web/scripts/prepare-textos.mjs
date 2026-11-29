@@ -12,6 +12,7 @@ const hoje = new Date().toISOString().slice(0, 10);
 const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
 const vars = {
   EMAIL_CONTACTO: cfg.EMAIL_CONTACTO || '[email de contacto por definir]',
+  EMAIL_PRIVACIDADE: cfg.EMAIL_PRIVACIDADE || '[email de privacidade por definir]',
   VERSAO: `v${maj}.${min}`, DATA_VERSAO: hoje, DATA_CONSULTA_AR: meta.consultado_em,
 };
 const LIGACOES = { 'Fontes e reutilização de dados': '/fontes-e-reutilizacao-de-dados/', 'Metodologia dos dados': '/metodologia/', 'Enquadramento legal': '/enquadramento-legal/', 'Política de privacidade': '/privacidade/', 'Neutralidade e financiamento': '/neutralidade-e-financiamento/', 'O que vai mudar': '/o-que-vai-mudar/' };
@@ -31,6 +32,7 @@ for (const f of readdirSync(ORIGEM).filter((x) => x.endsWith('.md') && x !== 'RE
 if (cfg.publico) {
   if (pendentes.length) falhas.push(`publico=true mas há notas internas por resolver em: ${pendentes.join(', ')}`);
   if (!cfg.EMAIL_CONTACTO) falhas.push('publico=true mas EMAIL_CONTACTO vazio');
+  if (!cfg.EMAIL_PRIVACIDADE) falhas.push('publico=true mas EMAIL_PRIVACIDADE vazio');
 }
 if (falhas.length) { console.error(falhas.join('\n')); process.exit(1); }
 mkdirSync('public', { recursive: true });
