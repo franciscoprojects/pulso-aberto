@@ -128,6 +128,9 @@ Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligaç�
 }
 
 // ---------- resumo semanal ----------
+const ap = (n) => `${n} ${n === 1 ? 'aprovada' : 'aprovadas'}`;
+const rj = (n) => `${n} ${n === 1 ? 'rejeitada' : 'rejeitadas'}`;
+const iniN = (n) => (n === 1 ? '1 iniciativa' : `${n} iniciativas`);
 const eLei = (i) => ['Proposta de Lei', 'Projeto de Lei'].includes(i.tipo);
 export function carrosselResumo(semana, { consultadoEm }) {
   const todas = semana.itens; const leis = todas.filter(eLei).sort((a, b) => a.decisao_data.localeCompare(b.decisao_data) || Number(a.numero) - Number(b.numero));
@@ -139,25 +142,25 @@ export function carrosselResumo(semana, { consultadoEm }) {
   const MAX = 7; const mostradas = leis.slice(0, MAX);
   const slides = [
     `<div class="pad" style="align-items:flex-start"><div class="kicker">Resumo da semana · ${esc(periodo)}</div><div class="tt">O que a Assembleia da República decidiu esta semana</div>
-       <div style="margin-top:60px"><span class="big">${todas.length}</span><span style="font-size:40px;color:var(--mute);margin-left:20px">iniciativas decididas</span></div>
-       <div style="display:flex;gap:14px;margin-top:34px"><span class="pill pf" style="font-size:34px">${cT.a} aprovadas</span><span class="pill pc" style="font-size:34px">${cT.r} rejeitadas</span></div></div>${rodape(1, 3)}`,
-    `<div class="pad" style="justify-content:flex-start;padding-top:96px"><div class="kicker">Leis decididas · ${cL.a} aprovadas, ${cL.r} rejeitadas</div>
+       <div style="margin-top:60px"><span class="big">${todas.length}</span><span style="font-size:40px;color:var(--mute);margin-left:20px">${todas.length === 1 ? 'iniciativa decidida' : 'iniciativas decididas'}</span></div>
+       <div style="display:flex;gap:14px;margin-top:34px"><span class="pill pf" style="font-size:34px">${ap(cT.a)}</span><span class="pill pc" style="font-size:34px">${rj(cT.r)}</span></div></div>${rodape(1, 3)}`,
+    `<div class="pad" style="justify-content:flex-start;padding-top:96px"><div class="kicker">Leis decididas · ${ap(cL.a)}, ${rj(cL.r)}</div>
        ${leis.length ? `<div class="lista">${mostradas.map((i) => `<div class="li"><div><small>${esc(rotuloIni(i))}</small><span class="t">${esc(i.titulo)}</span></div><span class="pill ${i.decisao === 'aprovada' ? 'pf' : 'pc'}">${i.decisao === 'aprovada' ? 'Aprovada' : 'Rejeitada'}</span></div>`).join('')}</div>` : '<div class="meta">Nesta semana não foram decididas leis.</div>'}
        ${leis.length > MAX ? `<div class="src">E mais ${leis.length - MAX} no site.</div>` : ''}</div>${rodape(2, 3)}`,
     `<div class="pad" style="justify-content:flex-start;padding-top:110px"><div class="kicker">Resoluções e outras iniciativas</div><div class="kv">
-       <div><b>Decididas</b><span>${outras.length} (${cO.a} aprovadas, ${cO.r} rejeitadas)</span></div></div>
+       <div><b>Decididas</b><span>${outras.length} (${ap(cO.a)}, ${rj(cO.r)})</span></div></div>
        <div class="src">Contagem de iniciativas com decisão registada na semana, com base nos dados abertos da Assembleia da República obtidos a ${esc(dataPt(consultadoEm))}. O Pulso Aberto não tem ligação oficial à Assembleia da República.</div><div style="margin-top:40px">${institucional()}</div></div>${rodape(3, 3)}`,
   ];
-  const legenda = `Resumo da semana (${periodo}): a Assembleia da República decidiu ${todas.length} iniciativas, ${cT.a} aprovadas e ${cT.r} rejeitadas. Leis: ${cL.a} aprovadas e ${cL.r} rejeitadas. Resoluções e outras: ${cO.a} aprovadas e ${cO.r} rejeitadas.
+  const legenda = `Resumo da semana (${periodo}): a Assembleia da República decidiu ${iniN(todas.length)}: ${ap(cT.a)} e ${rj(cT.r)}. Leis: ${ap(cL.a)} e ${rj(cL.r)}. Resoluções e outras: ${ap(cO.a)} e ${rj(cO.r)}.
 
 Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligação oficial à Assembleia da República. Se vires um erro, escreve-nos: ${CONTACTO}
 
 #assembleiadarepublica #transparencia #politica #portugal
 `;
   const alt = [
-    `Resumo da semana, ${periodo}: a Assembleia da República decidiu ${todas.length} iniciativas, ${cT.a} aprovadas e ${cT.r} rejeitadas.`,
+    `Resumo da semana, ${periodo}: a Assembleia da República decidiu ${iniN(todas.length)}: ${ap(cT.a)} e ${rj(cT.r)}.`,
     leis.length ? `Leis decididas: ${mostradas.map((i) => `${rotuloIni(i)}, ${i.decisao}`).join('; ')}${leis.length > MAX ? `; e mais ${leis.length - MAX} no site` : ''}.` : 'Nesta semana não foram decididas leis.',
-    `Resoluções e outras iniciativas decididas: ${outras.length}, ${cO.a} aprovadas e ${cO.r} rejeitadas. Fonte: Assembleia da República.`,
+    `Resoluções e outras iniciativas decididas: ${outras.length}, ${ap(cO.a)} e ${rj(cO.r)}. Fonte: Assembleia da República.`,
   ];
   return { slides, nomes: ['01-resumo', '02-leis', '03-resolucoes'], legenda, alt, slug: `${semana.fim}-resumo-semanal`, meta: { tipo: 'resumo', semana: [semana.inicio, semana.fim], total: todas.length } };
 }

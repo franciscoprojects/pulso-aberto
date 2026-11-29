@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { carrosselLei, carrosselResumo } from '../src/cartoes.mjs';
+
+const partidos = [
+  ['BE', 'contra'], ['PCP', 'contra'], ['L', 'abstencao'], ['PAN', 'abstencao'], ['JPP', 'abstencao'],
+  ['PSD', 'favor'], ['IL', 'favor'], ['CDS-PP', 'favor'], ['CH', 'contra'],
+].map(([partido, posicao]) => ({ partido, posicoes: [{ posicao, n_deputados: null, inferido: false }], dividido: false }));
+partidos.push({ partido: 'PS', posicoes: [{ posicao: 'contra', n_deputados: 2, inferido: false }, { posicao: 'abstencao', n_deputados: null, inferido: false }], dividido: true });
+const lei = { id: '1', tipo: 'Proposta de Lei', numero: '72', titulo: 'Título', autor_tipo: 'GOVERNO', gps: [], marco: 'publicada', decisao: 'aprovada', decisao_data: '2026-10-21', fase_atual: 'Envio para promulgação', data_ultima_fase: '2026-11-25', comissao: { nome: 'Comissão X' }, votacao: { fase: 'Votação final global', data: '2026-10-21', resultado: 'Aprovado', parse_estado: 'ok', partidos } };
+
+test('lei: 3 cartões, um alt por cartão, voto dividido descrito', () => {
+  const p = carrosselLei(lei, { consultadoEm: '2026-11-29' });
+  assert.equal(p.slides.length, 3); assert.equal(p.alt.length, 3); assert.equal(p.nomes.length, 3);
+  assert.match(p.alt[1], /PS: abstenção \(2 contra\)/);
+  assert.match(p.legenda, /contacto@pulsoaberto\.pt/);
+  assert.doesNotMatch(p.legenda, /proton/);
+});
+
+test('lei com veto: sem cartão de estado e legenda coerente', () => {
+  const p = carrosselLei({ ...lei, id: '315160' }, { consultadoEm: '2026-11-29' });
+  assert.equal(p.slides.length, 2); assert.equal(p.alt.length, 2); assert.doesNotMatch(p.legenda, /cartão 3/);
+});
+
+test('partido desconhecido falha em vez de gerar gráfico errado', () => {
+  const mau = { ...lei, votacao: { ...lei.votacao, partidos: [...partidos, { partido: 'XX', posicoes: [{ posicao: 'favor' }], dividido: false }] } };
+  assert.throws(() => carrosselLei(mau, { consultadoEm: '2026-11-29' }), /sem lugares/);
+});
+
+test('resumo: contagens e período no mesmo mês', () => {
+  const r = carrosselResumo({ inicio: '2026-10-26', fim: '2026-10-30', itens: [lei, { ...lei, id: '2', tipo: 'Projeto de Resolução', decisao: 'rejeitada' }] }, { consultadoEm: '2026-11-29' });
+  assert.match(r.legenda, /26 a 30 de outubro/); assert.match(r.legenda, /decidiu 2 iniciativas: 1 aprovada e 1 rejeitada/);
+  assert.equal(r.alt.length, 3); assert.match(r.legenda, /^Resumo da semana/);
+});
