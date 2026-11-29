@@ -493,6 +493,24 @@ Os logs do Worker estão em mudança de preços a 2026-12-01 `[VERIFICADO]`: nã
 
 **Ações que dependem do Francisco** (a lista curta e o que posso fazer por ele está na thread): criar as contas (Cloudflare, GitHub, Instagram/Meta), enviar o email à AR, decidir a entidade responsável e a conta de contacto, obter parecer jurídico, rever uma amostra da anotação da IA.
 
+---
+
+## 16. Resultados da Fase 0 (atualizado a 2026-11-29)
+
+Medidos em execuções reais no GitHub Actions e no D1 (repositório `pulsoaberto/pulso-aberto`, workflows `Spike AR download` e `Spike D1`).
+
+| Spike | Resultado |
+|---|---|
+| 0.1 Download da AR a partir de runner GitHub | **OK.** Descoberta do URL e download em ~18 s, 103,98 MB descomprimidos, 2 414 iniciativas, 16 947 fases, 2 340 votações, último evento 2026-11-27. Sem `ETag`/`Last-Modified` (confirmado). A medição diária de frescura corre às 05:17 UTC |
+| 0.2 Escritas no D1 | INSERT de voto = **2 linhas escritas** (linha + índice único), com ou sem texto e demografia. UPDATE condicional (edição) = 1 escrita; repetido = 0 escritas, 0 alterações. Fecho da janela (UPDATE) = 1 escrita por voto. **Dois UPDATE simultâneos: exatamente um afetou a linha.** Lote de 200 votos = 400 escritas |
+| Contadores | 200 upserts em 30 células = 230 escritas: **cada upsert repetido na mesma célula conta**. O agregador tem de somar em memória e fazer **um upsert por célula por execução** |
+
+Consequências: o orçamento de 5.4 confirma-se (votos ≈ 3–4 escritas, mais justificação e token). Estimativa revista: ~4–6 escritas por voto, ou seja **~17–25 mil votos/dia** antes de esgotar a quota de escritas.
+
+**R2 fora do MVP.** O R2 exige ativação no painel da Cloudflare (erro 10042 ao criar o bucket), que provavelmente pede um cartão `[NÃO VERIFICADO]`. Com orçamento zero não o ativamos. Substituições: (a) snapshots brutos da AR deixam de ser arquivados (re-descarregáveis; guarda-se `sha256`, contagens e `max_data_fase` por execução); (b) imagens do Instagram servidas por URL público do próprio site (assets estáticos) ou GitHub Pages; (c) backups do D1 cifrados (`age`) como artefacto privado de Actions, com a chave de decifra guardada pelo Francisco, além do Time Travel de 7 dias do D1. Isto altera 2.1, 2.2 e a fase 7.
+
+Infraestrutura criada: bases D1 `pulso-ref` e `pulso-votos` (conta do projeto). A chave da Cloudflare está nos Secrets do GitHub; recomenda-se rodá-la antes do lançamento público (foi exposta numa captura de ecrã).
+
 [CURRENT STATE]
 - Plano escrito; sem implementação nem código executado.
 - Limites verificados em páginas oficiais a 2026-11-28; itens `[A VERIFICAR]` listados em 2.2, 6.2 e 13.
