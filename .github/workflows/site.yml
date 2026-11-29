@@ -38,6 +38,9 @@ jobs:
       - name: Publicar
         working-directory: apps/web
         run: npx wrangler deploy
+      - name: Verificar versões online (rodapé, /versao e textos = content/versoes.json)
+        working-directory: apps/web
+        run: node scripts/verificar-publicado.mjs https://pulsoaberto.pt
       - name: Verificar publicação (sem cookies, páginas e índice acessíveis)
         run: |
           set -eu

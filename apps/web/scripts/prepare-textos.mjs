@@ -2,20 +2,22 @@
 // Em produção (publico=true) falha se restar uma variável por preencher.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, cpSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { carregar, ultima, fmtData } from './lib-versoes.mjs';
 
 const ORIGEM = process.env.TEXTOS_DIR ?? 'content/textos-fase-a';
 const DESTINO = 'src/textos';
 const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
-const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
-const [maj, min] = pkg.version.split('.');
-const hoje = new Date().toISOString().slice(0, 10);
+const registo = carregar('.'); // content/versoes.json: fonte única de versões e datas de versão
+const siteAtual = ultima(registo.site);
 const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
 const vars = {
   EMAIL_CONTACTO: cfg.EMAIL_CONTACTO || '[email de contacto por definir]',
   EMAIL_PRIVACIDADE: cfg.EMAIL_PRIVACIDADE || '[email de privacidade por definir]',
-  VERSAO: `v${maj}.${min}`, DATA_VERSAO: hoje, DATA_CONSULTA_AR: meta.consultado_em,
+  VERSAO: siteAtual.versao, DATA_VERSAO: siteAtual.data, DATA_CONSULTA_AR: fmtData(meta.consultado_em),
 };
 const LIGACOES = { 'Fontes e reutilização de dados': '/fontes-e-reutilizacao-de-dados/', 'Metodologia dos dados': '/metodologia/', 'Enquadramento legal': '/enquadramento-legal/', 'Política de privacidade': '/privacidade/', 'Neutralidade e financiamento': '/neutralidade-e-financiamento/', 'O que vai mudar': '/o-que-vai-mudar/' };
+const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fichaVersao = (ent) => `<div class="ficha-versao"><p><strong>Versão ${ent.at(-1).versao}</strong> · atualizada em ${fmtData(ent.at(-1).data)}. <a href="/versao/">Ver todas as alterações</a></p><ul>${[...ent].reverse().map((e) => `<li><strong>${e.versao}</strong> · ${fmtData(e.data)} · ${esc(e.resumo)}</li>`).join('')}</ul></div>`;
 mkdirSync(DESTINO, { recursive: true });
 const falhas = [];
 const pendentes = []; // textos de origem que ainda têm nota interna (pendência jurídica)
@@ -27,6 +29,9 @@ for (const f of readdirSync(ORIGEM).filter((x) => x.endsWith('.md') && x !== 'RE
   t = t.replaceAll('pulsoaberto@proton.me', vars.EMAIL_CONTACTO); // endereço antigo escrito à mão nos textos de origem
   t = t.replace(/«([^»]+)»/g, (m, n) => (LIGACOES[n] ? `[${n}](${LIGACOES[n]})` : m));
   if (/Nota interna/i.test(t)) falhas.push(`${f}: nota interna por remover`);
+  const ent = registo.textos[f.replace(/\.md$/, '')];
+  if (!ent?.length) falhas.push(`${f}: sem entradas em content/versoes.json`);
+  else t = t.trimEnd() + '\n\n' + fichaVersao(ent);
   writeFileSync(join(DESTINO, f), t);
 }
 if (cfg.publico) {

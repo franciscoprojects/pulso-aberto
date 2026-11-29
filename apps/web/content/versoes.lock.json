@@ -1,0 +1,42 @@
+{
+  "site": {
+    "versao": "0.4",
+    "hash": "866009234faaab3040361609477a7411c6b701b75775ea175209ede7db6111c9"
+  },
+  "estatisticas-textos": {
+    "versao": "1.0",
+    "hash": "d9ef00132ff9c37a13f565ce9d014c3944569821f66576cb58bfd7adc5d38b81"
+  },
+  "o-que-somos": {
+    "versao": "0.1",
+    "hash": "b4cdeea14539446b512a5eaf9bfcf76648f66964cb5384161061722b8739bee6"
+  },
+  "metodologia-dados": {
+    "versao": "0.2",
+    "hash": "8bb583a607dbdac59223d06a18bc8bc057d5ddf11d6aa442ec617e9707f00fd1"
+  },
+  "metodologia-estatisticas": {
+    "versao": "0.2",
+    "hash": "46a148769dcea6bf17ffb7c154fc65dad31dda1e5f850f30ec7ac2fb643d1a4b"
+  },
+  "politica-privacidade": {
+    "versao": "0.5",
+    "hash": "feca1a7dc06cfbefdf3f1beeff7312f9a322b1fe8958553681ad17b7de0f2faa"
+  },
+  "neutralidade-financiamento": {
+    "versao": "0.1",
+    "hash": "7a3d3b5db33d04891d17a5c09155998f5be4d039a75de434feb49ba4c1e1cf3a"
+  },
+  "fontes-e-reutilizacao-de-dados": {
+    "versao": "0.2",
+    "hash": "787bbb67c4a6a064c879050182f4eb827cd6dce20bf8c1781307f0ea84019a79"
+  },
+  "enquadramento-legal": {
+    "versao": "0.1",
+    "hash": "378410462ea6167d019e4378f9845370356bd53ca8971532b376ec17b1e76ecf"
+  },
+  "contacto-e-erros": {
+    "versao": "0.2",
+    "hash": "d4ef973b9546b845c48643ebe5aba1ec6f3a329488711cea7b5bd14081b10740"
+  }
+}

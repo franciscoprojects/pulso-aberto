@@ -27,7 +27,4 @@ Pode pedir acesso, retificação, apagamento, limitação, oposição e portabil
 Cloudflare (alojamento, rede e segurança; o acordo de tratamento de dados da Cloudflare faz parte do contrato de serviço, com cláusulas contratuais-tipo e Data Privacy Framework para transferências); GitHub (código-fonte; sem dados pessoais de visitantes); Meta/Instagram (conteúdos publicados).
 
 ## Alterações
-Alterações relevantes ficam anunciadas em /versao. Versões anteriores ficam arquivadas.
-
-*Versão 0.4 · {{DATA_VERSAO}}*
-**Histórico:** 0.4, indicação dos dois pedidos do Cloudflare Web Analytics; 0.3, endereço dedicado para pedidos de privacidade; 0.2, métricas agregadas (Cloudflare Web Analytics) e preferência de tema em localStorage; 0.1, primeira versão (Fase A).
+Alterações relevantes ficam anunciadas em «Versão e alterações». Versões anteriores ficam arquivadas.

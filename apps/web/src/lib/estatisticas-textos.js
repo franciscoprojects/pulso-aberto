@@ -1,5 +1,7 @@
-// Textos da secção "Os partidos em números". Versão 1.0 · 2026-11-29. Regras de linguagem: N1–N12 (catálogo).
-export const VERSAO_TEXTOS = '1.0 · 2026-11-29';
+// Textos da secção "Os partidos em números". A versão vem de content/versoes.json (textos.estatisticas-textos): ao mudar estes textos, acrescente uma entrada lá. Regras de linguagem: N1–N12 (catálogo).
+import versoes from '../../content/versoes.json';
+const _v = versoes.textos['estatisticas-textos'].at(-1);
+export const VERSAO_TEXTOS = `${_v.versao} · ${_v.data.split('-').reverse().join('/')}`;
 export const NAO_MEDE = 'Estas contagens descrevem o que ficou registado nos dados abertos da Assembleia. Não medem a qualidade, o impacto ou a utilidade das propostas, nem o trabalho feito fora do plenário e das comissões, nem as negociações entre partidos. Os resultados dependem também de quem apoia o Governo, do número de deputados de cada grupo e da agenda decidida na Assembleia. Tire as suas próprias conclusões.';
 export const CONTEXTO = 'O Governo e o Presidente da Assembleia também apresentam iniciativas e aparecem em linhas próprias. Os grupos parlamentares têm entre 1 e 89 deputados (230 no total).';
 export const NOMES_AUTOR = { GOVERNO: 'Governo', PAR: 'Presidente da Assembleia da República', REGIAO: 'Assembleias Legislativas das regiões autónomas', COMISSAO: 'Comissões', CIDADAOS: 'Cidadãos', DEPUTADOS: 'Deputados' };

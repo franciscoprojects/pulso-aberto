@@ -7,7 +7,3 @@
 - **Serviços digitais:** Regulamento (UE) 2022/2065 (DSA) e lei nacional de execução; Decreto-Lei n.º 7/2004 (comércio eletrónico).
 - **Sondagens e períodos eleitorais:** Lei n.º 10/2000 (sondagens e inquéritos de opinião). Nesta fase não recolhemos opiniões, e quando o fizermos não será uma sondagem.
 - **Contactos de autoridades:** CNPD (dados), ANACOM (serviços digitais), ERC (comunicação social).
-
-
-*Versão 0.1 · {{DATA_VERSAO}}*
-**Histórico:** 0.1, primeira versão.

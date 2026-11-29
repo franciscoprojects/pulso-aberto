@@ -2,7 +2,7 @@
 Prontos para o site estático. Variáveis a ligar na configuração do site (não escrever valores no código):
 - `{{RESPONSAVEL_NOME}}` **não usar na Fase A** (decisão do Francisco, 2026-11-29: sem nome; só email).
 - `{{EMAIL_CONTACTO}}` = `contacto@pulsoaberto.pt` (contacto geral) e `{{EMAIL_PRIVACIDADE}}` = `privacidade@pulsoaberto.pt` (pedidos de privacidade/RGPD). Ambos reencaminham para a caixa do projeto (decisão do Francisco, 2026-11-29). Usar sempre a variável, nunca o endereço direto.
-- `{{VERSAO}}` e `{{DATA_VERSAO}}` versão do site e data (rodapé e /versao).
+- `{{VERSAO}}` e `{{DATA_VERSAO}}` versão do site e data da **última entrada** de `content/versoes.json` (nunca a data do build).
 - `{{DATA_CONSULTA_AR}}` data da última atualização dos dados da AR (por página).
-Cada texto tem "Versão" e "Histórico" no fim; atualizar ambos em cada alteração e arquivar a versão anterior. Rascunhos sem validação jurídica.
+**Versões:** não escreva "Versão"/"Histórico" nos textos (a verificação falha). A versão e o histórico de cada texto, o rodapé e a página /versao saem de `content/versoes.json`. Ao alterar um texto ou o site: (1) acrescente uma entrada (versão, data AAAA-MM-DD, resumo em linguagem simples; `"tipo": "correção"` se for uma correção) ao alvo certo; (2) `cd apps/web && node scripts/verificar-versoes.mjs --atualizar`; (3) `npm test`. Site: `0.N` em qualquer alteração visível ao público. Textos: `X.Y`; Y para redação, X para mudança de sentido ou de obrigações. A data dos dados da AR ("consultados em") não é versão. `--inicializar` só se usa na criação do registo ou, dentro de um PR ainda não publicado, para refazer o lock da versão em curso. Rascunhos sem validação jurídica.
 Rodapé: `Pulso Aberto · Um projeto TOP — Transparência e Opinião Pública · {{VERSAO}} ({{DATA_VERSAO}}) · Sobre · Privacidade · Neutralidade e financiamento · Fontes e reutilização de dados · Enquadramento legal · Contacto`.

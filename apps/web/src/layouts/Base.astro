@@ -79,6 +79,7 @@ const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/',
     .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     .tabela { overflow-x:auto; margin:1rem 0; } .tabela table { border-collapse:collapse; min-width:36rem; font-size:.92rem; } .tabela th, .tabela td { border:1px solid var(--bd); padding:.4rem .6rem; text-align:left; vertical-align:top; }
     .texto :where(p,ul,ol){ max-width: 42rem; } .texto h1{ margin-top:0 }
+    .ficha-versao { max-width:42rem; margin:2rem 0 0; padding-top:.8rem; border-top:1px solid var(--bd); font-size:.9rem; color:var(--mut); } .ficha-versao p { margin:0 0 .3rem; } .ficha-versao ul { margin:0; padding-left:1.1rem; }
   </style>
 </head>
 <body>
@@ -91,7 +92,7 @@ const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/',
   </div></header>
   <main id="conteudo"><div class="wrap">{trilho && <nav class="migalhas" aria-label="Localização"><ol>{trilho.map(([t, h], i) => <li>{h && i < trilho.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>}<slot /></div></main>
   <footer class="site"><div class="wrap">
-    <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">{versao.VERSAO} ({fmtData(versao.DATA_VERSAO)})</a></p>
+    <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">Versão {versao.VERSAO} · {fmtData(versao.DATA_VERSAO)}</a></p>
     <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a class="ext-instagram" href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me">Instagram @pulsoaberto.pt<span class="visually-hidden"> (abre noutro separador)</span></a></li></ul>
     <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
   </div></footer>

@@ -15,6 +15,3 @@ O Pulso Aberto reúne, em linguagem clara, as propostas da Assembleia da Repúbl
 - Os dados podem conter erros ou atrasos. O registo oficial prevalece; cada proposta tem a ligação para ele.
 
 Fontes e condições de reutilização: «Fontes e reutilização de dados». Contacto para correções: {{EMAIL_CONTACTO}}.
-
-*Versão 0.1 · {{DATA_VERSAO}}*
-**Histórico:** 0.1, primeira versão.
