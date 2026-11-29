@@ -1,0 +1,33 @@
+name: resumos
+on:
+  workflow_dispatch:
+    inputs:
+      tudo: { description: "refazer tudo (ignora o cache)", type: boolean, default: false }
+  schedule:
+    - cron: "15 5 * * *"
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: resumos, cancel-in-progress: false }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sudo apt-get -qq install -y poppler-utils >/dev/null
+      - name: Atualizar cache de resumos oficiais
+        run: node --max-old-space-size=4096 jobs/ingest/resumos.mjs ${{ inputs.tudo && '--tudo' || '' }}
+      - name: Guardar se mudou e pedir novo deploy
+        run: |
+          set -eu
+          if git diff --quiet -- jobs/ingest/data/resumos.json; then echo "sem alterações"; exit 0; fi
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add jobs/ingest/data/resumos.json
+          git commit -qm "chore(dados): resumos oficiais extraídos (cache)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh workflow run site.yml --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }
