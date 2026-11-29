@@ -63,7 +63,7 @@ const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
 
     {(bloco === 'concordancia') && (() => { const P = ORDEM.slice(0, 10); const mapa = {}; for (const p of d.pares) { mapa[`${p.a}|${p.b}`] = p; mapa[`${p.b}|${p.a}`] = p; } return (<>
       <ul class="legenda">{['< 20 %', '20–39 %', '40–59 %', '60–79 %', '≥ 80 %'].map((t, i) => <li><span class={`sw r${i}`}></span> {t}</li>)}</ul>
-      <div class="tabela" tabindex="0" role="region" aria-label="Matriz: percentagem de votações em que dois grupos tomaram a mesma posição"><table class="matriz"><thead><tr><th scope="col"></th>{P.map((p) => <th scope="col">{p}</th>)}</tr></thead><tbody>{P.map((a) => <tr><th scope="row">{a}</th>{P.map((b) => { const c = mapa[`${a}|${b}`]; if (a === b || !c) return <td class="vazio"></td>; const k = passo(c.coincide, LIM_CONC); return <td class={`r${k}`} title={`n = ${c.n}`}>{pt(c.coincide, 0)}</td>; })}</tr>)}</tbody></table></div>
+      <div class="tabela" tabindex="0" role="region" aria-label="Matriz: percentagem de votações em que dois grupos tomaram a mesma posição"><table class="matriz"><thead><tr><th scope="col"><span class="sr">Grupo</span></th>{P.map((p) => <th scope="col">{p}</th>)}</tr></thead><tbody>{P.map((a) => <tr><th scope="row">{a}</th>{P.map((b) => { const c = mapa[`${a}|${b}`]; if (a === b || !c) return <td class="vazio"></td>; const k = passo(c.coincide, LIM_CONC); return <td class={`r${k}`} title={`n = ${c.n}`}>{pt(c.coincide, 0)}</td>; })}</tr>)}</tbody></table></div>
       <p class="mut pequeno">Cada célula é a percentagem de votações principais não unânimes em que os dois grupos tinham posição e a posição foi a mesma (n entre {Math.min(...d.pares.map((p) => p.n))} e {Math.max(...d.pares.map((p) => p.n))}; passe o cursor sobre a célula para ver o n). A ordem é a do hemiciclo e não foi reorganizada por semelhança.</p></>); })()}
 
     {(bloco === 'apoio') && (() => { const P = ORDEM.slice(0, 10); return (<>
@@ -93,7 +93,7 @@ const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
       <p class="mut pequeno">Relatorias: iniciativas em que um deputado do grupo foi relator na comissão.</p></>); })()}
 
     <details class="como"><summary>Como é calculado</summary><p>{T.definicao}</p><p class="pequeno mut">Cálculo aberto no <a href="https://github.com/pulsoaberto/pulso-aberto/tree/main/jobs/ingest/src/estatisticas" rel="noopener">repositório</a>; fórmulas e limites em <a href="/metodologia-estatisticas/">Como lemos os dados</a>.</p></details>
-    <aside class="card aviso-bloco nao-mede"><h2>O que isto não mede</h2><p>{NAO_MEDE}</p><p>{T.nao_mede}</p></aside>
+    <section class="card aviso-bloco nao-mede" aria-labelledby="h-nao-mede"><h2 id="h-nao-mede">O que isto não mede</h2><p>{NAO_MEDE}</p><p>{T.nao_mede}</p></section>
     <p class="mut pequeno rodape-est">Fonte: Assembleia da República, dados abertos. Dados até {fmtData(e.dados_ate)}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. <a href="mailto:contacto@pulsoaberto.pt?subject=Erro%20em%20%22{encodeURIComponent(e.titulo)}%22">Reportar erro</a>. Descarregar dados: <a href={`/dados/estatisticas/${arq}.csv`}>CSV</a>, <a href={`/dados/estatisticas/${arq}.json`}>JSON</a>. Texto v{VERSAO_TEXTOS}.</p>
     </>}
   </article>
@@ -103,7 +103,7 @@ const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
   .est .como-ler { font-size:1.05rem; max-width:42rem; }
   .est h2 { font-size:1.1rem; } .est .nao-mede h2 { margin-top:0; }
   .est .tabela table { width:100%; } .est th[scope=row] { font-weight:600; white-space:nowrap; }
-  :root { --r0:#eef6f7; --r1:#cfe5e7; --r2:#a3cfd3; --r3:#6cb3b9; --r4:#2d8a92; --t0:#1d2326; --t1:#1d2326; --t2:#10292c; --t3:#06222a; --t4:#ffffff;
+  :root { --r0:#eef6f7; --r1:#cfe5e7; --r2:#a3cfd3; --r3:#6cb3b9; --r4:#22737a; --t0:#1d2326; --t1:#1d2326; --t2:#10292c; --t3:#06222a; --t4:#ffffff;
     --s1:#0b6e75; --s2:#7fbfc4; --s3:#e6f1f2; --s4:#ffffff; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --r0:#1c2326; --r1:#22393c; --r2:#2a5257; --r3:#2f7279; --r4:#4cc2c9; --t0:#eaeeef; --t1:#eaeeef; --t2:#eaeeef; --t3:#ffffff; --t4:#06292b; --s1:#4cc2c9; --s2:#2f7279; --s3:#22393c; --s4:#1c2326; } }
   :root[data-theme="dark"] { --r0:#1c2326; --r1:#22393c; --r2:#2a5257; --r3:#2f7279; --r4:#4cc2c9; --t0:#eaeeef; --t1:#eaeeef; --t2:#eaeeef; --t3:#ffffff; --t4:#06292b; --s1:#4cc2c9; --s2:#2f7279; --s3:#22393c; --s4:#1c2326; }
@@ -114,7 +114,9 @@ const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
   .legenda { list-style:none; display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding:0; margin:.6rem 0; font-size:.9rem; } .legenda .sw { display:inline-block; width:1rem; height:1rem; vertical-align:-.15rem; border:1px solid var(--bd); border-radius:3px; margin-right:.3rem; }
   .pilha { display:grid; gap:.4rem; margin:.8rem 0; } .linha-p { display:grid; grid-template-columns: 8.5rem 1fr 5.5rem; gap:.6rem; align-items:center; } .linha-p .rot { font-weight:600; font-size:.92rem; } .linha-p .n { font-size:.85rem; color:var(--mut); }
   .bar100 { display:flex; height:1.4rem; border-radius:4px; overflow:hidden; background:var(--card); } .bar100 span { display:flex; align-items:center; justify-content:center; font-size:.78rem; color:#fff; }
-  .bar100 .s3, .bar100 .s4 { color:var(--fg); } :root[data-theme="dark"] .bar100 .s1 { color:#06292b; }
+  .bar100 .s3, .bar100 .s4 { color:var(--fg); } .bar100 .s2 { color:#10292c; } :root[data-theme="dark"] .bar100 .s2 { color:#fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar100 .s2 { color:#fff; } }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; } :root[data-theme="dark"] .bar100 .s1 { color:#06292b; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar100 .s1 { color:#06292b; } }
   @media (max-width: 40rem) { .linha-p { grid-template-columns: 1fr; gap:.15rem; } }
   .barra-c { position:relative; min-width:10rem; } .barra { position:absolute; left:.25rem; top:.45rem; bottom:.45rem; background:var(--r2); border-radius:3px; z-index:0; } .barra-c .v { position:relative; z-index:1; padding-left:.3rem; }

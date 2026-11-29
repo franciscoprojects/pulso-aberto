@@ -1,6 +1,7 @@
 // Estatísticas por grupo parlamentar (Fase A): envelope JSON, CSV gémeo, flags e modo eleitoral.
 import { ORDEM_PARTIDOS, LUGARES_XVII } from '@pulso/shared';
 import { BLOCOS, OUTROS_AUTORES } from './blocos.js';
+import { classeTipo } from './extrair.js';
 import { periodosPadrao, filtrarPeriodo, LEGISLATURA, mesesDe, limitesMes } from './periodos.js';
 
 export const SCHEMA = 'pulso.estatistica/1';
@@ -48,6 +49,18 @@ export function calcularEstatisticas(itens, meta, config = CONFIG_OMISSAO) {
   return { envelopes, csv, contexto_governo: cfg.contexto_governo, periodos };
 }
 
+/** Decisões finais tomadas no período (data da decisão no período), por tipo de iniciativa. Base diferente de `decisao` (que parte da data de entrada). */
+export function decisoesNoMes(itens, p) {
+  const t = {};
+  for (const { n } of itens) {
+    const d = n.ini.decisao; const dd = n.ini.decisao_data;
+    if (!d || !dd || dd < p.de || dd > p.ate) continue;
+    const c = (t[classeTipo(n.ini.tipo_desc)] ??= { aprovada: 0, rejeitada: 0, retirada: 0, prejudicada: 0 });
+    c[d] = (c[d] ?? 0) + 1;
+  }
+  return { definicao: 'iniciativas cuja decisão final tem data no período, por tipo (lei, resolução, outros)', por_tipo: t };
+}
+
 /** Resumo por mês (para reutilização, p.ex. publicações mensais): decisões, posições e coincidência. */
 export function calcularMensal(itens, meta, config = CONFIG_OMISSAO, desde = '2025-06') {
   const cfg = { ...CONFIG_OMISSAO, ...config };
@@ -61,7 +74,7 @@ export function calcularMensal(itens, meta, config = CONFIG_OMISSAO, desde = '20
       const { env } = envelopeDe(id, BLOCOS[id], itens, meta, cfg, periodo);
       blocos[id] = env;
     }
-    out[ym] = { schema: 'pulso.estatistica.mensal/1', mes: ym, mes_incompleto: incompleto, dados_ate: meta.dadosAte, blocos };
+    out[ym] = { schema: 'pulso.estatistica.mensal/1', mes: ym, mes_incompleto: incompleto, dados_ate: meta.dadosAte, decisoes_no_mes: decisoesNoMes(itens, periodo), blocos };
   }
   return out;
 }

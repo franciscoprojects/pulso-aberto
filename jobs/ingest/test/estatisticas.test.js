@@ -78,6 +78,8 @@ test('mensal: um ficheiro por mês, mês corrente marcado incompleto', () => {
   assert.equal(m['2026-10'].mes_incompleto, false);
   assert.equal(m['2026-10'].blocos.posicoes.n.explicitas, 1);
   assert.equal(m['2026-09'].blocos.posicoes.vazio, true);
+  const dec = calcularMensal([{ ...itens[0], n: { ...itens[0].n, ini: { ...itens[0].n.ini, decisao: 'aprovada', decisao_data: '2026-10-20' } } }], META)['2026-10'].decisoes_no_mes;
+  assert.equal(dec.por_tipo.lei.aprovada, 1);
 });
 test('CSV tem BOM UTF-8 e separador ;', () => {
   const r = calcularEstatisticas(itens, META);
