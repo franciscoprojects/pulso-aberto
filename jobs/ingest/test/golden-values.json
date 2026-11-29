@@ -1,0 +1,1391 @@
+{
+ "_nota": "Valores de referência calculados a 2026-11-29 sobre IniciativasXVII (último evento 2026-11-27). Usar com a fixture desse ficheiro; tolerância 0. Gerado de estatisticas-validacao.json.",
+ "autoria": {
+  "PAN": {
+   "total": 315,
+   "Projeto de Resolução": 189,
+   "Projeto de Lei": 124,
+   "co_autoria": 4,
+   "Apreciação Parlamentar": 1,
+   "Inquérito Parlamentar": 1,
+   "lugares": 1,
+   "por_lugar": 315.0
+  },
+  "L": {
+   "total": 316,
+   "Projeto de Resolução": 190,
+   "Projeto de Lei": 118,
+   "co_autoria": 13,
+   "Apreciação Parlamentar": 6,
+   "Projeto de Deliberação": 1,
+   "Inquérito Parlamentar": 1,
+   "lugares": 6,
+   "por_lugar": 52.7
+  },
+  "JPP": {
+   "total": 104,
+   "Projeto de Resolução": 68,
+   "Projeto de Lei": 33,
+   "Inquérito Parlamentar": 2,
+   "co_autoria": 7,
+   "Apreciação Parlamentar": 1,
+   "lugares": 1,
+   "por_lugar": 104.0
+  },
+  "PCP": {
+   "total": 261,
+   "Projeto de Resolução": 127,
+   "Projeto de Lei": 127,
+   "co_autoria": 10,
+   "Apreciação Parlamentar": 6,
+   "Inquérito Parlamentar": 1,
+   "lugares": 3,
+   "por_lugar": 87.0
+  },
+  "CH": {
+   "total": 490,
+   "Projeto de Resolução": 321,
+   "Projeto de Lei": 159,
+   "co_autoria": 9,
+   "Projeto de Revisão Constitucional": 1,
+   "Inquérito Parlamentar": 4,
+   "Apreciação Parlamentar": 5,
+   "lugares": 60,
+   "por_lugar": 8.2
+  },
+  "GOVERNO": {
+   "total": 110,
+   "Proposta de Lei": 90,
+   "Proposta de Resolução": 20
+  },
+  "PS": {
+   "total": 235,
+   "Apreciação Parlamentar": 8,
+   "Projeto de Lei": 82,
+   "Projeto de Resolução": 144,
+   "co_autoria": 9,
+   "Projeto de Deliberação": 1,
+   "lugares": 58,
+   "por_lugar": 4.1
+  },
+  "IL": {
+   "total": 154,
+   "Projeto de Lei": 81,
+   "Projeto de Resolução": 72,
+   "co_autoria": 9,
+   "Inquérito Parlamentar": 1,
+   "lugares": 9,
+   "por_lugar": 17.1
+  },
+  "PAR": {
+   "total": 89,
+   "Projeto de Deliberação": 36,
+   "Projeto de Resolução": 53
+  },
+  "REGIAO": {
+   "total": 24,
+   "Proposta de Lei": 24
+  },
+  "CDS-PP": {
+   "total": 90,
+   "Projeto de Resolução": 66,
+   "co_autoria": 28,
+   "Projeto de Lei": 24,
+   "lugares": 2,
+   "por_lugar": 45.0
+  },
+  "PSD": {
+   "total": 90,
+   "Projeto de Resolução": 51,
+   "co_autoria": 28,
+   "Projeto de Lei": 39,
+   "lugares": 89,
+   "por_lugar": 1.0
+  },
+  "BE": {
+   "total": 214,
+   "Projeto de Resolução": 108,
+   "Projeto de Lei": 97,
+   "Apreciação Parlamentar": 6,
+   "co_autoria": 7,
+   "Inquérito Parlamentar": 3,
+   "lugares": 1,
+   "por_lugar": 214.0
+  },
+  "COMISSAO": {
+   "total": 8,
+   "Projeto de Resolução": 8
+  },
+  "CIDADAOS": {
+   "total": 3,
+   "Projeto de Lei": 3
+  }
+ },
+ "autoria_total_iniciativas": 2414,
+ "funil": {
+  "leis": {
+   "JPP": {
+    "n": 33,
+    "admitida": 29,
+    "votada": 16,
+    "aprovada_1a_votacao": 5,
+    "aprovada_votacao_final": 4,
+    "publicada": 4,
+    "retirada": 2
+   },
+   "L": {
+    "n": 118,
+    "admitida": 112,
+    "votada": 83,
+    "aprovada_1a_votacao": 12,
+    "aprovada_votacao_final": 7,
+    "publicada": 7,
+    "retirada": 2
+   },
+   "PCP": {
+    "n": 127,
+    "admitida": 125,
+    "votada": 55,
+    "aprovada_1a_votacao": 8,
+    "aprovada_votacao_final": 4,
+    "publicada": 4,
+    "retirada": 0
+   },
+   "GOVERNO": {
+    "n": 90,
+    "admitida": 90,
+    "votada": 72,
+    "aprovada_1a_votacao": 71,
+    "aprovada_votacao_final": 61,
+    "publicada": 59,
+    "retirada": 1
+   },
+   "IL": {
+    "n": 81,
+    "admitida": 77,
+    "votada": 56,
+    "aprovada_1a_votacao": 15,
+    "aprovada_votacao_final": 6,
+    "publicada": 7,
+    "retirada": 2
+   },
+   "PS": {
+    "n": 82,
+    "admitida": 79,
+    "votada": 59,
+    "aprovada_1a_votacao": 37,
+    "aprovada_votacao_final": 31,
+    "publicada": 31,
+    "retirada": 0
+   },
+   "CH": {
+    "n": 159,
+    "admitida": 148,
+    "votada": 101,
+    "aprovada_1a_votacao": 27,
+    "aprovada_votacao_final": 14,
+    "publicada": 14,
+    "retirada": 5
+   },
+   "PAN": {
+    "n": 124,
+    "admitida": 121,
+    "votada": 76,
+    "aprovada_1a_votacao": 15,
+    "aprovada_votacao_final": 9,
+    "publicada": 7,
+    "retirada": 1
+   },
+   "REGIAO": {
+    "n": 24,
+    "admitida": 24,
+    "votada": 8,
+    "aprovada_1a_votacao": 6,
+    "aprovada_votacao_final": 4,
+    "publicada": 4,
+    "retirada": 0
+   },
+   "PSD": {
+    "n": 39,
+    "admitida": 39,
+    "votada": 26,
+    "aprovada_1a_votacao": 25,
+    "aprovada_votacao_final": 17,
+    "publicada": 18,
+    "retirada": 0
+   },
+   "CDS-PP": {
+    "n": 24,
+    "admitida": 24,
+    "votada": 18,
+    "aprovada_1a_votacao": 18,
+    "aprovada_votacao_final": 12,
+    "publicada": 13,
+    "retirada": 0
+   },
+   "BE": {
+    "n": 97,
+    "admitida": 97,
+    "votada": 70,
+    "aprovada_1a_votacao": 5,
+    "aprovada_votacao_final": 3,
+    "publicada": 3,
+    "retirada": 0
+   },
+   "CIDADAOS": {
+    "n": 3,
+    "admitida": 3,
+    "votada": 3,
+    "aprovada_1a_votacao": 2,
+    "aprovada_votacao_final": 2,
+    "publicada": 1,
+    "retirada": 0
+   }
+  },
+  "resolucoes": {
+   "PAN": {
+    "n": 189,
+    "admitida": 186,
+    "votada": 144,
+    "aprovada_1a_votacao": 67,
+    "aprovada_votacao_final": 28,
+    "publicada": 48,
+    "retirada": 3
+   },
+   "L": {
+    "n": 190,
+    "admitida": 184,
+    "votada": 141,
+    "aprovada_1a_votacao": 61,
+    "aprovada_votacao_final": 25,
+    "publicada": 46,
+    "retirada": 0
+   },
+   "JPP": {
+    "n": 68,
+    "admitida": 61,
+    "votada": 44,
+    "aprovada_1a_votacao": 21,
+    "aprovada_votacao_final": 4,
+    "publicada": 8,
+    "retirada": 2
+   },
+   "PCP": {
+    "n": 127,
+    "admitida": 125,
+    "votada": 81,
+    "aprovada_1a_votacao": 29,
+    "aprovada_votacao_final": 10,
+    "publicada": 23,
+    "retirada": 1
+   },
+   "CH": {
+    "n": 321,
+    "admitida": 318,
+    "votada": 202,
+    "aprovada_1a_votacao": 110,
+    "aprovada_votacao_final": 43,
+    "publicada": 86,
+    "retirada": 2
+   },
+   "GOVERNO": {
+    "n": 20,
+    "admitida": 20,
+    "votada": 19,
+    "aprovada_1a_votacao": 19,
+    "aprovada_votacao_final": 0,
+    "publicada": 18,
+    "retirada": 0
+   },
+   "CDS-PP": {
+    "n": 66,
+    "admitida": 65,
+    "votada": 46,
+    "aprovada_1a_votacao": 46,
+    "aprovada_votacao_final": 26,
+    "publicada": 35,
+    "retirada": 3
+   },
+   "IL": {
+    "n": 72,
+    "admitida": 71,
+    "votada": 56,
+    "aprovada_1a_votacao": 32,
+    "aprovada_votacao_final": 16,
+    "publicada": 25,
+    "retirada": 0
+   },
+   "PS": {
+    "n": 144,
+    "admitida": 140,
+    "votada": 109,
+    "aprovada_1a_votacao": 79,
+    "aprovada_votacao_final": 35,
+    "publicada": 62,
+    "retirada": 1
+   },
+   "PSD": {
+    "n": 51,
+    "admitida": 49,
+    "votada": 40,
+    "aprovada_1a_votacao": 40,
+    "aprovada_votacao_final": 19,
+    "publicada": 32,
+    "retirada": 0
+   },
+   "PAR": {
+    "n": 53,
+    "admitida": 49,
+    "votada": 51,
+    "aprovada_1a_votacao": 51,
+    "aprovada_votacao_final": 0,
+    "publicada": 51,
+    "retirada": 1
+   },
+   "BE": {
+    "n": 108,
+    "admitida": 108,
+    "votada": 86,
+    "aprovada_1a_votacao": 19,
+    "aprovada_votacao_final": 5,
+    "publicada": 11,
+    "retirada": 0
+   },
+   "COMISSAO": {
+    "n": 8,
+    "admitida": 8,
+    "votada": 8,
+    "aprovada_1a_votacao": 8,
+    "aprovada_votacao_final": 0,
+    "publicada": 8,
+    "retirada": 0
+   }
+  }
+ },
+ "votacoes": {
+  "votacoes_principais": 2018,
+  "explicitas_nao_unanimes": 1836,
+  "unanimes": 182,
+  "sem_dados": 0
+ },
+ "posicoes": {
+  "PSD": {
+   "contra": 1055,
+   "abstencao": 324,
+   "favor": 456,
+   "dividido": 10,
+   "sem_registo": 1
+  },
+  "CH": {
+   "contra": 311,
+   "abstencao": 425,
+   "favor": 1100,
+   "dividido": 1
+  },
+  "PS": {
+   "abstencao": 550,
+   "dividido": 36,
+   "favor": 1003,
+   "contra": 281,
+   "sem_registo": 2
+  },
+  "IL": {
+   "contra": 516,
+   "abstencao": 516,
+   "favor": 804
+  },
+  "L": {
+   "favor": 1260,
+   "abstencao": 353,
+   "contra": 222,
+   "sem_registo": 1
+  },
+  "PCP": {
+   "abstencao": 527,
+   "favor": 854,
+   "contra": 451,
+   "sem_registo": 4
+  },
+  "CDS-PP": {
+   "contra": 963,
+   "favor": 488,
+   "abstencao": 385,
+   "dividido": 1
+  },
+  "BE": {
+   "favor": 1267,
+   "abstencao": 215,
+   "contra": 268,
+   "sem_registo": 86
+  },
+  "PAN": {
+   "favor": 1456,
+   "sem_registo": 52,
+   "abstencao": 204,
+   "contra": 124
+  },
+  "JPP": {
+   "favor": 1585,
+   "abstencao": 172,
+   "contra": 64,
+   "sem_registo": 15,
+   "dividido": 1
+  }
+ },
+ "reconstrucao_por_lugares": {
+  "coincide": 1819,
+  "diverge": 1,
+  "indeterminado": 16,
+  "pct_coincide": 99.9
+ },
+ "concordancia_pct": {
+  "PSD|CH": 33.1,
+  "PSD|PS": 29.7,
+  "PSD|IL": 48.3,
+  "PSD|L": 22.7,
+  "PSD|PCP": 20.5,
+  "PSD|CDS-PP": 88.1,
+  "PSD|BE": 19.7,
+  "PSD|PAN": 20.2,
+  "PSD|JPP": 21.1,
+  "CH|PS": 43.6,
+  "CH|IL": 46.4,
+  "CH|L": 37.8,
+  "CH|PCP": 30.4,
+  "CH|CDS-PP": 36.9,
+  "CH|BE": 43.0,
+  "CH|PAN": 51.6,
+  "CH|JPP": 54.6,
+  "PS|IL": 43.7,
+  "PS|L": 60.1,
+  "PS|PCP": 47.8,
+  "PS|CDS-PP": 28.0,
+  "PS|BE": 58.5,
+  "PS|PAN": 57.1,
+  "PS|JPP": 60.7,
+  "IL|L": 35.5,
+  "IL|PCP": 30.2,
+  "IL|CDS-PP": 49.9,
+  "IL|BE": 34.0,
+  "IL|PAN": 38.1,
+  "IL|JPP": 39.4,
+  "L|PCP": 68.2,
+  "L|CDS-PP": 22.2,
+  "L|BE": 79.9,
+  "L|PAN": 73.8,
+  "L|JPP": 71.8,
+  "PCP|CDS-PP": 19.7,
+  "PCP|BE": 67.1,
+  "PCP|PAN": 51.9,
+  "PCP|JPP": 50.1,
+  "CDS-PP|BE": 17.8,
+  "CDS-PP|PAN": 20.6,
+  "CDS-PP|JPP": 22.8,
+  "BE|PAN": 76.5,
+  "BE|JPP": 75.6,
+  "PAN|JPP": 85.5
+ },
+ "concordancia_n": {
+  "PSD|CH": 1835,
+  "PSD|PS": 1833,
+  "PSD|IL": 1835,
+  "PSD|L": 1834,
+  "PSD|PCP": 1831,
+  "PSD|CDS-PP": 1835,
+  "PSD|BE": 1749,
+  "PSD|PAN": 1783,
+  "PSD|JPP": 1820,
+  "CH|PS": 1834,
+  "CH|IL": 1836,
+  "CH|L": 1835,
+  "CH|PCP": 1832,
+  "CH|CDS-PP": 1836,
+  "CH|BE": 1750,
+  "CH|PAN": 1784,
+  "CH|JPP": 1821,
+  "PS|IL": 1834,
+  "PS|L": 1833,
+  "PS|PCP": 1830,
+  "PS|CDS-PP": 1834,
+  "PS|BE": 1748,
+  "PS|PAN": 1782,
+  "PS|JPP": 1820,
+  "IL|L": 1835,
+  "IL|PCP": 1832,
+  "IL|CDS-PP": 1836,
+  "IL|BE": 1750,
+  "IL|PAN": 1784,
+  "IL|JPP": 1821,
+  "L|PCP": 1831,
+  "L|CDS-PP": 1835,
+  "L|BE": 1749,
+  "L|PAN": 1783,
+  "L|JPP": 1820,
+  "PCP|CDS-PP": 1832,
+  "PCP|BE": 1746,
+  "PCP|PAN": 1780,
+  "PCP|JPP": 1818,
+  "CDS-PP|BE": 1750,
+  "CDS-PP|PAN": 1784,
+  "CDS-PP|JPP": 1821,
+  "BE|PAN": 1698,
+  "BE|JPP": 1735,
+  "PAN|JPP": 1770
+ },
+ "apoio": {
+  "PSD": {
+   "CH": {
+    "n": 33,
+    "favor_pct": 75.8
+   },
+   "PS": {
+    "n": 33,
+    "favor_pct": 69.7
+   },
+   "IL": {
+    "n": 33,
+    "favor_pct": 66.7
+   },
+   "L": {
+    "n": 33,
+    "favor_pct": 57.6
+   },
+   "PCP": {
+    "n": 33,
+    "favor_pct": 36.4
+   },
+   "CDS-PP": {
+    "n": 33,
+    "favor_pct": 93.9
+   },
+   "BE": {
+    "n": 29,
+    "favor_pct": 62.1
+   },
+   "PAN": {
+    "n": 33,
+    "favor_pct": 69.7
+   },
+   "JPP": {
+    "n": 32,
+    "favor_pct": 75.0
+   }
+  },
+  "CH": {
+   "PSD": {
+    "n": 294,
+    "favor_pct": 10.2
+   },
+   "PS": {
+    "n": 295,
+    "favor_pct": 32.2
+   },
+   "IL": {
+    "n": 295,
+    "favor_pct": 37.6
+   },
+   "L": {
+    "n": 295,
+    "favor_pct": 0.7
+   },
+   "PCP": {
+    "n": 295,
+    "favor_pct": 0.0
+   },
+   "CDS-PP": {
+    "n": 295,
+    "favor_pct": 18.3
+   },
+   "BE": {
+    "n": 286,
+    "favor_pct": 49.0
+   },
+   "PAN": {
+    "n": 282,
+    "favor_pct": 66.3
+   },
+   "JPP": {
+    "n": 295,
+    "favor_pct": 79.7
+   }
+  },
+  "PS": {
+   "PSD": {
+    "n": 138,
+    "favor_pct": 12.3
+   },
+   "CH": {
+    "n": 138,
+    "favor_pct": 46.4
+   },
+   "IL": {
+    "n": 138,
+    "favor_pct": 41.3
+   },
+   "L": {
+    "n": 138,
+    "favor_pct": 95.7
+   },
+   "PCP": {
+    "n": 136,
+    "favor_pct": 65.4
+   },
+   "CDS-PP": {
+    "n": 138,
+    "favor_pct": 11.6
+   },
+   "BE": {
+    "n": 132,
+    "favor_pct": 84.8
+   },
+   "PAN": {
+    "n": 138,
+    "favor_pct": 90.6
+   },
+   "JPP": {
+    "n": 135,
+    "favor_pct": 98.5
+   }
+  },
+  "IL": {
+   "PSD": {
+    "n": 102,
+    "favor_pct": 18.6
+   },
+   "CH": {
+    "n": 102,
+    "favor_pct": 63.7
+   },
+   "PS": {
+    "n": 102,
+    "favor_pct": 26.5
+   },
+   "L": {
+    "n": 102,
+    "favor_pct": 39.2
+   },
+   "PCP": {
+    "n": 102,
+    "favor_pct": 19.6
+   },
+   "CDS-PP": {
+    "n": 102,
+    "favor_pct": 22.5
+   },
+   "BE": {
+    "n": 100,
+    "favor_pct": 34.0
+   },
+   "PAN": {
+    "n": 100,
+    "favor_pct": 56.0
+   },
+   "JPP": {
+    "n": 102,
+    "favor_pct": 59.8
+   }
+  },
+  "L": {
+   "PSD": {
+    "n": 214,
+    "favor_pct": 3.3
+   },
+   "CH": {
+    "n": 214,
+    "favor_pct": 28.5
+   },
+   "PS": {
+    "n": 214,
+    "favor_pct": 58.9
+   },
+   "IL": {
+    "n": 214,
+    "favor_pct": 29.9
+   },
+   "PCP": {
+    "n": 214,
+    "favor_pct": 70.6
+   },
+   "CDS-PP": {
+    "n": 214,
+    "favor_pct": 3.3
+   },
+   "BE": {
+    "n": 204,
+    "favor_pct": 96.6
+   },
+   "PAN": {
+    "n": 205,
+    "favor_pct": 96.1
+   },
+   "JPP": {
+    "n": 214,
+    "favor_pct": 97.2
+   }
+  },
+  "PCP": {
+   "PSD": {
+    "n": 133,
+    "favor_pct": 2.3
+   },
+   "CH": {
+    "n": 133,
+    "favor_pct": 30.1
+   },
+   "PS": {
+    "n": 133,
+    "favor_pct": 33.1
+   },
+   "IL": {
+    "n": 133,
+    "favor_pct": 9.0
+   },
+   "L": {
+    "n": 133,
+    "favor_pct": 94.0
+   },
+   "CDS-PP": {
+    "n": 133,
+    "favor_pct": 0.0
+   },
+   "BE": {
+    "n": 125,
+    "favor_pct": 98.4
+   },
+   "PAN": {
+    "n": 132,
+    "favor_pct": 84.1
+   },
+   "JPP": {
+    "n": 131,
+    "favor_pct": 87.0
+   }
+  },
+  "CDS-PP": {
+   "PSD": {
+    "n": 33,
+    "favor_pct": 87.9
+   },
+   "CH": {
+    "n": 33,
+    "favor_pct": 93.9
+   },
+   "PS": {
+    "n": 33,
+    "favor_pct": 39.4
+   },
+   "IL": {
+    "n": 33,
+    "favor_pct": 69.7
+   },
+   "L": {
+    "n": 33,
+    "favor_pct": 54.5
+   },
+   "PCP": {
+    "n": 33,
+    "favor_pct": 15.2
+   },
+   "BE": {
+    "n": 32,
+    "favor_pct": 46.9
+   },
+   "PAN": {
+    "n": 31,
+    "favor_pct": 74.2
+   },
+   "JPP": {
+    "n": 33,
+    "favor_pct": 78.8
+   }
+  },
+  "BE": {
+   "PSD": {
+    "n": 157,
+    "favor_pct": 2.5
+   },
+   "CH": {
+    "n": 157,
+    "favor_pct": 28.0
+   },
+   "PS": {
+    "n": 156,
+    "favor_pct": 39.1
+   },
+   "IL": {
+    "n": 157,
+    "favor_pct": 17.8
+   },
+   "L": {
+    "n": 157,
+    "favor_pct": 98.7
+   },
+   "PCP": {
+    "n": 157,
+    "favor_pct": 84.1
+   },
+   "CDS-PP": {
+    "n": 157,
+    "favor_pct": 1.9
+   },
+   "PAN": {
+    "n": 155,
+    "favor_pct": 96.8
+   },
+   "JPP": {
+    "n": 156,
+    "favor_pct": 94.9
+   }
+  },
+  "PAN": {
+   "PSD": {
+    "n": 216,
+    "favor_pct": 5.1
+   },
+   "CH": {
+    "n": 216,
+    "favor_pct": 51.9
+   },
+   "PS": {
+    "n": 216,
+    "favor_pct": 51.4
+   },
+   "IL": {
+    "n": 216,
+    "favor_pct": 26.9
+   },
+   "L": {
+    "n": 215,
+    "favor_pct": 93.0
+   },
+   "PCP": {
+    "n": 215,
+    "favor_pct": 56.3
+   },
+   "CDS-PP": {
+    "n": 216,
+    "favor_pct": 4.6
+   },
+   "BE": {
+    "n": 206,
+    "favor_pct": 88.3
+   },
+   "JPP": {
+    "n": 215,
+    "favor_pct": 96.3
+   }
+  },
+  "JPP": {
+   "PSD": {
+    "n": 56,
+    "favor_pct": 3.6
+   },
+   "CH": {
+    "n": 56,
+    "favor_pct": 46.4
+   },
+   "PS": {
+    "n": 56,
+    "favor_pct": 51.8
+   },
+   "IL": {
+    "n": 56,
+    "favor_pct": 33.9
+   },
+   "L": {
+    "n": 56,
+    "favor_pct": 91.1
+   },
+   "PCP": {
+    "n": 56,
+    "favor_pct": 64.3
+   },
+   "CDS-PP": {
+    "n": 56,
+    "favor_pct": 5.4
+   },
+   "BE": {
+    "n": 55,
+    "favor_pct": 87.3
+   },
+   "PAN": {
+    "n": 53,
+    "favor_pct": 94.3
+   }
+  }
+ },
+ "apoio_n_iniciativas": {
+  "PAN": 216,
+  "L": 214,
+  "JPP": 56,
+  "CH": 295,
+  "CDS-PP": 33,
+  "IL": 102,
+  "BE": 157,
+  "PCP": 133,
+  "PSD": 33,
+  "PS": 138
+ },
+ "comissoes": {
+  "Sem baixa a comissão": 558,
+  "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 324,
+  "Orçamento, Finanças e Administração Pública": 203,
+  "Saúde": 200,
+  "Trabalho, Segurança Social e Inclusão": 196,
+  "Infraestruturas, Mobilidade e Habitação": 172,
+  "Agricultura e Pescas": 150,
+  "Educação e Ciência": 148,
+  "Negócios Estrangeiros e Comunidades Portuguesas": 119,
+  "Ambiente e Energia": 88,
+  "Cultura, Comunicação, Juventude e Desporto": 81,
+  "Economia e Coesão Territorial": 59,
+  "Reforma do Estado e Poder Local": 55,
+  "Mais de uma comissão": 20,
+  "Defesa Nacional": 20,
+  "Assuntos Europeus": 14,
+  "Transparência e Estatuto dos Deputados": 7
+ },
+ "partido_x_comissao": {
+  "PAN": {
+   "Sem baixa a comissão": 95,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 49,
+   "Agricultura e Pescas": 39,
+   "Ambiente e Energia": 28,
+   "Trabalho, Segurança Social e Inclusão": 25,
+   "Saúde": 24,
+   "Orçamento, Finanças e Administração Pública": 18,
+   "Infraestruturas, Mobilidade e Habitação": 11,
+   "Educação e Ciência": 9,
+   "Cultura, Comunicação, Juventude e Desporto": 5,
+   "Economia e Coesão Territorial": 4,
+   "Mais de uma comissão": 3,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 3,
+   "Reforma do Estado e Poder Local": 1
+  },
+  "L": {
+   "Sem baixa a comissão": 83,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 32,
+   "Trabalho, Segurança Social e Inclusão": 27,
+   "Saúde": 26,
+   "Orçamento, Finanças e Administração Pública": 20,
+   "Infraestruturas, Mobilidade e Habitação": 20,
+   "Agricultura e Pescas": 19,
+   "Ambiente e Energia": 19,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 18,
+   "Educação e Ciência": 17,
+   "Economia e Coesão Territorial": 16,
+   "Cultura, Comunicação, Juventude e Desporto": 5,
+   "Reforma do Estado e Poder Local": 4,
+   "Assuntos Europeus": 3,
+   "Defesa Nacional": 1
+  },
+  "JPP": {
+   "Sem baixa a comissão": 34,
+   "Infraestruturas, Mobilidade e Habitação": 10,
+   "Orçamento, Finanças e Administração Pública": 10,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 9,
+   "Educação e Ciência": 8,
+   "Trabalho, Segurança Social e Inclusão": 7,
+   "Saúde": 7,
+   "Reforma do Estado e Poder Local": 5,
+   "Agricultura e Pescas": 4,
+   "Cultura, Comunicação, Juventude e Desporto": 2,
+   "Mais de uma comissão": 2,
+   "Ambiente e Energia": 1,
+   "Economia e Coesão Territorial": 1
+  },
+  "PCP": {
+   "Trabalho, Segurança Social e Inclusão": 48,
+   "Sem baixa a comissão": 43,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 27,
+   "Infraestruturas, Mobilidade e Habitação": 25,
+   "Educação e Ciência": 24,
+   "Saúde": 21,
+   "Agricultura e Pescas": 13,
+   "Orçamento, Finanças e Administração Pública": 12,
+   "Cultura, Comunicação, Juventude e Desporto": 11,
+   "Economia e Coesão Territorial": 10,
+   "Ambiente e Energia": 10,
+   "Defesa Nacional": 5,
+   "Reforma do Estado e Poder Local": 4,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 4,
+   "Transparência e Estatuto dos Deputados": 1
+  },
+  "CH": {
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 95,
+   "Sem baixa a comissão": 74,
+   "Saúde": 50,
+   "Infraestruturas, Mobilidade e Habitação": 44,
+   "Agricultura e Pescas": 41,
+   "Orçamento, Finanças e Administração Pública": 36,
+   "Educação e Ciência": 30,
+   "Trabalho, Segurança Social e Inclusão": 28,
+   "Cultura, Comunicação, Juventude e Desporto": 23,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 23,
+   "Ambiente e Energia": 10,
+   "Economia e Coesão Territorial": 8,
+   "Defesa Nacional": 6,
+   "Reforma do Estado e Poder Local": 5,
+   "Assuntos Europeus": 4,
+   "Transparência e Estatuto dos Deputados": 3,
+   "Mais de uma comissão": 3
+  },
+  "PS": {
+   "Sem baixa a comissão": 39,
+   "Saúde": 25,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 24,
+   "Orçamento, Finanças e Administração Pública": 23,
+   "Infraestruturas, Mobilidade e Habitação": 19,
+   "Educação e Ciência": 16,
+   "Trabalho, Segurança Social e Inclusão": 15,
+   "Cultura, Comunicação, Juventude e Desporto": 14,
+   "Agricultura e Pescas": 13,
+   "Reforma do Estado e Poder Local": 11,
+   "Economia e Coesão Territorial": 9,
+   "Ambiente e Energia": 6,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 6,
+   "Defesa Nacional": 5,
+   "Mais de uma comissão": 2,
+   "Assuntos Europeus": 1
+  },
+  "IL": {
+   "Sem baixa a comissão": 29,
+   "Orçamento, Finanças e Administração Pública": 28,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 15,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 14,
+   "Infraestruturas, Mobilidade e Habitação": 12,
+   "Educação e Ciência": 11,
+   "Trabalho, Segurança Social e Inclusão": 8,
+   "Cultura, Comunicação, Juventude e Desporto": 7,
+   "Saúde": 7,
+   "Agricultura e Pescas": 5,
+   "Economia e Coesão Territorial": 3,
+   "Ambiente e Energia": 3,
+   "Reforma do Estado e Poder Local": 3,
+   "Mais de uma comissão": 1,
+   "Assuntos Europeus": 1
+  },
+  "CDS-PP": {
+   "Sem baixa a comissão": 15,
+   "Saúde": 14,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 11,
+   "Educação e Ciência": 7,
+   "Agricultura e Pescas": 6,
+   "Reforma do Estado e Poder Local": 6,
+   "Infraestruturas, Mobilidade e Habitação": 5,
+   "Trabalho, Segurança Social e Inclusão": 5,
+   "Orçamento, Finanças e Administração Pública": 4,
+   "Cultura, Comunicação, Juventude e Desporto": 4,
+   "Mais de uma comissão": 2,
+   "Ambiente e Energia": 2,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 1,
+   "Economia e Coesão Territorial": 1
+  },
+  "PSD": {
+   "Reforma do Estado e Poder Local": 14,
+   "Sem baixa a comissão": 13,
+   "Saúde": 13,
+   "Infraestruturas, Mobilidade e Habitação": 9,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 8,
+   "Educação e Ciência": 5,
+   "Cultura, Comunicação, Juventude e Desporto": 4,
+   "Agricultura e Pescas": 3,
+   "Mais de uma comissão": 3,
+   "Orçamento, Finanças e Administração Pública": 3,
+   "Economia e Coesão Territorial": 3,
+   "Ambiente e Energia": 3,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 1,
+   "Trabalho, Segurança Social e Inclusão": 1
+  },
+  "BE": {
+   "Sem baixa a comissão": 74,
+   "Trabalho, Segurança Social e Inclusão": 27,
+   "Assuntos Constitucionais, Direitos, Liberdades e Garantias": 22,
+   "Educação e Ciência": 18,
+   "Saúde": 15,
+   "Negócios Estrangeiros e Comunidades Portuguesas": 13,
+   "Orçamento, Finanças e Administração Pública": 12,
+   "Infraestruturas, Mobilidade e Habitação": 8,
+   "Ambiente e Energia": 6,
+   "Economia e Coesão Territorial": 5,
+   "Cultura, Comunicação, Juventude e Desporto": 4,
+   "Defesa Nacional": 3,
+   "Transparência e Estatuto dos Deputados": 3,
+   "Agricultura e Pescas": 3,
+   "Reforma do Estado e Poder Local": 1
+  }
+ },
+ "tempos": {
+  "Projeto de Resolução|ate_1a_votacao_generalidade": {
+   "n": 650,
+   "mediana": 14.0,
+   "p90": 79
+  },
+  "Projeto de Lei|ate_1a_votacao_generalidade": {
+   "n": 526,
+   "mediana": 14.0,
+   "p90": 184
+  },
+  "Proposta de Lei|ate_1a_votacao_generalidade": {
+   "n": 80,
+   "mediana": 39.0,
+   "p90": 113
+  },
+  "Proposta de Lei|ate_votacao_final_global": {
+   "n": 65,
+   "mediana": 81,
+   "p90": 178
+  },
+  "Proposta de Lei|ate_publicacao_lei": {
+   "n": 63,
+   "mediana": 111,
+   "p90": 225
+  },
+  "Proposta de Resolução|ate_publicacao_resolucao": {
+   "n": 18,
+   "mediana": 80.5,
+   "p90": 117
+  },
+  "Projeto de Resolução|ate_votacao_final_global": {
+   "n": 209,
+   "mediana": 84,
+   "p90": 231
+  },
+  "Projeto de Resolução|ate_publicacao_resolucao": {
+   "n": 405,
+   "mediana": 87,
+   "p90": 221
+  },
+  "Projeto de Lei|ate_votacao_final_global": {
+   "n": 78,
+   "mediana": 169.5,
+   "p90": 319
+  },
+  "Projeto de Lei|ate_publicacao_lei": {
+   "n": 75,
+   "mediana": 208,
+   "p90": 356
+  },
+  "Apreciação Parlamentar|ate_votacao_final_global": {
+   "n": 5,
+   "mediana": 91,
+   "p90": 91
+  }
+ },
+ "intervencoes": {
+  "total": 5282,
+  "por_gp": {
+   "PSD": 1050,
+   "CH": 928,
+   "PS": 831,
+   "IL": 513,
+   "L": 455,
+   "PCP": 389,
+   "CDS-PP": 330,
+   "BE": 269,
+   "PAN": 238,
+   "JPP": 219
+  },
+  "governo": 309
+ },
+ "relatorias": {
+  "PSD": 187,
+  "CH": 128,
+  "PS": 127,
+  "L": 41,
+  "IL": 36,
+  "CDS-PP": 17,
+  "PCP": 15,
+  "BE": 12,
+  "PAN": 9,
+  "JPP": 9
+ },
+ "ritmo": {
+  "PAN": {
+   "2025-06": 49,
+   "2025-07": 26,
+   "2025-08": 18,
+   "2025-09": 13,
+   "2025-10": 16,
+   "2025-11": 11,
+   "2025-12": 27,
+   "2026-01": 12,
+   "2026-02": 27,
+   "2026-03": 50,
+   "2026-04": 10,
+   "2026-05": 16,
+   "2026-06": 15,
+   "2026-07": 6,
+   "2026-09": 11,
+   "2026-10": 2,
+   "2026-11": 5
+  },
+  "L": {
+   "2025-06": 20,
+   "2025-07": 21,
+   "2025-08": 14,
+   "2025-09": 21,
+   "2025-10": 11,
+   "2025-11": 5,
+   "2025-12": 11,
+   "2026-01": 17,
+   "2026-02": 31,
+   "2026-03": 36,
+   "2026-04": 18,
+   "2026-05": 23,
+   "2026-06": 20,
+   "2026-07": 11,
+   "2026-08": 8,
+   "2026-09": 32,
+   "2026-11": 11
+  },
+  "JPP": {
+   "2025-06": 1,
+   "2025-07": 1,
+   "2025-08": 4,
+   "2025-09": 2,
+   "2025-10": 1,
+   "2025-12": 1,
+   "2026-01": 3,
+   "2026-02": 5,
+   "2026-03": 8,
+   "2026-04": 7,
+   "2026-05": 5,
+   "2026-06": 18,
+   "2026-07": 9,
+   "2026-08": 2,
+   "2026-09": 24,
+   "2026-11": 9
+  },
+  "PCP": {
+   "2025-06": 35,
+   "2025-07": 27,
+   "2025-08": 1,
+   "2025-09": 22,
+   "2025-10": 17,
+   "2025-11": 1,
+   "2025-12": 6,
+   "2026-01": 7,
+   "2026-02": 15,
+   "2026-03": 26,
+   "2026-04": 18,
+   "2026-05": 14,
+   "2026-06": 15,
+   "2026-07": 9,
+   "2026-08": 1,
+   "2026-09": 23,
+   "2026-10": 17,
+   "2026-11": 4
+  },
+  "CH": {
+   "2025-06": 34,
+   "2025-07": 46,
+   "2025-08": 19,
+   "2025-09": 29,
+   "2025-10": 7,
+   "2025-11": 2,
+   "2025-12": 11,
+   "2026-01": 24,
+   "2026-02": 51,
+   "2026-03": 61,
+   "2026-04": 25,
+   "2026-05": 50,
+   "2026-06": 46,
+   "2026-07": 26,
+   "2026-08": 16,
+   "2026-09": 24,
+   "2026-10": 2,
+   "2026-11": 10
+  },
+  "PS": {
+   "2025-06": 6,
+   "2025-07": 20,
+   "2025-08": 3,
+   "2025-09": 25,
+   "2025-10": 9,
+   "2025-11": 7,
+   "2025-12": 22,
+   "2026-01": 24,
+   "2026-02": 22,
+   "2026-03": 21,
+   "2026-04": 14,
+   "2026-05": 12,
+   "2026-06": 12,
+   "2026-07": 9,
+   "2026-09": 14,
+   "2026-10": 2,
+   "2026-11": 6
+  },
+  "IL": {
+   "2025-06": 20,
+   "2025-07": 9,
+   "2025-08": 2,
+   "2025-09": 6,
+   "2025-10": 6,
+   "2025-12": 11,
+   "2026-01": 7,
+   "2026-02": 12,
+   "2026-03": 9,
+   "2026-04": 7,
+   "2026-05": 18,
+   "2026-06": 11,
+   "2026-07": 7,
+   "2026-08": 1,
+   "2026-09": 15,
+   "2026-10": 4,
+   "2026-11": 2
+  },
+  "CDS-PP": {
+   "2025-06": 12,
+   "2025-07": 7,
+   "2025-09": 7,
+   "2025-10": 6,
+   "2025-11": 1,
+   "2026-01": 2,
+   "2026-02": 7,
+   "2026-03": 4,
+   "2026-04": 6,
+   "2026-05": 7,
+   "2026-06": 4,
+   "2026-07": 18,
+   "2026-09": 1,
+   "2026-10": 1
+  },
+  "PSD": {
+   "2025-06": 4,
+   "2025-07": 8,
+   "2025-09": 3,
+   "2025-10": 6,
+   "2025-11": 5,
+   "2026-01": 4,
+   "2026-02": 9,
+   "2026-03": 5,
+   "2026-04": 6,
+   "2026-05": 10,
+   "2026-06": 5,
+   "2026-07": 4,
+   "2026-09": 6,
+   "2026-10": 4,
+   "2026-11": 4
+  },
+  "BE": {
+   "2025-06": 17,
+   "2025-07": 7,
+   "2025-08": 2,
+   "2025-09": 10,
+   "2025-10": 9,
+   "2025-11": 1,
+   "2025-12": 6,
+   "2026-01": 38,
+   "2026-02": 20,
+   "2026-03": 13,
+   "2026-04": 19,
+   "2026-05": 19,
+   "2026-06": 11,
+   "2026-07": 14,
+   "2026-08": 5,
+   "2026-09": 20,
+   "2026-10": 3
+  }
+ }
+}

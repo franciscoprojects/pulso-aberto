@@ -1,0 +1,8 @@
+{
+  "blocos": {
+    "concordancia": { "ativo": false },
+    "apoio": { "ativo": false }
+  },
+  "periodo_eleitoral": { "ativo": false, "ate": null },
+  "contexto_governo": null
+}

@@ -26,3 +26,6 @@ export function ordenarPartidos(lista, chave = (x) => x) {
   const pos = (x) => { const i = ORDEM_PARTIDOS.indexOf(chave(x)); return i < 0 ? Infinity : i; };
   return [...lista].sort((a, b) => pos(a) - pos(b) || String(chave(a)).localeCompare(String(chave(b)), 'pt'));
 }
+
+// Lugares por grupo parlamentar na XVII Legislatura (dados abertos da AR, confirmados a 2026-11-29).
+export const LUGARES_XVII = Object.freeze({ PSD: 89, CH: 60, PS: 58, IL: 9, L: 6, PCP: 3, 'CDS-PP': 2, BE: 1, PAN: 1, JPP: 1 });

@@ -6,6 +6,8 @@ import { descobrirUrl, UA } from './src/descobrir.js';
 import { normalizarIniciativa, PARTIDOS_CONHECIDOS } from './src/normalize.js';
 import { validarAntesDePublicar } from './src/validar.js';
 import { paraSite, paraIndice, URL_OFICIAL } from './src/export.js';
+import { calcularEstatisticas } from './src/estatisticas/index.js';
+import { readFileSync, existsSync } from 'node:fs';
 
 const SAIDA = process.argv[2] ?? 'apps/web/src/data';
 const leg = LEGISLATURA_MVP;
@@ -18,7 +20,8 @@ const todos = JSON.parse(buf.toString('utf8')).filter((i) => i.IniLeg === leg);
 const gps = new Set(PARTIDOS_CONHECIDOS);
 for (const i of todos) for (const g of i.IniAutorGruposParlamentares ?? []) if (g.GP) gps.add(g.GP);
 const ctx = { partidos: gps, representados: [...gps], publicarTipo: () => 1 };
-const itens = todos.map((raw) => paraSite(raw, normalizarIniciativa(raw, ctx)));
+const normalizados = todos.map((raw) => ({ raw, n: normalizarIniciativa(raw, ctx) }));
+const itens = normalizados.map(({ raw, n }) => paraSite(raw, n));
 
 const maxDataFase = itens.map((i) => i.data_ultima_fase).filter(Boolean).sort().pop() ?? null;
 const semChave = todos.filter((i) => !i.IniId || !Array.isArray(i.IniEventos)).length;
@@ -42,4 +45,16 @@ writeFileSync(`${SAIDA}/meta.json`, JSON.stringify({
   consultado_em: new Date().toISOString().slice(0, 10), gerado_em: new Date().toISOString(),
   sha256: createHash('sha256').update(buf).digest('hex'), partidos: ordenarPartidos([...gps]),
 }, null, 1));
+// Estatísticas por grupo parlamentar (JSON/CSV estáticos; sem D1 nem Worker)
+const cfgPath = new URL('./estatisticas.config.json', import.meta.url);
+const cfgEst = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, 'utf8')) : {};
+const sha256 = createHash('sha256').update(buf).digest('hex');
+const est = calcularEstatisticas(normalizados, { dadosAte: maxDataFase, sha256, legislatura: leg }, cfgEst);
+const dirEst = `${SAIDA}/estatisticas`; mkdirSync(dirEst, { recursive: true });
+for (const [id, e] of Object.entries(est.envelopes)) {
+  writeFileSync(`${dirEst}/${id}.json`, JSON.stringify(e));
+  if (est.csv[id]) writeFileSync(`${dirEst}/${id}.csv`, est.csv[id]);
+}
+writeFileSync(`${dirEst}/_contexto.json`, JSON.stringify({ contexto_governo: est.contexto_governo ?? null, periodo_eleitoral: cfgEst.periodo_eleitoral ?? { ativo: false, ate: null } }));
+console.log('estatisticas:', Object.keys(est.envelopes).join(','));
 console.log(`escrito: ${itens.length} iniciativas em ${SAIDA}`);
