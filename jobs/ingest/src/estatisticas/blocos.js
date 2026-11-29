@@ -139,7 +139,7 @@ function areaDe(raw) {
   const c = comissaoDe(raw);
   if (c.size === 0) return { chave: 'sem_baixa', nome: SEM_BAIXA };
   if (c.size > 1) return { chave: 'multi', nome: MULTI };
-  const [[id, nome]] = [...c]; return { chave: id, nome };
+  const [[id, nome]] = [...c]; return { chave: id, nome: nome.replace(/^Comissão (de|da|do|dos|das) /i, '') };
 }
 
 export function areas(itens) {
@@ -181,7 +181,7 @@ export function tempos(itens) {
 export function debates(itens) {
   const unicas = new Map(); const rel = {};
   for (const { raw } of itens) {
-    for (const i of intervencoesDe(raw)) if (!unicas.has(i.idInt)) unicas.set(i.idInt, i);
+    for (const i of intervencoesDe(raw)) { const u = unicas.get(i.idInt); if (!u) unicas.set(i.idInt, { ...i, gps: new Set(i.gps) }); else { i.gps.forEach((g) => u.gps.add(g)); u.governo ||= i.governo; } } // união entre repetições do mesmo idInt
     for (const gp of relatoriasDe(raw)) inc(rel, gp);
   }
   const por = {}; let governo = 0;
