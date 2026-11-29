@@ -26,7 +26,11 @@ cmp('intervencoes', R.debates.dados.intervencoes.total_unicas, gold.intervencoes
 for (const [p, n] of Object.entries(R.debates.dados.intervencoes.por_grupo)) cmp(`interv ${p}`, n, gold.intervencoes.por_gp[p]);
 for (const [p, n] of Object.entries(R.debates.dados.relatorias)) cmp(`relat ${p}`, n, gold.relatorias[p]);
 for (const t of R.tempos.dados.tipos) { const g = gold.tempos[`${t.tipo}|ate_1a_votacao_generalidade`]; if (g && t.ate_1a_votacao) { cmp(`tempos ${t.tipo} 1a n`, t.ate_1a_votacao.n, g.n); cmp(`tempos ${t.tipo} 1a mediana`, t.ate_1a_votacao.mediana, g.mediana); } }
-console.log(`GOLDEN ok=${ok} diferencas=${dif.length}`); for (const d of dif.slice(0, 200)) console.log('DIF', d);
+const maxData = itens.map(({ n }) => n.ini.data_ultima_fase).filter(Boolean).sort().pop();
+const DATA_GOLDEN = '2026-11-27';
+console.log(`GOLDEN ok=${ok} diferencas=${dif.length} dados_ate=${maxData}`); for (const d of dif.slice(0, 200)) console.log('DIF', d);
+// Com os mesmos dados dos valores de referência, qualquer diferença é um erro de cálculo; com dados mais recentes é só deriva esperada.
+if (dif.length && maxData <= DATA_GOLDEN) { console.error('FALHA: diferenças com dados iguais aos de referência'); process.exitCode = 1; }
 // Diagnóstico das intervenções: orador com vários deputados do mesmo grupo?
 {
   const { jsonDuplo } = await import('./src/normalize.js'); const A = (v) => (Array.isArray(v) ? v : []);
