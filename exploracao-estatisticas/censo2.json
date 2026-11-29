@@ -1,0 +1,189 @@
+{
+ "comissao": {
+  "AccId": 2828,
+  "AguardaAgendamentoPlenario": 0,
+  "Audicoes": 71,
+  "Audiencias": 29,
+  "Competente": 2828,
+  "DataAgendamentoDiscussao": 0,
+  "DataAgendamentoPlenario": 2828,
+  "DataDistribuicao": 2828,
+  "DataDistruibuicaoSubcomissao": 0,
+  "DataEntrada": 0,
+  "DatafimApreciacaoPublica": 85,
+  "DatainicioApreciacaoPublica": 85,
+  "DataMotivoNaoParecer": 25,
+  "DataRelatorio": 0,
+  "DataRemessa": 0,
+  "DataReqAgendamentoPlenario": 0,
+  "DistribuicaoSubcomissao": 3,
+  "Documentos": 1429,
+  "GpAgendamentoPlenario": 0,
+  "IdComissao": 2828,
+  "Legislatura": 0,
+  "MotivoNaoParecer": 25,
+  "Nome": 2828,
+  "Numero": 2828,
+  "Observacao": 0,
+  "PareceresRecebidos": 248,
+  "PedidosParecer": 255,
+  "Prorrogado": 0,
+  "Publicacao": 1,
+  "PublicacaoRelatorio": 1,
+  "Relatores": 542,
+  "RemessaRedaccaoFinal": 0,
+  "Remessas": 767,
+  "Sessao": 0,
+  "Sigla": 0,
+  "Votacao": 496
+ },
+ "comissaoAm": {
+  "AccId": [
+   "\"119792\"",
+   "\"119928\""
+  ],
+  "Competente": [
+   "\"S\"",
+   "\"S\""
+  ],
+  "DataAgendamentoPlenario": [
+   "\"0001-01-01T00:00:00\"",
+   "\"0001-01-01T00:00:00\""
+  ],
+  "DataDistribuicao": [
+   "\"2026-09-23\"",
+   "\"2026-10-09\""
+  ],
+  "IdComissao": [
+   "\"8447\"",
+   "\"8456\""
+  ],
+  "Nome": [
+   "\"Comissão de Assuntos Constitucionais, Direitos, Liberdades e Garantias \"",
+   "\"Comissão de Trabalho, Segurança Social e Inclusão \""
+  ],
+  "Numero": [
+   "\"8447\"",
+   "\"8456\""
+  ],
+  "Documentos": [
+   "[{\"DataDocumento\":\"2026-09-23\",\"TipoDocumento\":\"Link\",\"TituloDocumento\":\"Recolha de contributos - Consulta pública\",\"URL\":\"https://www.parlamento.pt/Cidadania/Paginas/08_ContributosIniciativasII.aspx?ID_Ini=1014\"}]",
+   "[{\"DataDocumento\":\"2026-10-08\",\"TipoDocumento\":\"Link\",\"TituloDocumento\":\"Contributo - Consulta Pública\",\"URL\":\"https://www.parlamento.pt/Cidadania/Paginas/08_ContributosIniciativasII.aspx?ID_Ini=1047\"},{\"DataDocumento\":\"2026-11-04\",\"TipoDocumento\":\"Nota técnica\",\"TituloDocumento\":\"Nota Técnica\",\"URL\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a61585"
+  ],
+  "Relatores": [
+   "[{\"dataCessacao\":null,\"dataNomeacao\":null,\"gp\":\"PSD\",\"id\":\"8863\",\"motivoCessacao\":null,\"nome\":\"Dulcineia Catarina Moura\"}]",
+   "[{\"dataCessacao\":null,\"dataNomeacao\":null,\"gp\":\"PSD\",\"id\":\"7406\",\"motivoCessacao\":null,\"nome\":\"José Lago Gonçalves\"}]"
+  ],
+  "Votacao": [
+   "[{\"ausencias\":[\"L\",\"CDS-PP\"],\"data\":\"2026-10-21\",\"descricao\":null,\"detalhe\":\"A Favor: <I>PSD</I>, <I> CH</I>, <I> PS</I>, <I> IL</I>, <I> JPP</I><BR>Ausência: <I>L</I>, <I> CDS-PP</I>\",\"id\":\"193188\",\"publicacao\":null,\"resultado\":\"Aprovado\",\"reuniao\":\"59\",\"tipoReuniao\":null,\"unanime\":\"unanime\"}]",
+   "[{\"ausencias\":[\"L\"],\"data\":\"2026-03-03\",\"descricao\":null,\"detalhe\":\"A Favor: <I>PSD</I>, <I> CH</I>, <I> PS</I>, <I> IL</I><BR>Ausência: <I>L</I>\",\"id\":\"170945\",\"publicacao\":null,\"resultado\":\"Aprovado\",\"reuniao\":\"24\",\"tipoReuniao\":null,\"unanime\":\"unanime\"}]"
+  ],
+  "PareceresRecebidos": [
+   "[{\"link\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c304e50545338784d304e535256424d4c305276593356745a57353062334e4a626d6c6a6157463061585a685132397461584e7a5957387659574d304e475a694d4449744d544133596930304d6a63334c5745344e6a5974595455784e3249784e575577596d4e6b4c6e426b5a673d3d&fich=ac44fb02-107b-4277-a866-a517b15e0bcd",
+   "[{\"link\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c304e50545338784d304e535256424d4c305276593356745a57353062334e4a626d6c6a6157463061585a685132397461584e7a595738764e325a6a4d6a67324e444d744f44637a4e6930304d6d51784c54677a596a41744f4751795a5445304f544d794d44426a4c6e426b5a673d3d&fich=7fc28643-8736-42d1-83b0-8d2e1493200c"
+  ],
+  "PedidosParecer": [
+   "[{\"link\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c304e50545338784d304e535256424d4c305276593356745a57353062334e4a626d6c6a6157463061585a685132397461584e7a5957387659574d304e475a694d4449744d544133596930304d6a63334c5745344e6a5974595455784e3249784e575577596d4e6b4c6e426b5a673d3d&fich=ac44fb02-107b-4277-a866-a517b15e0bcd",
+   "[{\"link\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c304e50545338784d304e535256424d4c305276593356745a57353062334e4a626d6c6a6157463061585a685132397461584e7a595738764e325a6a4d6a67324e444d744f44637a4e6930304d6d51784c54677a596a41744f4751795a5445304f544d794d44426a4c6e426b5a673d3d&fich=7fc28643-8736-42d1-83b0-8d2e1493200c"
+  ],
+  "Remessas": [
+   "[{\"dataDocumento\":\"2026-03-03\",\"dataRemessa\":\"2026-03-03\",\"numeroOficio\":null,\"observacoes\":null,\"tipoRemessa\":\"Relatório/Parecer\"}]",
+   "[{\"dataDocumento\":\"2026-01-27\",\"dataRemessa\":\"2026-01-27\",\"numeroOficio\":null,\"observacoes\":null,\"tipoRemessa\":\"Relatório/Parecer\"}]"
+  ],
+  "Audiencias": [
+   "[{\"data\":\"2025-12-09\",\"id\":\"117604\",\"tipo\":\"AUD\"}]",
+   "[{\"data\":\"2026-07-02\",\"id\":\"117773\",\"tipo\":\"AUD\"},{\"data\":\"2026-07-16\",\"id\":\"117785\",\"tipo\":\"AUD\"},{\"data\":\"2026-09-08\",\"id\":\"127790\",\"tipo\":\"AUD\"}]"
+  ],
+  "DataMotivoNaoParecer": [
+   "\"2026-06-09\"",
+   "\"2025-09-24\""
+  ],
+  "MotivoNaoParecer": [
+   "\"Por não ter sido apresentado pelo deputado relator\"",
+   "\"A 6.ª- CECT constatou não ser possível emitir relatório , atento o curto prazo disponível para o efeito - Agendado para o Plenário de 26/09/2025\""
+  ],
+  "Audicoes": [
+   "[{\"data\":\"2026-06-19\",\"id\":\"180291\",\"tipo\":\"AUP\"},{\"data\":\"2026-06-19\",\"id\":\"180290\",\"tipo\":\"AUP\"},{\"data\":\"2026-06-19\",\"id\":\"180289\",\"tipo\":\"AUP\"},{\"data\":\"2026-06-19\",\"id\":\"180288\",\"tipo\":\"AUP\"}]",
+   "[{\"data\":\"2026-04-07\",\"id\":\"179983\",\"tipo\":\"AUP\"},{\"data\":\"2026-04-07\",\"id\":\"179982\",\"tipo\":\"AUP\"}]"
+  ],
+  "DatafimApreciacaoPublica": [
+   "\"2026-07-02\"",
+   "\"2025-08-28\""
+  ],
+  "DatainicioApreciacaoPublica": [
+   "\"2026-06-02\"",
+   "\"2025-07-29\""
+  ],
+  "Publicacao": [
+   "[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"0\",\"obs\":null,\"pag\":[\"2-4\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2025-07-09\",\"pubLeg\":\"XVII\",\"pubNr\":\"23\",\"pubSL\":\"1\",\"pubTipo\":\"DAR II série A\",\"pubTp\":\"A\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/s2a/17/01/023/2025-07-09/2?pgs=2-4&org=PLC\"}]"
+  ],
+  "PublicacaoRelatorio": [
+   "[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"0\",\"obs\":null,\"pag\":[\"2-4\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2025-07-09\",\"pubLeg\":\"XVII\",\"pubNr\":\"23\",\"pubSL\":\"1\",\"pubTipo\":\"DAR II série A\",\"pubTp\":\"A\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/s2a/17/01/023/2025-07-09/2?pgs=2-4&org=PLC\"}]"
+  ],
+  "DistribuicaoSubcomissao": [
+   "[{\"leg\":\"XVII\",\"nome\":\"Grupo de Trabalho – Audições sobre a alteração à Lei da Nacionalidade \",\"num\":\"8\",\"orgId\":\"8469\",\"publicacao\":null,\"sigla\":\"GT-AALN\"}]",
+   "[{\"leg\":\"XVII\",\"nome\":\"Grupo de Trabalho – Audições sobre a alteração à Lei da Nacionalidade \",\"num\":\"8\",\"orgId\":\"8469\",\"publicacao\":null,\"sigla\":\"GT-AALN\"}]"
+  ]
+ },
+ "deb": {
+  "dataReuniaoPlenaria": 1582,
+  "oradores": 1460
+ },
+ "debAm": [
+  "{\"dataReuniaoPlenaria\":\"2026-09-25\",\"oradores\":[{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"IL\",\"idCadastro\":\"6945\",\"nome\":\"Rodrigo Saraiva\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"10:02\",\"horaTermo\":\"13:09\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/6/37\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505678\",\"idPag\":null,\"obs\":null,\"pag\":[\"30-30\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30&org=PLC\"}],\"sumario\":\"Por mais transparência e um efetivo conhecimento do universo RTP; Recomenda ao Governo a realização de uma auditoria abrangente à RTP e o acompanhamento reforçado do aumento de capital de 20 milhões de euros; Valorização da dimensão regional no serviço público de media; Pela defesa, valorização e sustentabilidade do serviço público de rádio e de televisão; Transparência e participação na promoção do serviço público prestado pela RTP - Rádio e Televisão de Portugal; Pelo reforço da RTP, do serviço público e da democracia; Pela sustentabilidade, modernização e adequação do serviço público de media; Pela defesa e valorização do serviço público de televisão e de uma RTP independente, acessível e comprometida com a democracia, a ciência, a sustentabilidade e os direitos fundamentais.\",\"teor\":null},{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"CH\",\"idCadastro\":\"7330\",\"nome\":\"Jorge Galveias\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"10:02\",\"horaTermo\":\"13:09\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/6/38\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505679\",\"idPag\":null,\"obs\":null,\"pag\":[\"30-31\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30-31&org=PLC\"}],\"sumario\":\"Por mais transparência e um efetivo conhecimento do universo RTP; Recomenda ao Governo a realização de uma auditoria abrangente à RTP e o acompanhamento reforçado do aumento de capital de 20 milhões de euros; Valorização da dimensão regional no serviço público de media; Pela defesa, valorização e sustentabilidade do serviço público de rádio e de televisão; Transparência e participação na promoção do serviço público prestado pela RTP - Rádio e Televisão de Portugal; Pelo reforço da RTP, do serviço público e da democracia; Pela sustentabilidade, modernização e adequação do serviço público de media; Pela defesa e valorização do serviço público de televisão e de uma RTP independente, acessível e comprometida com a democracia, a ciência, a sustentabilidade e os direitos fundamentais.\",\"teor\":null},{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"JPP\",\"idCadastro\":\"9378\",\"nome\":\"Filipe Sousa\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"10:02\",\"horaTermo\":\"13:09\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/6/39\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":nul",
+  "{\"dataReuniaoPlenaria\":\"2026-10-07\",\"oradores\":[{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"CH\",\"idCadastro\":\"7342\",\"nome\":\"Rui Paulo Sousa\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"15:03\",\"horaTermo\":\"18:32\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/8/66\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505707\",\"idPag\":null,\"obs\":null,\"pag\":[\"60-61\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-10-08\",\"pubLeg\":\"XVII\",\"pubNr\":\"8\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/008/2026-10-08/60?pgs=60-61&org=PLC\"}],\"sumario\":\"Referendo para as políticas migratórias (Martim Mello Machado); Realização de um referendo sobre o estabelecimento de limites máximos para concessão de autorização de residência e sobre o estabelecimento de quotas de imigração; Recomenda ao Governo o reforço dos direitos e da integração das pessoas imigrantes em Portugal; Por maior investimento nos serviços públicos para acompanhar o crescimento da população e melhor servir quer os cidadãos nacionais quer os cidadãos imigrantes residentes no País.\",\"teor\":null},{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"L\",\"idCadastro\":\"6932\",\"nome\":\"Paulo Muacho\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"15:03\",\"horaTermo\":\"18:32\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/8/67\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505708\",\"idPag\":null,\"obs\":null,\"pag\":[\"62-63\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-10-08\",\"pubLeg\":\"XVII\",\"pubNr\":\"8\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/008/2026-10-08/62?pgs=62-63&org=PLC\"}],\"sumario\":\"Referendo para as políticas migratórias (Martim Mello Machado); Realização de um referendo sobre o estabelecimento de limites máximos para concessão de autorização de residência e sobre o estabelecimento de quotas de imigração; Recomenda ao Governo o reforço dos direitos e da integração das pessoas imigrantes em Portugal; Por maior investimento nos serviços públicos para acompanhar o crescimento da população e melhor servir quer os cidadãos nacionais quer os cidadãos imigrantes residentes no País.\",\"teor\":null},{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"CH\",\"idCadastro\":\"7336\",\"nome\":\"Pedro Pinto\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"15:03\",\"horaTermo\":\"18:32\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/8/68\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505709\",\"idPag\":null,\"obs\":null,\"pag\":[\"63-63\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-10-08\",\"pubLeg\":\"XVII\",\"pubNr\":\"8\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/008/2026-10-08/63?pgs=63&org=PLC\"}],\"sumario\":\"Referendo para as políticas migratórias (Martim Mello Machado); Realização de um referendo sobre o estabelecimento de limites máximos para concessão de autorização de residência e sobre o estabelecimento de quotas de imigração; Recomenda ao Governo o ref"
+ ],
+ "orad": {
+  "convidados": 26986,
+  "deputadosOradores": 26055,
+  "faseDebate": 0,
+  "faseSessao": 26986,
+  "horaInicio": 26986,
+  "horaTermo": 26986,
+  "linkVideo": 26653,
+  "membrosGoverno": 26986,
+  "publicacao": 26986,
+  "sumario": 26986,
+  "teor": 0
+ },
+ "oradAm": [
+  "{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"IL\",\"idCadastro\":\"6945\",\"nome\":\"Rodrigo Saraiva\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"10:02\",\"horaTermo\":\"13:09\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/6/37\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505678\",\"idPag\":null,\"obs\":null,\"pag\":[\"30-30\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30&org=PLC\"}],\"sumario\":\"Por mais transparência e um efetivo conhecimento do universo RTP; Recomenda ao Governo a realização de uma auditoria abrangente à RTP e o acompanhamento reforçado do aumento de capital de 20 milhões de euros; Valorização da dimensão regional no serviço público de media; Pela defesa, valorização e sustentabilidade do serviço público de rádio e de televisão; Transparência e participação na promoção do serviço público prestado pela RTP - Rádio e Televisão de Portugal; Pelo reforço da RTP, do serviço público e da democracia; Pela sustentabilidade, modernização e adequação do serviço público de media; Pela defesa e valorização do serviço público de televisão e de uma RTP independente, acessível e comprometida com a democracia, a ciência, a sustentabilidade e os direitos fu",
+  "{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"CH\",\"idCadastro\":\"7330\",\"nome\":\"Jorge Galveias\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"10:02\",\"horaTermo\":\"13:09\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/6/38\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505679\",\"idPag\":null,\"obs\":null,\"pag\":[\"30-31\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30-31&org=PLC\"}],\"sumario\":\"Por mais transparência e um efetivo conhecimento do universo RTP; Recomenda ao Governo a realização de uma auditoria abrangente à RTP e o acompanhamento reforçado do aumento de capital de 20 milhões de euros; Valorização da dimensão regional no serviço público de media; Pela defesa, valorização e sustentabilidade do serviço público de rádio e de televisão; Transparência e participação na promoção do serviço público prestado pela RTP - Rádio e Televisão de Portugal; Pelo reforço da RTP, do serviço público e da democracia; Pela sustentabilidade, modernização e adequação do serviço público de media; Pela defesa e valorização do serviço público de televisão e de uma RTP independente, acessível e comprometida com a democracia, a ciência, a sustentabilidade e os direitos ",
+  "{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"JPP\",\"idCadastro\":\"9378\",\"nome\":\"Filipe Sousa\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"10:02\",\"horaTermo\":\"13:09\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/6/39\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505680\",\"idPag\":null,\"obs\":null,\"pag\":[\"31-32\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/31?pgs=31-32&org=PLC\"}],\"sumario\":\"Por mais transparência e um efetivo conhecimento do universo RTP; Recomenda ao Governo a realização de uma auditoria abrangente à RTP e o acompanhamento reforçado do aumento de capital de 20 milhões de euros; Valorização da dimensão regional no serviço público de media; Pela defesa, valorização e sustentabilidade do serviço público de rádio e de televisão; Transparência e participação na promoção do serviço público prestado pela RTP - Rádio e Televisão de Portugal; Pelo reforço da RTP, do serviço público e da democracia; Pela sustentabilidade, modernização e adequação do serviço público de media; Pela defesa e valorização do serviço público de televisão e de uma RTP independente, acessível e comprometida com a democracia, a ciência, a sustentabilidade e os direitos f"
+ ],
+ "conj": {
+  "autor": 9204,
+  "dataEntrada": 0,
+  "descTipo": 9204,
+  "id": 9204,
+  "leg": 9204,
+  "nr": 9204,
+  "publicacao": 8758,
+  "sel": 9204,
+  "tipo": 9204,
+  "titulo": 9204
+ },
+ "conjAm": [
+  "{\"autor\":\"JPP\",\"dataEntrada\":null,\"descTipo\":\"Projeto de Resolução\",\"id\":\"377219\",\"leg\":\"XVII\",\"nr\":\"1247\",\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"76941\",\"obs\":null,\"pag\":[\"30-44\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30-44&org=PLC\"},{\"debateDtReu\":null,\"idAct\":null,\"id",
+  "{\"autor\":\"PS\",\"dataEntrada\":null,\"descTipo\":\"Projeto de Resolução\",\"id\":\"377224\",\"leg\":\"XVII\",\"nr\":\"1250\",\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"76941\",\"obs\":null,\"pag\":[\"30-44\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30-44&org=PLC\"},{\"debateDtReu\":null,\"idAct\":null,\"idD",
+  "{\"autor\":\"BE\",\"dataEntrada\":null,\"descTipo\":\"Projeto de Resolução\",\"id\":\"377238\",\"leg\":\"XVII\",\"nr\":\"1254\",\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"76941\",\"obs\":null,\"pag\":[\"30-44\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30-44&org=PLC\"},{\"debateDtReu\":null,\"idAct\":null,\"idD"
+ ],
+ "pub": {
+  "debateDtReu": 0,
+  "idAct": 0,
+  "idDeb": 0,
+  "idInt": 137,
+  "idPag": 3502,
+  "obs": 84,
+  "pag": 3565,
+  "pagFinalDiarioSupl": 24,
+  "pubdt": 3639,
+  "pubLeg": 3639,
+  "pubNr": 3639,
+  "pubSL": 3639,
+  "pubTipo": 3639,
+  "pubTp": 3639,
+  "supl": 24,
+  "URLDiario": 3639
+ }
+}
