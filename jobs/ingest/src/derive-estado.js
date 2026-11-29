@@ -8,6 +8,8 @@ import { norm } from './texto.js';
  * @param {{tipo_desc:string, eventos:Evento[]}} ini
  * @returns {{marco:string, decisao:string|null, decisao_data:string|null, votacao_decisiva_id:string|null, regra:string}}
  */
+const FASES_VOTO_UNICO = new Set(['votacao deliberacao', 'votacao final', 'votacao global']);
+
 export function derivarEstado(ini) {
   const eventos = [...ini.eventos].sort((a, b) => (a.data ?? '').localeCompare(b.data ?? ''));
   const fases = eventos.map((e) => ({ ...e, n: norm(e.fase) }));
@@ -32,8 +34,9 @@ export function derivarEstado(ini) {
   if (retirada) return { marco: 'encerrada', decisao: 'retirada', decisao_data: retirada.data ?? null, votacao_decisiva_id: null, regra: 'R1' };
 
   const vfg = ultima(votosDe((e) => e.n.includes('votacao final global')));
-  const deliberacao = norm(ini.tipo_desc).includes('deliberacao');
-  const vd = deliberacao ? ultima(votosDe((e) => e.n.includes('votacao deliberacao'))) : null;
+  // R3 (confirmada com dados reais 2026-11-29): Projetos de Resolução, Deliberação, Inquéritos e Propostas de
+  // Resolução são decididos numa só votação, cuja fase se chama "Votação Deliberação", "Votação final" ou "Votação global".
+  const vd = ultima(votosDe((e) => FASES_VOTO_UNICO.has(e.n)));
   const vg = ultima(votosDe((e) => e.n.includes('votacao na generalidade')));
 
   const mapa = (v) => resultadoDecisao[norm(v.resultado)] ?? null;
