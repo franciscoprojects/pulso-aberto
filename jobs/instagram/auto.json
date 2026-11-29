@@ -2,7 +2,7 @@
   "_nota": "Interruptor da publicação automática. ativo: false = ensaio (só gera); true = publica sempre (exige páginas no ar); \"auto\" = publica só quando TODAS as páginas de paginas_obrigatorias responderem 200 (ligação em cadeia: a Fase A fica completa quando a secção de estatísticas existir). modo_eleitoral: true = nunca publica.",
   "ativo": "auto",
   "modo_eleitoral": false,
-  "paginas_obrigatorias": ["/", "/sobre/", "/privacidade/", "/metodologia/", "/contacto/", "/estatisticas/"],
+  "paginas_obrigatorias": ["/", "/sobre/", "/privacidade/", "/metodologia/", "/contacto/", "/partidos-em-numeros/"],
   "max_por_dia": 1,
   "max_leis_por_semana": 4,
   "janela_individual_dias": 14
