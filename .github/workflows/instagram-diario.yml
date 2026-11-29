@@ -26,7 +26,7 @@ jobs:
       IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
       IG_USER: "17841463798129940"
       GH_TOKEN: ${{ github.token }}
-      SITE: https://pulso-aberto-site.pulsoaberto.workers.dev
+      SITE: https://pulsoaberto.pt
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -74,7 +74,7 @@ jobs:
         if: steps.decidir.outputs.publicar == 'true'
         run: |
           set -eu
-          for p in / /sobre/ /privacidade/; do c=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE$p"); echo "$p -> $c"; [ "$c" = 200 ] || { echo "site/página legal indisponível: não publica"; exit 1; }; done
+          for p in / /sobre/ /privacidade/ /metodologia/ /contacto/; do c=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE$p"); echo "$p -> $c"; [ "$c" = 200 ] || { echo "site/página legal indisponível: não publica"; exit 1; }; done
       - name: Guardar pacote no repositório (URL público das imagens)
         id: commit
         if: steps.decidir.outputs.publicar == 'true'
