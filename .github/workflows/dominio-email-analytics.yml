@@ -16,8 +16,7 @@ jobs:
         run: |
           set -u
           api() { curl -sS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
-          show() { python3 -c 'import sys,json
-d=json.load(sys.stdin);print("success:",d.get("success"),"erros:",d.get("errors"));r=d.get("result");print(json.dumps(r)[:600] if r is not None else "")'; }
+          show() { python3 -c 'import sys,json; d=json.load(sys.stdin); r=d.get("result"); print("success:",d.get("success"),"erros:",d.get("errors")); print(json.dumps(r)[:600] if r is not None else "")'; }
           ZID=$(api "https://api.cloudflare.com/client/v4/zones?name=$DOMINIO" | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"][0]["id"])')
           echo "== Email Routing: ativar"
           api -X POST "https://api.cloudflare.com/client/v4/zones/$ZID/email/routing/dns" | show
