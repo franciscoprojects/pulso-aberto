@@ -8,7 +8,11 @@ const caminho = Astro.url.pathname;
 const ativo = (h) => (h === '/' ? caminho === '/' || caminho.startsWith('/p/') : caminho.startsWith(h));
 const trilho = migalhas ?? (caminho === '/' ? null : [['Início', '/'], [titulo || '']]);
 const completo = titulo ? `${titulo} · Pulso Aberto` : 'Pulso Aberto';
-const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/metodologia-estatisticas/', 'Como lemos as estatísticas'], ['/privacidade/', 'Privacidade'], ['/neutralidade-e-financiamento/', 'Neutralidade e financiamento'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados'], ['/enquadramento-legal/', 'Enquadramento legal'], ['/o-que-vai-mudar/', 'O que vai mudar'], ['/contacto/', 'Contacto']];
+const grupos = [
+  ['O projeto', [['/sobre/', 'Sobre'], ['/o-que-vai-mudar/', 'O que vai mudar'], ['/contacto/', 'Contacto']]],
+  ['Dados e método', [['/partidos-em-numeros/', 'Os partidos em números'], ['/metodologia/', 'Metodologia'], ['/metodologia-estatisticas/', 'Como lemos as estatísticas'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados']]],
+  ['Legal', [['/privacidade/', 'Privacidade'], ['/neutralidade-e-financiamento/', 'Neutralidade e financiamento'], ['/enquadramento-legal/', 'Enquadramento legal']]],
+];
 ---
 <!doctype html>
 <html lang="pt-PT">
@@ -27,11 +31,11 @@ const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/',
   <meta property="og:locale" content="pt_PT" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style is:global>
-    :root { color-scheme: light dark; --bg:#f7f6f2; --fg:#1d2326; --mut:#4f5a5f; --card:#fff; --bd:#d9d6cc; --ctl:#6f777a; --pri:#0b6e75; --pri-fg:#fff; --warn:#8a4b00; --ok:#1d6b3a; --bad:#9b2c2c; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --ctl:#7d8a8e; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; } }
+    :root { color-scheme: light dark; --bg:#f7f6f2; --fg:#1d2326; --mut:#4f5a5f; --card:#fff; --bd:#d9d6cc; --ctl:#6f777a; --sel:#e3f0f0; --pri:#0b6e75; --pri-fg:#fff; --warn:#8a4b00; --ok:#1d6b3a; --bad:#9b2c2c; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --ctl:#7d8a8e; --sel:#1f3235; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; } }
     :root[data-theme="light"] { color-scheme: light; }
     :root[data-theme="dark"] { color-scheme: dark; }
-    :root[data-theme="dark"] { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --ctl:#7d8a8e; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; }
+    :root[data-theme="dark"] { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --ctl:#7d8a8e; --sel:#1f3235; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; }
     :root[data-theme="dark"] .previa { color:#1b1200; }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -51,7 +55,7 @@ const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/',
     @media (prefers-color-scheme: dark) { .previa { color:#1b1200; } }
     .aviso-topo { background:var(--card); border-bottom:1px solid var(--bd); text-align:center; padding:.35rem 1rem; line-height:1.3; font-size:.88rem; color:var(--mut); }
     .aviso-bloco { border-left:4px solid var(--pri); }
-    button.tema { position:relative; display:inline-flex; align-items:center; width:3.4rem; height:1.8rem; padding:0 .4rem; border-radius:999px; border:1px solid var(--bd); background:var(--card); font-size:.85rem; line-height:1; }
+    button.tema { position:relative; display:inline-flex; align-items:center; width:3.4rem; height:1.8rem; min-height:0; padding:0 .4rem; border-radius:999px; border:1px solid var(--bd); background:var(--card); font-size:.85rem; line-height:1; }
     button.tema[hidden] { display:none; }
     .tema .bola { position:absolute; top:.17rem; left:.2rem; width:1.3rem; height:1.3rem; border-radius:50%; background:var(--pri); color:var(--pri-fg); display:grid; place-items:center; font-size:.85rem; transition:transform .15s ease; } .tema .bola::before { content:"☀"; } .tema[aria-checked="true"] .bola::before { content:"☾"; }
     .tema[aria-checked="true"] .bola { transform:translateX(1.55rem); }
@@ -82,7 +86,8 @@ const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/',
     .selo { display:inline-block; font-size:.8rem; font-weight:600; padding:.1rem .55rem; border-radius:999px; border:1px solid var(--ctl); color:var(--fg); }
     .selo.em_curso { border-style:dashed; } .selo.aprovada::before { content:"✓ " / ""; } .selo.rejeitada::before { content:"✕ " / ""; }
     footer.site { border-top:1px solid var(--bd); background:var(--card); padding:1.2rem 0 2rem; font-size:.9rem; }
-    footer.site ul { list-style:none; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:0 .75rem; } footer.site li a { display:inline-flex; align-items:center; min-height:36px; }
+    .rodape-grupos { display:grid; gap:.5rem 2rem; margin:.8rem 0; } .rodape-grupos h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); margin:.4rem 0 0; } @media (min-width: 40rem) { .rodape-grupos { grid-template-columns:repeat(3,auto); justify-content:start; } }
+    footer.site ul { list-style:none; padding:0; margin:.2rem 0; display:flex; flex-direction:column; } footer.site li a { display:inline-flex; align-items:center; min-height:36px; }
     .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     .tabela { overflow-x:auto; margin:1rem 0; } .tabela table { border-collapse:collapse; min-width:36rem; font-size:.92rem; } .tabela th, .tabela td { border:1px solid var(--bd); padding:.4rem .6rem; text-align:left; vertical-align:top; }
     .texto :where(p,ul,ol){ max-width: 42rem; } .texto h1{ margin-top:0 }
@@ -92,7 +97,7 @@ const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/',
 <body>
   <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
   {!versao.publico && <div class="previa" role="note">Pré-visualização: ainda não é a versão pública.</div>}
-  <aside class="aviso-topo" aria-label="Aviso"><strong>Votações em preparação.</strong> <span class="so-largo">Estamos a tratar dos requisitos legais e de privacidade para as abrir ao público com segurança. Até lá, esta plataforma é só de consulta.</span><span class="so-estreito">Só consulta.</span> <a href="/o-que-vai-mudar/">Saber mais<span class="visually-hidden"> sobre as votações em preparação</span></a></aside>
+  <aside class="aviso-topo" aria-label="Aviso"><strong>Votações em preparação.</strong> <span class="so-largo">Estamos a tratar dos requisitos legais e de privacidade para as abrir ao público com segurança. Até lá, esta plataforma é só de consulta.</span><span class="so-estreito">Só consulta.</span> <a href="/#a-seguir">Saber mais<span class="visually-hidden"> sobre as votações em preparação</span></a></aside>
   <header class="site"><div class="wrap">
     <a class="marca" href="/" aria-label="Pulso Aberto, Transparência e Opinião Pública — início"><img class="logo logo-claro" src="/marca/logo-claro.svg" width="180" height="48" alt="" /><img class="logo logo-escuro" src="/marca/logo-escuro.svg" width="180" height="48" alt="" /></a>
     <div class="topo"><button type="button" id="tema" class="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Alternar entre tema claro e escuro" hidden><span class="bola" aria-hidden="true"></span></button></div>
@@ -101,7 +106,7 @@ const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/',
   <main id="conteudo"><div class="wrap">{trilho && <nav class="migalhas" aria-label="Localização"><ol>{trilho.map(([t, h], i) => <li>{h && i < trilho.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>}<slot /></div></main>
   <footer class="site"><div class="wrap">
     <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">Versão {versao.VERSAO} · {fmtData(versao.DATA_VERSAO)}</a></p>
-    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a class="ext-instagram" href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me">Instagram @pulsoaberto.pt<span class="visually-hidden"> (abre noutro separador)</span></a></li></ul>
+    <nav class="rodape-grupos" aria-label="Rodapé">{grupos.map(([t, l], i) => <div><h2>{t}</h2><ul>{l.map(([h, x]) => <li><a href={h}>{x}</a></li>)}{i === 0 && <li><a class="ext-instagram" href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me">Instagram @pulsoaberto.pt<span class="visually-hidden"> (abre noutro separador)</span></a></li>}</ul></div>)}</nav>
     <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
   </div></footer>
   <script is:inline>

@@ -52,7 +52,7 @@ export function ficheirosSite(raiz) {
   return [
     ...w('src/pages'), ...w('src/layouts'), ...w('src/components'),
     ...w('src/lib', (x) => !x.endsWith('estatisticas-textos.js')),
-    join(raiz, 'public/lista.js'), join(raiz, 'public/favicon.svg'), ...w('public/marca'), join(raiz, 'site.config.json'),
+    ...ficheiros(join(raiz, 'public'), (x) => x.endsWith('.js')), join(raiz, 'public/favicon.svg'), ...w('public/marca'), join(raiz, 'site.config.json'),
   ].filter((f) => existsSync(f));
 }
 

@@ -8,7 +8,7 @@ import { verificar, atualizar } from '../scripts/lib-versoes.mjs';
 // Cópia mínima do que a verificação lê, para testar sem tocar no repositório.
 function copia() {
   const d = mkdtempSync(join(tmpdir(), 'versoes-'));
-  for (const p of ['content', 'src/pages', 'src/layouts', 'src/components', 'src/lib', 'public/marca', 'site.config.json', 'public/lista.js', 'public/favicon.svg']) {
+  for (const p of ['content', 'src/pages', 'src/layouts', 'src/components', 'src/lib', 'public/marca', 'site.config.json', 'public/lista.js', 'public/home.js', 'public/favicon.svg']) {
     try { mkdirSync(join(d, p, '..'), { recursive: true }); cpSync(p, join(d, p), { recursive: true }); } catch { /* ausente */ }
   }
   return d;
