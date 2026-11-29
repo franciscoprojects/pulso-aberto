@@ -3,6 +3,7 @@
     "pacote": "assets/posts/2026-11-30-partidos-em-numeros",
     "requer": "/partidos-em-numeros/",
     "verificado": false,
-    "_nota": "Publica quando a página requerida responder 200 e 'verificado' for true (números do pacote conferidos com a página do site). Publica uma única vez (deteção pela primeira linha da legenda na conta)."
+    "_nota": "Publica quando a página requerida responder 200 e 'verificado' for true (números do pacote conferidos com a página do site). Publica uma única vez (deteção pela primeira linha da legenda na conta). 'nao_antes_de': data mínima (Lisboa); a publicação é sempre às 19h. Decisão do Francisco (2026-11-29): sai a 30/11 às 19h, só se a página estiver no ar e os números validados.",
+    "nao_antes_de": "2026-11-30"
   }
 ]

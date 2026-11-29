@@ -39,6 +39,7 @@ async function agendadoPronto() {
   const limite = config.max_por_dia + (hoje.endsWith('-01') ? 1 : 0); // dia 1: lei/resumo às 14h + mensal às 19h
   if (posts.filter((p) => dataLisboa(new Date(p.timestamp)) === hoje).length >= limite) { console.log('agendado: limite diário atingido'); return null; }
   for (const a of agendados) {
+    if (a.nao_antes_de && hoje < a.nao_antes_de) { console.log(`agendado ${a.pacote}: só a partir de ${a.nao_antes_de}`); continue; }
     if (!a.verificado) { console.log(`agendado ${a.pacote}: aguarda verificação`); continue; }
     const primeira = readFileSync(path.join(a.pacote, 'legenda.txt'), 'utf8').split('\n')[0].trim();
     if (posts.some((p) => (p.caption ?? '').trim().startsWith(primeira))) continue;
