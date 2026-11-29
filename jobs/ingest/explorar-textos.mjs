@@ -33,10 +33,17 @@ for (const i of amostra) {
   res.por_magia = res.por_magia ?? {}; res.por_magia[magia === '%PDF' ? 'pdf' : 'docx'] = (res.por_magia[magia === '%PDF' ? 'pdf' : 'docx'] ?? 0) + 1;
   let t; try { t = texto(buf, e); } catch (err) { res.falha_extracao++; if ((res.erros ??= []).length < 4) res.erros.push(`${e} ${buf.length}B inicio=${JSON.stringify(buf.subarray(0, 8).toString('latin1'))} ${String(err.message).slice(0, 120).replace(/\n/g, ' ')}`); continue; }
   res.ok++; res.comprimentos.push(t.length);
+  const obj = t.match(/Artigo\s+1\.?\s*[º°o]\s*\n?\s*(?:\(?Objeto\)?|Objecto)?\s*([\s\S]{20,600}?)(?:\n\s*Artigo\s+2|$)/i); const resolve = t.match(/(?:Assembleia da República resolve|AR resolve|resolve[,]? (?:nos termos|ao abrigo)[\s\S]{0,160}?)(?:que|:)\s*([\s\S]{20,500})/i);
+  const lei = /lei/i.test(i.IniDescTipo), res_ = /resolu/i.test(i.IniDescTipo); (res.alvo ??= { leis: 0, leis_objeto: 0, resolucoes: 0, resolucoes_resolve: 0, outros: 0 });
+  if (lei) { res.alvo.leis++; if (obj) res.alvo.leis_objeto++; } else if (res_) { res.alvo.resolucoes++; if (resolve) res.alvo.resolucoes_resolve++; } else res.alvo.outros++;
+  if (lei && obj && (res.ex_obj ??= []).length < 3) res.ex_obj.push(`[${i.IniDescTipo} ${i.IniNr}] ${obj[1].replace(/\s+/g, ' ').slice(0, 260)}`);
+  if (res_ && resolve && (res.ex_res ??= []).length < 3) res.ex_res.push(`[${i.IniDescTipo} ${i.IniNr}] ${resolve[1].replace(/\s+/g, ' ').slice(0, 260)}`);
   const ex = /exposi[çc][ãa]o\s+de\s+motivos/i.test(t), pre = /pre[âa]mbulo/i.test(t); if (ex) res.com_exposicao++; if (pre) res.com_preambulo++;
   if (exemplos.length < 4 && ex) { const k = t.search(/exposi[çc][ãa]o\s+de\s+motivos/i); exemplos.push(`[${i.IniDescTipo} ${i.IniNr}] ${t.slice(k, k + 500).replace(/\s+/g, ' ')}`); }
 }
 const c = res.comprimentos.sort((a, b) => a - b);
-console.log('AMOSTRA', amostra.length, JSON.stringify({ ...res, comprimentos: undefined, mediana_chars: c[Math.floor(c.length / 2)] ?? null, p10: c[Math.floor(c.length * 0.1)] ?? null }));
+console.log('AMOSTRA', amostra.length, JSON.stringify({ ...res, ex_obj: undefined, ex_res: undefined, comprimentos: undefined, mediana_chars: c[Math.floor(c.length / 2)] ?? null, p10: c[Math.floor(c.length * 0.1)] ?? null }));
 for (const x of exemplos) console.log('EXEMPLO', x);
+for (const x of res.ex_obj ?? []) console.log('OBJETO', x);
+for (const x of res.ex_res ?? []) console.log('RESOLVE', x);
 rmSync(tmp, { recursive: true, force: true });
