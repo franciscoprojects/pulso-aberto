@@ -19,11 +19,11 @@ cmp('votacoes principais', R.posicoes.dados.n_votacoes_principais, gold.votacoes
 cmp('explicitas', R.posicoes.dados.explicitas, gold.votacoes.explicitas_nao_unanimes);
 cmp('unanimes', R.posicoes.dados.unanimes, gold.votacoes.unanimes);
 for (const p of R.posicoes.dados.partidos) for (const k of ['favor', 'contra', 'abstencao']) cmp(`posicoes ${p.partido} ${k}`, p.contagens[k], gold.posicoes[p.partido]?.[k] ?? 0);
-for (const p of R.concordancia.dados.pares) { cmp(`concord ${p.a}|${p.b} n`, p.n, gold.concordancia_n[`${p.a}|${p.b}`]); cmp(`concord ${p.a}|${p.b} %`, p.coincide, gold.concordancia_pct[`${p.a}|${p.b}`]); }
+for (const p of R.concordancia.dados.pares) { const k = `${p.a}|${p.b}` in gold.concordancia_n ? `${p.a}|${p.b}` : `${p.b}|${p.a}`; cmp(`concord ${k} n`, p.n, gold.concordancia_n[k]); cmp(`concord ${k} %`, p.coincide, gold.concordancia_pct[k]); }
 for (const a of R.apoio.dados.autores) { cmp(`apoio ${a.autor} n_ini`, a.iniciativas, gold.apoio_n_iniciativas[a.autor]); for (const v of a.votantes) cmp(`apoio ${a.autor}->${v.partido} n`, v.n, gold.apoio[a.autor]?.[v.partido]?.n); }
 for (const c of R.areas.dados.comissoes) cmp(`area ${c.nome}`, c.iniciativas, gold.comissoes[c.nome]); cmp('sem baixa', R.areas.dados.sem_baixa?.iniciativas, gold.comissoes['Sem baixa a comissão']);
 cmp('intervencoes', R.debates.dados.intervencoes.total_unicas, gold.intervencoes.total); cmp('governo', R.debates.dados.intervencoes.governo, gold.intervencoes.governo);
 for (const [p, n] of Object.entries(R.debates.dados.intervencoes.por_grupo)) cmp(`interv ${p}`, n, gold.intervencoes.por_gp[p]);
 for (const [p, n] of Object.entries(R.debates.dados.relatorias)) cmp(`relat ${p}`, n, gold.relatorias[p]);
 for (const t of R.tempos.dados.tipos) { const g = gold.tempos[`${t.tipo}|ate_1a_votacao_generalidade`]; if (g && t.ate_1a_votacao) { cmp(`tempos ${t.tipo} 1a n`, t.ate_1a_votacao.n, g.n); cmp(`tempos ${t.tipo} 1a mediana`, t.ate_1a_votacao.mediana, g.mediana); } }
-console.log(`GOLDEN ok=${ok} diferencas=${dif.length}`); for (const d of dif.slice(0, 60)) console.log('DIF', d);
+console.log(`GOLDEN ok=${ok} diferencas=${dif.length}`); for (const d of dif.slice(0, 200)) console.log('DIF', d);

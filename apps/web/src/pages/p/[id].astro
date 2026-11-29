@@ -8,9 +8,8 @@ const estado = rotuloEstado(p.marco, p.decisao);
 const v = p.votacao;
 const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos, v.partidos.flatMap((x) => x.posicoes.filter((q) => q.posicao === pos).map((q) => ({ partido: x.partido, n: q.n_deputados })))]).filter(([, l]) => l.length) : [];
 ---
-<Base titulo={`${p.tipo} ${p.numero ?? ''}: ${p.titulo}`.slice(0, 110)} descricao={`${p.tipo} ${p.numero ?? ''}. ${estado}. Proponentes: ${rotuloProponentes(p)}.`}>
-  <p><a href="/">← Todas as propostas</a></p>
-  <p><span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{estado}</span> <span class="mut">{p.tipo} {p.numero}</span></p>
+<Base migalhas={[['Propostas', '/'], [`${p.tipo} ${p.numero ?? ''}`.trim()]]} titulo={`${p.tipo} ${p.numero ?? ''}: ${p.titulo}`.slice(0, 110)} descricao={`${p.tipo} ${p.numero ?? ''}. ${estado}. Proponentes: ${rotuloProponentes(p)}.`}>
+    <p><span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{estado}</span> <span class="mut">{p.tipo} {p.numero}</span></p>
   <h1>{p.titulo}</h1>
   <dl class="ficha">
     <dt>Proponentes</dt><dd>{rotuloProponentes(p)}</dd>

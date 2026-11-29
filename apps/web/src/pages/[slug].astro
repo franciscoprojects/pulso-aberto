@@ -7,7 +7,7 @@ export function getStaticPaths() {
   return readdirSync('src/textos').filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')).filter((n) => MAPA[n]).map((n) => {
     const md = readFileSync(`src/textos/${n}.md`, 'utf8');
     const titulo = md.match(/^#\s+(.+)$/m)?.[1] ?? n;
-    return { params: { slug: MAPA[n] }, props: { html: marked.parse(md), titulo } };
+    return { params: { slug: MAPA[n] }, props: { html: marked.parse(md).replaceAll('<table>', '<div class="tabela" tabindex="0" role="region" aria-label="Tabela (deslize para ver mais)"><table>').replaceAll('</table>', '</table></div>'), titulo } };
   });
 }
 const { html, titulo } = Astro.props;
