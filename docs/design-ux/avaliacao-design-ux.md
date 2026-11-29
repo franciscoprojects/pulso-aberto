@@ -120,3 +120,9 @@ Esforço estimado (inclui testes e QA em claro/escuro e 375 px): PR1 ~½ dia, PR
 - Títulos em ordem (h1 → h2 → h3); um só `h1`.
 - Teclado: percorrer a inicial só com Tab/setas; separadores e carrossel operáveis; sem JS, a página continua útil.
 - Duplicações: nenhuma informação repetida em dois blocos da mesma página (números vs filtro, passos vs hero, avisos).
+
+## 8. Especificação do cabeçalho (medida, a replicar na implementação)
+- Os SVG do logótipo têm margem interna assimétrica (medida por píxeis, em 445×120: tinta de x 15,5 a 423,75 e y 5,5 a 114,25). Recortar o `viewBox` à tinta: `viewBox="15.5 5.5 408.25 108.75"`; assim o logótipo alinha com a coluna de conteúdo.
+- Desktop: padding vertical do cabeçalho 16/16 px; logótipo 48 px de altura; menu e interruptor centrados no eixo do logótipo; interruptor à direita alinhado com a coluna.
+- Telemóvel: linha 1 com 12 px acima e 12 px abaixo do logótipo (40 px de altura), interruptor centrado no mesmo eixo; linha 2 com o menu, separada por filete, primeira ligação alinhada à esquerda com o logótipo.
+- Verificado no protótipo (1280 px e 390 px): margens superior/inferior do logótipo iguais, borda esquerda do logótipo = borda esquerda do título, borda direita do interruptor = borda direita da coluna.
