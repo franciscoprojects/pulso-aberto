@@ -1,0 +1,22 @@
+name: instagram-audit
+# Auditoria só de leitura da conta Instagram via API (perfil, publicações, quota). Não publica nada.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+    steps:
+      - name: Auditar conta
+        run: |
+          set -eu
+          [ -n "${IG_TOKEN:-}" ] || { echo "SECRET INSTAGRAM_TOKEN AUSENTE"; exit 1; }
+          B=https://graph.facebook.com/v21.0
+          get() { curl -sS -G "$B/$1" --data-urlencode "fields=$2" --data-urlencode "access_token=$IG_TOKEN" | python3 -m json.tool; }
+          echo "--- perfil"; get "$IG_USER" "username,name,biography,website,media_count,followers_count,follows_count"
+          echo "--- publicações"; get "$IG_USER/media" "id,media_type,media_product_type,timestamp,permalink,caption,children{id,media_type}"
+          echo "--- quota de publicação"; get "$IG_USER/content_publishing_limit" "quota_usage,config"
