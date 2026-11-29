@@ -6,7 +6,7 @@ import { descobrirUrl, UA } from './src/descobrir.js';
 import { normalizarIniciativa, PARTIDOS_CONHECIDOS } from './src/normalize.js';
 import { validarAntesDePublicar } from './src/validar.js';
 import { paraSite, paraIndice, URL_OFICIAL } from './src/export.js';
-import { calcularEstatisticas } from './src/estatisticas/index.js';
+import { calcularEstatisticas, calcularMensal } from './src/estatisticas/index.js';
 import { readFileSync, existsSync } from 'node:fs';
 
 const SAIDA = process.argv[2] ?? 'apps/web/src/data';
@@ -55,6 +55,9 @@ for (const [id, e] of Object.entries(est.envelopes)) {
   writeFileSync(`${dirEst}/${id}.json`, JSON.stringify(e));
   if (est.csv[id]) writeFileSync(`${dirEst}/${id}.csv`, est.csv[id]);
 }
-writeFileSync(`${dirEst}/_contexto.json`, JSON.stringify({ contexto_governo: est.contexto_governo ?? null, periodo_eleitoral: cfgEst.periodo_eleitoral ?? { ativo: false, ate: null } }));
+const mensal = calcularMensal(normalizados, { dadosAte: maxDataFase, sha256, legislatura: leg }, cfgEst);
+mkdirSync(`${dirEst}/mensal`, { recursive: true });
+for (const [ym, o] of Object.entries(mensal)) writeFileSync(`${dirEst}/mensal/${ym}.json`, JSON.stringify(o));
+writeFileSync(`${dirEst}/_contexto.json`, JSON.stringify({ periodos: est.periodos, contexto_governo: est.contexto_governo ?? null, periodo_eleitoral: cfgEst.periodo_eleitoral ?? { ativo: false, ate: null } }));
 console.log('estatisticas:', Object.keys(est.envelopes).join(','));
 console.log(`escrito: ${itens.length} iniciativas em ${SAIDA}`);

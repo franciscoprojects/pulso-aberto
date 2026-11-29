@@ -1,0 +1,10 @@
+---
+import BlocoView from '../../../components/BlocoView.astro';
+import { ids } from '../../../lib/estatisticas.js';
+import { BLOCOS_TEXTO } from '../../../lib/estatisticas-textos.js';
+export function getStaticPaths() {
+  return ids.filter((i) => BLOCOS_TEXTO[i]).map((bloco) => ({ params: { bloco }, props: { bloco } }));
+}
+const { bloco } = Astro.props;
+---
+<BlocoView bloco={bloco} />

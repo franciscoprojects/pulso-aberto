@@ -1,0 +1,10 @@
+---
+import BlocoView from '../../../components/BlocoView.astro';
+import { porPeriodo } from '../../../lib/estatisticas.js';
+import { BLOCOS_TEXTO } from '../../../lib/estatisticas-textos.js';
+export function getStaticPaths() {
+  return Object.entries(porPeriodo).filter(([b]) => BLOCOS_TEXTO[b]).flatMap(([bloco, ps]) => Object.keys(ps).map((periodo) => ({ params: { bloco, periodo }, props: { bloco, periodo } })));
+}
+const { bloco, periodo } = Astro.props;
+---
+<BlocoView bloco={bloco} periodo={periodo} />
