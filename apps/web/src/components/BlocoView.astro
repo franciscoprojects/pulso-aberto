@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import { estatisticas, porPeriodo, periodosDoBloco, ficheiro, contexto, LUGARES, pt, passo } from '../lib/estatisticas.js';
+import { BLOCOS_TEXTO, CONTEXTO, NAO_MEDE, COM_CONTEXTO, VERSAO_TEXTOS, nomeAutor } from '../lib/estatisticas-textos.js';
+import { fmtData } from '../lib/etiquetas.js';
+const { bloco, periodo = 'legislatura' } = Astro.props;
+const e = periodo === 'legislatura' ? estatisticas[bloco] : porPeriodo[bloco][periodo]; const T = BLOCOS_TEXTO[bloco]; const d = e.dados ?? {};
+const opcoes = periodosDoBloco(bloco); const per = e.periodo ?? { id: 'legislatura', rotulo: 'Toda a legislatura', de: null, ate: null };
+const baseTxt = { entrada: 'iniciativas entradas no período (com o estado que têm hoje)', votacao: 'votações realizadas no período' }[per.base] ?? null;
+const arq = ficheiro(bloco, periodo);
+const caminho = (p) => `/partidos-em-numeros/${bloco}/${p === 'legislatura' ? '' : `${p}/`}`;
+const ORDEM = e.ordem ?? [];
+const mx = (arr) => Math.max(1, ...arr);
+// rampas fixas (limites, em %)
+const LIM_CONC = [20, 40, 60, 80]; const LIM_HEAT = [5, 10, 15, 20];
+const rotuloMarco = { ate_1a_votacao: '1.ª votação', ate_votacao_final_global: 'Votação final global', ate_publicacao: 'Publicação' };
+const pctC = (p, c) => (100 * (p.por_comissao[c.id] ?? 0)) / p.total;
+const largura = (v, m) => `${Math.round((100 * v) / m)}%`;
+const autores = d.autores ?? [];
+const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
+---
+<Base migalhas={[['Início', '/'], ['Os partidos em números', '/partidos-em-numeros/'], [e.titulo]]} titulo={`${e.titulo}${periodo === 'legislatura' ? '' : ` (${per.rotulo})`} · Os partidos em números`} descricao={T.como_ler}>
+  <article class="est">
+    <h1>{e.titulo}</h1>
+    {opcoes.length > 1 && !e.oculto && <nav class="periodos" aria-label="Período"><span class="mut">Período:</span> {opcoes.map((o) => o.id === periodo ? <strong aria-current="true">{o.rotulo}</strong> : <a href={caminho(o.id)}>{o.rotulo}</a>)}</nav>}
+    {!e.oculto && per.de && <p class="mut pequeno">De {fmtData(per.de)} a {fmtData(per.ate)}{baseTxt ? `: ${baseTxt}` : ''}. {e.vazio ? '' : `Total de partida: ${pt(Object.values(e.n)[0])}.`}</p>}
+    {e.vazio && <p class="card aviso-bloco"><strong>Sem dados neste período.</strong> Escolha outro período ou veja <a href={caminho('legislatura')}>toda a legislatura</a>.</p>}
+    {e.oculto ? <p class="card aviso-bloco"><strong>Páginas comparativas ocultas durante o período eleitoral.</strong>{e.ate ? ` Voltam a ${fmtData(e.ate)}.` : ''}</p> : e.vazio ? null : <>
+    <p class="como-ler">{T.como_ler}</p>
+    {COM_CONTEXTO.has(bloco) && <p class="mut pequeno">{CONTEXTO}{contexto.contexto_governo && <> O {contexto.contexto_governo.nome} tomou posse a {fmtData(contexto.contexto_governo.data_posse)} (<a href={contexto.contexto_governo.fonte_url} rel="noopener">fonte oficial</a>).{contexto.contexto_governo.partidos ? ` Partidos que integram o Governo: ${contexto.contexto_governo.partidos.join(', ')}.` : ''}</>}</p>}
+
+    {bloco === 'autoria' && (() => { const m = mx(autores.map((a) => a.total)); return (
+      <div class="tabela" tabindex="0" role="region" aria-label="Tabela: iniciativas apresentadas por grupo parlamentar"><table>
+        <thead><tr><th scope="col">Autor</th><th scope="col">Deputados</th><th scope="col">Total</th><th scope="col">Leis</th><th scope="col">Resoluções</th><th scope="col">Outros</th></tr></thead>
+        <tbody>{autores.map((a) => <tr><th scope="row">{nomeAutor(a.autor)}</th><td>{LUGARES[a.autor] ?? ''}</td><td class="barra-c"><span class="barra" style={`width:${largura(a.total, m)}`}></span><span class="v">{pt(a.total)}</span></td><td>{pt(a.lei)}</td><td>{pt(a.resolucao)}</td><td>{pt(a.outros)}</td></tr>)}</tbody>
+      </table></div>); })()}
+    {bloco === 'autoria' && <p class="mut pequeno">Co-autorias contam para cada grupo. Total de iniciativas: {pt(e.n.iniciativas)}.</p>}
+
+    {bloco === 'ritmo' && (() => { const todos = Object.values(d.series).flat(); const m = mx(todos); const W = 220, H = 60; return (
+      <>
+      <div class="multiplos">{Object.entries(d.series).map(([p, s]) => { const pts = s.map((v, i) => `${(i * W) / Math.max(1, s.length - 1)},${H - (v * (H - 4)) / m - 2}`).join(' '); return (
+        <figure><figcaption>{p} <span class="mut">(máx. {pt(Math.max(...s))})</span></figcaption>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Iniciativas por mês de ${p}, de ${d.meses[0]} a ${d.meses[d.meses.length - 1]}; máximo ${Math.max(...s)}`} class="mini"><polyline points={pts} fill="none" stroke="var(--pri)" stroke-width="2" /></svg></figure>); })}</div>
+      <p class="mut pequeno">Mesma escala vertical em todos (máximo {pt(m)} por mês). De {d.meses[0]} a {d.meses[d.meses.length - 1]}{d.mes_incompleto ? `; o mês ${d.mes_incompleto} está incompleto` : ''}.</p>
+      <details><summary>Ver tabela</summary><div class="tabela" tabindex="0" role="region" aria-label="Tabela: iniciativas por mês e grupo"><table><thead><tr><th scope="col">Mês</th>{Object.keys(d.series).map((p) => <th scope="col">{p}</th>)}</tr></thead><tbody>{d.meses.map((mes, i) => <tr><th scope="row">{mes}</th>{Object.values(d.series).map((s) => <td>{s[i]}</td>)}</tr>)}</tbody></table></div></details></>); })()}
+
+    {bloco === 'decisao' && (<>
+      <ul class="legenda"><li><span class="sw s1"></span> Aprovada</li><li><span class="sw s2"></span> Rejeitada</li><li><span class="sw s3"></span> Retirada</li><li><span class="sw s4"></span> Em curso</li></ul>
+      <div class="pilha">{autores.map((a) => { const t = a.n || 1; return <div class="linha-p"><span class="rot">{nomeAutor(a.autor)}</span><span class="bar100" role="img" aria-label={`${nomeAutor(a.autor)}: ${a.aprovada} aprovadas, ${a.rejeitada} rejeitadas, ${a.retirada} retiradas, ${a.em_curso} em curso`}><span class="s1" style={`width:${(100 * a.aprovada) / t}%`}></span><span class="s2" style={`width:${(100 * a.rejeitada) / t}%`}></span><span class="s3" style={`width:${(100 * (a.retirada + a.outros)) / t}%`}></span><span class="s4" style={`width:${(100 * a.em_curso) / t}%`}></span></span><span class="n">n = {pt(a.n)}</span></div>; })}</div>
+      <div class="tabela" tabindex="0" role="region" aria-label="Tabela: decisão das iniciativas por autor"><table><thead><tr><th scope="col">Autor</th><th scope="col">Iniciativas</th><th scope="col">Aprovada</th><th scope="col">Rejeitada</th><th scope="col">Retirada</th><th scope="col">Em curso</th><th scope="col">% aprovada das decididas</th></tr></thead><tbody>{autores.map((a) => <tr><th scope="row">{nomeAutor(a.autor)}</th><td>{pt(a.n)}</td><td>{pt(a.aprovada)}</td><td>{pt(a.rejeitada)}</td><td>{pt(a.retirada + a.outros)}</td><td>{pt(a.em_curso)}</td><td>{a.aprovada_pct_das_decididas == null ? 'n < 10 decididas' : `${pt(a.aprovada_pct_das_decididas, 0)} %`}</td></tr>)}</tbody></table></div>
+      <p class="mut pequeno">Total de iniciativas: {pt(d.global.n)} (aprovadas {pt(d.global.aprovada)}, rejeitadas {pt(d.global.rejeitada)}, retiradas {pt(d.global.retirada)}, em curso {pt(d.global.em_curso)}). Co-autorias contam para cada grupo; percentagens arredondadas.</p></>)}
+
+    {bloco === 'funil' && (<>
+      {[['Leis (projetos e propostas de lei)', d.leis], ['Resoluções (projetos e propostas de resolução)', d.resolucoes]].map(([t, l]) => <><h2>{t}</h2><div class="tabela" tabindex="0" role="region" aria-label={`Tabela: ${t}`}><table><thead><tr><th scope="col">Autor</th><th scope="col">Apresentadas</th><th scope="col">Admitidas</th><th scope="col">Votadas</th><th scope="col">Aprovadas 1.ª votação</th><th scope="col">Aprovadas votação final global</th><th scope="col">Publicadas</th><th scope="col">Retiradas</th></tr></thead><tbody>{l.map((a) => <tr><th scope="row">{nomeAutor(a.autor)}</th><td>{pt(a.apresentadas)}</td><td>{pt(a.admitidas)}</td><td>{pt(a.votadas)}</td><td>{pt(a.aprovadas_1a)}</td><td>{pt(a.aprovadas_final)}</td><td>{pt(a.publicadas)}</td><td>{pt(a.retiradas)}</td></tr>)}</tbody></table></div></>)}
+      <h2>Origem do que foi publicado</h2>
+      <p>{[['Leis', d.publicadas_por_origem.leis], ['Resoluções', d.publicadas_por_origem.resolucoes]].map(([t, o]) => `${t}: ${Object.entries(o).map(([k, v]) => `${k === 'GP' ? 'grupos parlamentares' : nomeAutor(k)} ${pt(v)}`).join(', ')}.`).join(' ')}</p></>)}
+
+    {bloco === 'posicoes' && (<>
+      <ul class="legenda"><li><span class="sw s1"></span> A favor</li><li><span class="sw s2"></span> Abstenção</li><li><span class="sw s3"></span> Contra</li></ul>
+      <div class="pilha">{d.partidos.map((p) => <div class="linha-p"><span class="rot">{p.partido} <span class="mut">({LUGARES[p.partido]} dep.)</span></span><span class="bar100" role="img" aria-label={`${p.partido}: ${p.favor}% a favor, ${p.abstencao}% abstenção, ${p.contra}% contra`}><span class="s1" style={`width:${p.favor ?? 0}%`}>{(p.favor ?? 0) >= 8 ? pt(p.favor, 0) : ''}</span><span class="s2" style={`width:${p.abstencao ?? 0}%`}>{(p.abstencao ?? 0) >= 8 ? pt(p.abstencao, 0) : ''}</span><span class="s3" style={`width:${p.contra ?? 0}%`}>{(p.contra ?? 0) >= 8 ? pt(p.contra, 0) : ''}</span></span><span class="n">n = {pt(p.n)}</span></div>)}</div>
+      <div class="tabela" tabindex="0" role="region" aria-label="Tabela: posições de voto por grupo"><table><thead><tr><th scope="col">Grupo</th><th scope="col">Votações com posição</th><th scope="col">A favor</th><th scope="col">Abstenção</th><th scope="col">Contra</th><th scope="col">Sem registo</th></tr></thead><tbody>{d.partidos.map((p) => <tr><th scope="row">{p.partido}</th><td>{pt(p.n)}</td><td>{pt(p.favor, 0)} % ({pt(p.contagens.favor)})</td><td>{pt(p.abstencao, 0)} % ({pt(p.contagens.abstencao)})</td><td>{pt(p.contra, 0)} % ({pt(p.contagens.contra)})</td><td>{pt(p.sem_registo)}</td></tr>)}</tbody></table></div>
+      <p class="mut pequeno">Votações principais: {pt(d.n_votacoes_principais)}, das quais {pt(d.explicitas)} com posição por partido e não unânimes (usadas aqui) e {pt(d.unanimes)} unânimes (não contadas). "Sem registo": o grupo não aparece no registo da votação (não se interpreta como ausência nem abstenção). Percentagens arredondadas.</p></>)}
+
+    {(bloco === 'concordancia') && (() => { const P = ORDEM.slice(0, 10); const mapa = {}; for (const p of d.pares) { mapa[`${p.a}|${p.b}`] = p; mapa[`${p.b}|${p.a}`] = p; } return (<>
+      <ul class="legenda">{['< 20 %', '20–39 %', '40–59 %', '60–79 %', '≥ 80 %'].map((t, i) => <li><span class={`sw r${i}`}></span> {t}</li>)}</ul>
+      <div class="tabela" tabindex="0" role="region" aria-label="Matriz: percentagem de votações em que dois grupos tomaram a mesma posição"><table class="matriz"><thead><tr><th scope="col"><span class="sr">Grupo</span></th>{P.map((p) => <th scope="col">{p}</th>)}</tr></thead><tbody>{P.map((a) => <tr><th scope="row">{a}</th>{P.map((b) => { const c = mapa[`${a}|${b}`]; if (a === b || !c) return <td class="vazio"></td>; const k = passo(c.coincide, LIM_CONC); return <td class={`r${k}`} title={`n = ${c.n}`}>{pt(c.coincide, 0)}</td>; })}</tr>)}</tbody></table></div>
+      <p class="mut pequeno">Cada célula é a percentagem de votações principais não unânimes em que os dois grupos tinham posição e a posição foi a mesma (n entre {Math.min(...d.pares.map((p) => p.n))} e {Math.max(...d.pares.map((p) => p.n))}; passe o cursor sobre a célula para ver o n). A ordem é a do hemiciclo e não foi reorganizada por semelhança.</p></>); })()}
+
+    {(bloco === 'apoio') && (() => { const P = ORDEM.slice(0, 10); return (<>
+      <ul class="legenda">{['< 20 %', '20–39 %', '40–59 %', '60–79 %', '≥ 80 %'].map((t, i) => <li><span class={`sw r${i}`}></span> {t}</li>)}</ul>
+      <div class="tabela" tabindex="0" role="region" aria-label="Matriz: percentagem de votos a favor de cada grupo nas iniciativas de outro grupo"><table class="matriz"><thead><tr><th scope="col">Autor ↓ / vota →</th><th scope="col">Iniciativas</th>{P.map((p) => <th scope="col">{p}</th>)}</tr></thead><tbody>{autores.map((a) => <tr><th scope="row">{a.autor}</th><td>{pt(a.iniciativas)}{a.iniciativas < 30 ? '*' : ''}</td>{P.map((p) => { const v = a.votantes.find((x) => x.partido === p); if (!v) return <td class="vazio"></td>; if (v.favor == null) return <td class="insuf" title={`n = ${v.n}`}>n&lt;10</td>; const k = passo(v.favor, LIM_CONC); return <td class={`r${k}`} title={`n = ${v.n}`}>{pt(v.favor, 0)}{v.n < 30 ? '*' : ''}</td>; })}</tr>)}</tbody></table></div>
+      <p class="mut pequeno">Linhas: grupo autor; colunas: grupo que vota. * n pequeno (menos de 30); "n&lt;10": amostra insuficiente. Passe o cursor sobre a célula para ver o n.</p></>); })()}
+
+    {bloco === 'areas' && (() => { const todas = [...d.comissoes, ...(d.sem_baixa ? [{ nome: 'Sem baixa a comissão (apreciada diretamente em plenário)', ...d.sem_baixa, sep: true }] : [])]; const m = mx(todas.map((c) => c.iniciativas)); return (<>
+      <div class="tabela" tabindex="0" role="region" aria-label="Tabela: iniciativas por comissão competente"><table><thead><tr><th scope="col">Comissão competente</th><th scope="col">Iniciativas</th><th scope="col">Aprovadas</th><th scope="col">Rejeitadas</th><th scope="col">Retiradas</th><th scope="col">Em curso</th></tr></thead><tbody>{todas.map((c) => <tr><th scope="row">{c.nome}</th><td class="barra-c"><span class="barra" style={`width:${largura(c.iniciativas, m)}`}></span><span class="v">{pt(c.iniciativas)}</span></td><td>{pt(c.aprovada)}</td><td>{pt(c.rejeitada)}</td><td>{pt(c.retirada + (c.outros ?? 0))}</td><td>{pt(c.em_curso)}</td></tr>)}</tbody></table></div>
+      <p class="mut pequeno">Comissões por ordem alfabética. "Sem baixa a comissão" são iniciativas apreciadas diretamente em plenário (sobretudo projetos de resolução): não são "sem tema".{d.multi ? ` ${pt(d.multi.iniciativas)} iniciativas têm mais de uma comissão competente.` : ''}</p></>); })()}
+
+    {bloco === 'areas_partido' && (<>
+      <ul class="legenda">{['< 5 %', '5–9 %', '10–14 %', '15–19 %', '≥ 20 %'].map((t, i) => <li><span class={`sw r${i}`}></span> {t}</li>)}</ul>
+      <div class="tabela" tabindex="0" role="region" aria-label="Mapa de calor: percentagem das iniciativas de cada grupo por comissão competente"><table class="matriz"><thead><tr><th scope="col">Grupo</th><th scope="col">Iniciativas</th>{d.colunas.map((c) => <th scope="col" class="vert"><span>{c.nome.length > 34 ? `${c.nome.slice(0, 32)}…` : c.nome}</span></th>)}</tr></thead><tbody>{d.partidos.map((p) => <tr><th scope="row">{p.partido}</th><td>{pt(p.total)}{p.total < 30 ? '*' : ''}</td>{d.colunas.map((c) => <td class={`r${passo(pctC(p, c), LIM_HEAT)}`} title={`${c.nome}: ${p.por_comissao[c.id] ?? 0} de ${p.total}`}>{pt(pctC(p, c), 0)}</td>)}</tr>)}</tbody></table></div>
+      <p class="mut pequeno">Cada célula é a percentagem das iniciativas do grupo (a coluna "Iniciativas" é o total do grupo) que têm essa comissão como competente; co-autorias contam para cada grupo. Passe o cursor sobre a célula para ver o nome completo e os números.</p></>)}
+
+    {bloco === 'tempos' && (<>
+      <div class="tabela" tabindex="0" role="region" aria-label="Tabela: dias até cada etapa por tipo de iniciativa"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Etapa</th><th scope="col">Iniciativas</th><th scope="col">Mediana (dias)</th><th scope="col">P90 (dias)</th></tr></thead><tbody>{d.tipos.flatMap((t) => Object.entries(rotuloMarco).filter(([k]) => t[k]).map(([k, r]) => <tr><th scope="row">{t.tipo}</th><td>{r}</td><td>{pt(t[k].n)}</td><td><strong>{pt(t[k].mediana, t[k].mediana % 1 ? 1 : 0)}</strong></td><td>{pt(t[k].p90)}</td></tr>))}</tbody></table></div>
+      <p class="mut pequeno">Só iniciativas que já chegaram a esta etapa.</p></>)}
+
+    {bloco === 'debates' && (() => { const por = d.intervencoes.por_grupo; const m1 = mx([...Object.values(por), d.intervencoes.governo]); const m2 = mx(Object.values(d.relatorias)); return (<>
+      <h2>Intervenções em plenário</h2>
+      <div class="tabela" tabindex="0" role="region" aria-label="Tabela: intervenções em plenário por grupo"><table><thead><tr><th scope="col">Grupo</th><th scope="col">Intervenções</th></tr></thead><tbody>{Object.entries(por).map(([p, n]) => <tr><th scope="row">{p}</th><td class="barra-c"><span class="barra" style={`width:${largura(n, m1)}`}></span><span class="v">{pt(n)}</span></td></tr>)}<tr><th scope="row">Governo (membros)</th><td class="barra-c"><span class="barra" style={`width:${largura(d.intervencoes.governo, m1)}`}></span><span class="v">{pt(d.intervencoes.governo)}</span></td></tr></tbody></table></div>
+      <p class="mut pequeno">Intervenções em plenário nos debates de iniciativas, contadas uma vez cada (total: {pt(d.intervencoes.total_unicas)}). Uma intervenção conta uma vez para cada grupo dos deputados oradores.</p>
+      <h2>Relatorias em comissão</h2>
+      <div class="tabela" tabindex="0" role="region" aria-label="Tabela: relatorias em comissão por grupo"><table><thead><tr><th scope="col">Grupo</th><th scope="col">Relatorias</th></tr></thead><tbody>{Object.entries(d.relatorias).map(([p, n]) => <tr><th scope="row">{p}</th><td class="barra-c"><span class="barra" style={`width:${largura(n, m2)}`}></span><span class="v">{pt(n)}</span></td></tr>)}</tbody></table></div>
+      <p class="mut pequeno">Relatorias: iniciativas em que um deputado do grupo foi relator na comissão.</p></>); })()}
+
+    <details class="como"><summary>Como é calculado</summary><p>{T.definicao}</p><p class="pequeno mut">Cálculo aberto no <a href="https://github.com/pulsoaberto/pulso-aberto/tree/main/jobs/ingest/src/estatisticas" rel="noopener">repositório</a>; fórmulas e limites em <a href="/metodologia-estatisticas/">Como lemos os dados</a>.</p></details>
+    <section class="card aviso-bloco nao-mede" aria-labelledby="h-nao-mede"><h2 id="h-nao-mede">O que isto não mede</h2><p>{NAO_MEDE}</p><p>{T.nao_mede}</p></section>
+    <p class="mut pequeno rodape-est">Fonte: Assembleia da República, dados abertos. Dados até {fmtData(e.dados_ate)}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. <a href="mailto:contacto@pulsoaberto.pt?subject=Erro%20em%20%22{encodeURIComponent(e.titulo)}%22">Reportar erro</a>. Descarregar dados: <a href={`/dados/estatisticas/${arq}.csv`}>CSV</a>, <a href={`/dados/estatisticas/${arq}.json`}>JSON</a>. Texto v{VERSAO_TEXTOS}.</p>
+    </>}
+  </article>
+</Base>
+<style is:global>
+  .est .periodos { display:flex; flex-wrap:wrap; gap:.3rem .9rem; align-items:baseline; margin:.4rem 0; } .est .periodos strong { border-bottom:2px solid var(--pri); }
+  .est .como-ler { font-size:1.05rem; max-width:42rem; }
+  .est h2 { font-size:1.1rem; } .est .nao-mede h2 { margin-top:0; }
+  .est .tabela table { width:100%; } .est th[scope=row] { font-weight:600; white-space:nowrap; }
+  :root { --r0:#eef6f7; --r1:#cfe5e7; --r2:#a3cfd3; --r3:#6cb3b9; --r4:#22737a; --t0:#1d2326; --t1:#1d2326; --t2:#10292c; --t3:#06222a; --t4:#ffffff;
+    --s1:#0b6e75; --s2:#7fbfc4; --s3:#e6f1f2; --s4:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --r0:#1c2326; --r1:#22393c; --r2:#2a5257; --r3:#2f7279; --r4:#4cc2c9; --t0:#eaeeef; --t1:#eaeeef; --t2:#eaeeef; --t3:#ffffff; --t4:#06292b; --s1:#4cc2c9; --s2:#2f7279; --s3:#22393c; --s4:#1c2326; } }
+  :root[data-theme="dark"] { --r0:#1c2326; --r1:#22393c; --r2:#2a5257; --r3:#2f7279; --r4:#4cc2c9; --t0:#eaeeef; --t1:#eaeeef; --t2:#eaeeef; --t3:#ffffff; --t4:#06292b; --s1:#4cc2c9; --s2:#2f7279; --s3:#22393c; --s4:#1c2326; }
+  .r0{background:var(--r0);color:var(--t0)} .r1{background:var(--r1);color:var(--t1)} .r2{background:var(--r2);color:var(--t2)} .r3{background:var(--r3);color:var(--t3)} .r4{background:var(--r4);color:var(--t4)}
+  .s1{background:var(--s1)} .s2{background:var(--s2)} .s3{background:var(--s3);outline:1px solid var(--bd);outline-offset:-1px} .s4{background:var(--s4);outline:1px solid var(--bd);outline-offset:-1px}
+  .matriz td { text-align:center; min-width:2.6rem; height:2.4rem; border:1px solid var(--bg); } .matriz td.vazio { background:transparent; } .matriz td.insuf { background:transparent; color:var(--mut); font-size:.8rem; }
+  .matriz th.vert span { display:block; writing-mode:vertical-rl; transform:rotate(180deg); max-height:11rem; font-weight:500; font-size:.8rem; text-align:left; }
+  .legenda { list-style:none; display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding:0; margin:.6rem 0; font-size:.9rem; } .legenda .sw { display:inline-block; width:1rem; height:1rem; vertical-align:-.15rem; border:1px solid var(--bd); border-radius:3px; margin-right:.3rem; }
+  .pilha { display:grid; gap:.4rem; margin:.8rem 0; } .linha-p { display:grid; grid-template-columns: 8.5rem 1fr 5.5rem; gap:.6rem; align-items:center; } .linha-p .rot { font-weight:600; font-size:.92rem; } .linha-p .n { font-size:.85rem; color:var(--mut); }
+  .bar100 { display:flex; height:1.4rem; border-radius:4px; overflow:hidden; background:var(--card); } .bar100 span { display:flex; align-items:center; justify-content:center; font-size:.78rem; color:#fff; }
+  .bar100 .s3, .bar100 .s4 { color:var(--fg); } .bar100 .s2 { color:#10292c; } :root[data-theme="dark"] .bar100 .s2 { color:#fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar100 .s2 { color:#fff; } }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; } :root[data-theme="dark"] .bar100 .s1 { color:#06292b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar100 .s1 { color:#06292b; } }
+  @media (max-width: 40rem) { .linha-p { grid-template-columns: 1fr; gap:.15rem; } }
+  .barra-c { position:relative; min-width:10rem; } .barra { position:absolute; left:.25rem; top:.45rem; bottom:.45rem; background:var(--r2); border-radius:3px; z-index:0; } .barra-c .v { position:relative; z-index:1; padding-left:.3rem; }
+  .multiplos { display:grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap:.8rem; margin:1rem 0; } .multiplos figure { margin:0; } .multiplos figcaption { font-weight:600; font-size:.9rem; } .multiplos .mini { width:100%; height:auto; background:var(--card); border:1px solid var(--bd); border-radius:6px; }
+  .como { margin:1.2rem 0; } .como summary { cursor:pointer; font-weight:600; } .rodape-est { margin-top:1.5rem; }
+</style>

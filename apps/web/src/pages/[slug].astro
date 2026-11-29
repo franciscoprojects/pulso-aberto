@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { marked } from 'marked';
 import Base from '../layouts/Base.astro';
 import { MAPA } from '../lib/textos.js';
+import cfg from '../../site.config.json';
 export function getStaticPaths() {
   return readdirSync('src/textos').filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')).filter((n) => MAPA[n]).map((n) => {
     const md = readFileSync(`src/textos/${n}.md`, 'utf8');
@@ -11,5 +12,7 @@ export function getStaticPaths() {
   });
 }
 const { html, titulo } = Astro.props;
+const { slug } = Astro.params;
 ---
-<Base titulo={titulo}><article class="texto" set:html={html} /></Base>
+<Base titulo={titulo}><article class="texto" set:html={html} />
+  {slug === 'sobre' && <p class="texto">Siga o projeto no <a href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me">Instagram @pulsoaberto.pt<span class="visually-hidden"> (abre noutro separador)</span></a>.</p>}</Base>

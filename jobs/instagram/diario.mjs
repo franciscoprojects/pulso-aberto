@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planear, dataLisboa } from './src/selecao.mjs';
 import { carrosselLei, carrosselResumo, carrosselMensal, escrever } from './src/cartoes.mjs';
-import { estatisticasMes } from './src/mensal.mjs';
+import { estatisticasDeSite, N_MIN_BLOCO } from './src/mensal.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -57,15 +57,20 @@ if (ag) {
 }
 console.log(`PLANO ${hoje}: ${plano.acao} — ${plano.motivo}`);
 saidaGH('acao', plano.acao); saidaGH('motivo', plano.motivo.replace(/\n/g, ' '));
-if (plano.acao === 'nada') { saidaGH('pacote', ''); process.exit(0); }
-if (plano.acao === 'mensal') { // diagnóstico dos dados do mês
-  const m = `${plano.per.ano}-${String(plano.per.mes).padStart(2, '0')}`;
-  const porDec = itens.filter((i) => i.decisao_data?.startsWith(m)); const porVot = itens.filter((i) => i.votacao?.data?.startsWith(m));
-  const cont = (l, f) => l.reduce((a, i) => (a[f(i)] = (a[f(i)] || 0) + 1, a), {});
-  console.log(`DIAG ${m}: ${itens.length} iniciativas; decisao_data no mês: ${porDec.length} ${JSON.stringify(cont(porDec, (i) => `${i.tipo}/${i.decisao}`))}; votacao.data no mês: ${porVot.length} ${JSON.stringify(cont(porVot, (i) => `${i.tipo}/${i.votacao.fase}/${i.decisao}/${i.votacao.parse_estado}`))}`);
+let estMensal = null;
+if (plano.acao === 'mensal') { // números do mês vêm do JSON publicado pelo site (mesmo cálculo das páginas)
+  const chave = `${plano.per.ano}-${String(plano.per.mes).padStart(2, '0')}`;
+  const r = await fetch(`${SITE}/dados/estatisticas/mensal/${chave}.json`);
+  if (!r.ok) { console.log(`mensal ${chave}: JSON do site HTTP ${r.status}; adiado`); saidaGH('acao', 'nada'); saidaGH('pacote', ''); process.exit(0); }
+  estMensal = estatisticasDeSite(await r.json(), plano.per);
+  if (estMensal.mesIncompleto || estMensal.votacoes < N_MIN_BLOCO) {
+    console.log(`mensal ${chave}: não publica (mes_incompleto=${estMensal.mesIncompleto}, votações=${estMensal.votacoes}, mínimo ${N_MIN_BLOCO}); volta a tentar nos dias seguintes (até dia 4)`);
+    saidaGH('acao', 'nada'); saidaGH('pacote', ''); process.exit(0);
+  }
 }
+if (plano.acao === 'nada') { saidaGH('pacote', ''); process.exit(0); }
 const ctx = { consultadoEm: meta.consultado_em };
-const pacote = plano.acao === 'individual' ? carrosselLei(plano.item, ctx) : plano.acao === 'mensal' ? carrosselMensal(estatisticasMes(itens, plano.per), ctx) : carrosselResumo(plano.semana, ctx);
+const pacote = plano.acao === 'individual' ? carrosselLei(plano.item, ctx) : plano.acao === 'mensal' ? carrosselMensal(estMensal, ctx) : carrosselResumo(plano.semana, ctx);
 const pasta = path.join(saida, pacote.slug);
 await escrever(pacote, pasta);
 console.log('Pacote:', pasta);

@@ -8,7 +8,7 @@ const caminho = Astro.url.pathname;
 const ativo = (h) => (h === '/' ? caminho === '/' || caminho.startsWith('/p/') : caminho.startsWith(h));
 const trilho = migalhas ?? (caminho === '/' ? null : [['Início', '/'], [titulo || '']]);
 const completo = titulo ? `${titulo} · Pulso Aberto` : 'Pulso Aberto';
-const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privacidade/', 'Privacidade'], ['/neutralidade-e-financiamento/', 'Neutralidade e financiamento'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados'], ['/enquadramento-legal/', 'Enquadramento legal'], ['/o-que-vai-mudar/', 'O que vai mudar'], ['/contacto/', 'Contacto']];
+const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/metodologia-estatisticas/', 'Como lemos as estatísticas'], ['/privacidade/', 'Privacidade'], ['/neutralidade-e-financiamento/', 'Neutralidade e financiamento'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados'], ['/enquadramento-legal/', 'Enquadramento legal'], ['/o-que-vai-mudar/', 'O que vai mudar'], ['/contacto/', 'Contacto']];
 ---
 <!doctype html>
 <html lang="pt-PT">
@@ -87,12 +87,12 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   <aside class="aviso-topo" aria-label="Aviso"><strong>Votações em preparação.</strong> Estamos a tratar dos requisitos legais e de privacidade para as abrir ao público com segurança. Até lá, esta plataforma é só de consulta. <a href="/o-que-vai-mudar/">Saber mais</a></aside>
   <header class="site"><div class="wrap">
     <a class="marca" href="/" aria-label="Pulso Aberto, Transparência e Opinião Pública — início"><img class="logo logo-claro" src="/marca/logo-claro.svg" width="220" height="59" alt="" /><img class="logo logo-escuro" src="/marca/logo-escuro.svg" width="220" height="59" alt="" /></a>
-    <nav aria-label="Principal">{[['/', 'Propostas'], ['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia']].map(([h, t]) => <a href={h} aria-current={ativo(h) ? 'page' : undefined}>{t}</a>)}<button type="button" id="tema" class="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Alternar entre tema claro e escuro" hidden><span class="bola" aria-hidden="true"></span></button></nav>
+    <nav aria-label="Principal">{[['/', 'Propostas'], ['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia']].map(([h, t]) => <a href={h} aria-current={ativo(h) ? 'page' : undefined}>{t}</a>)}<button type="button" id="tema" class="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Alternar entre tema claro e escuro" hidden><span class="bola" aria-hidden="true"></span></button></nav>
   </div></header>
   <main id="conteudo"><div class="wrap">{trilho && <nav class="migalhas" aria-label="Localização"><ol>{trilho.map(([t, h], i) => <li>{h && i < trilho.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>}<slot /></div></main>
   <footer class="site"><div class="wrap">
     <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">{versao.VERSAO} ({fmtData(versao.DATA_VERSAO)})</a></p>
-    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a class="ext-instagram" href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me">Instagram @pulsoaberto.pt<span class="visually-hidden"> (abre noutro separador)</span></a></li></ul>
     <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
   </div></footer>
   <script is:inline>

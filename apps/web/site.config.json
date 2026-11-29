@@ -4,5 +4,6 @@
   "EMAIL_CONTACTO": "contacto@pulsoaberto.pt",
   "publico": true,
   "EMAIL_PRIVACIDADE": "privacidade@pulsoaberto.pt",
-  "WEB_ANALYTICS_TOKEN": "50f9255a0fa448bd80bad26b6f95ebe5"
+  "WEB_ANALYTICS_TOKEN": "50f9255a0fa448bd80bad26b6f95ebe5",
+  "INSTAGRAM_URL": "https://www.instagram.com/pulsoaberto.pt/"
 }

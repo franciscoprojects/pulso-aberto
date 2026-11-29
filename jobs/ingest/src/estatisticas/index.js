@@ -1,6 +1,8 @@
 // Estatísticas por grupo parlamentar (Fase A): envelope JSON, CSV gémeo, flags e modo eleitoral.
 import { ORDEM_PARTIDOS, LUGARES_XVII } from '@pulso/shared';
 import { BLOCOS, OUTROS_AUTORES } from './blocos.js';
+import { classeTipo } from './extrair.js';
+import { periodosPadrao, filtrarPeriodo, LEGISLATURA, mesesDe, limitesMes } from './periodos.js';
 
 export const SCHEMA = 'pulso.estatistica/1';
 export const CONFIG_OMISSAO = Object.freeze({
@@ -11,28 +13,80 @@ export const CONFIG_OMISSAO = Object.freeze({
 
 const ativo = (cfg, id) => cfg.blocos?.[id]?.ativo !== false;
 
+/** Período redundante: dados iguais, ou cobre pelo menos 99 % da base da legislatura inteira. */
+const quaseIgual = (e, leg) => {
+  if (!leg || leg.oculto) return false;
+  if (JSON.stringify(e.dados) === JSON.stringify(leg.dados)) return true;
+  const a = Object.values(e.n)[0], b = Object.values(leg.n)[0];
+  return typeof a === 'number' && typeof b === 'number' && b > 0 && a / b >= 0.99;
+};
+
+/** Calcula um bloco para um período; `vazio` quando não há dados no período. */
+function envelopeDe(id, b, itens, meta, cfg, periodo) {
+  const base = { schema: SCHEMA, id, titulo: b.titulo, legislatura: meta.legislatura ?? 'XVII', dados_ate: meta.dadosAte, calculado_em: meta.calculadoEm ?? new Date().toISOString(), comparativo: b.comparativo, periodo: { id: periodo.id, rotulo: periodo.rotulo, de: periodo.de, ate: periodo.ate, base: b.base } };
+  if (b.comparativo && cfg.periodo_eleitoral?.ativo) return { env: { ...base, oculto: true, ate: cfg.periodo_eleitoral.ate ?? null }, csv: null };
+  const vista = filtrarPeriodo(itens, periodo, b.base);
+  const { n, dados } = b.fn(vista, { dadosAte: meta.dadosAte });
+  const vazio = Object.values(n).every((v) => !v);
+  const env = {
+    ...base, fonte: { nome: 'Assembleia da República, dados abertos', ficheiro: `Iniciativas${meta.legislatura ?? 'XVII'}`, sha256: meta.sha256 ?? null },
+    versoes: { estado_regras: 'R1-R8', parser_votacao: '1', esquema: '2' },
+    ordem: [...ORDEM_PARTIDOS, ...OUTROS_AUTORES], lugares: LUGARES_XVII, n, vazio, dados: vazio ? null : dados,
+  };
+  return { env, csv: vazio ? null : paraCsv(id, dados) };
+}
+
 /**
  * @param {{raw:object,n:object}[]} itens
  * @param {{dadosAte:string, sha256?:string, calculadoEm?:string, legislatura?:string}} meta
- * @returns {{ envelopes: Record<string,object>, csv: Record<string,string> }}
+ * Chaves: `<bloco>` (legislatura inteira) e `<bloco>@<periodo>`.
  */
 export function calcularEstatisticas(itens, meta, config = CONFIG_OMISSAO) {
   const cfg = { ...CONFIG_OMISSAO, ...config };
   const envelopes = {}; const csv = {};
-  const eleitoral = cfg.periodo_eleitoral?.ativo;
-  for (const [id, b] of Object.entries(BLOCOS)) {
-    if (!ativo(cfg, id)) continue;
-    const base = { schema: SCHEMA, id, titulo: b.titulo, legislatura: meta.legislatura ?? 'XVII', dados_ate: meta.dadosAte, calculado_em: meta.calculadoEm ?? new Date().toISOString(), comparativo: b.comparativo };
-    if (b.comparativo && eleitoral) { envelopes[id] = { ...base, oculto: true, ate: cfg.periodo_eleitoral.ate ?? null }; continue; }
-    const { n, dados } = b.fn(itens, { dadosAte: meta.dadosAte });
-    envelopes[id] = {
-      ...base, fonte: { nome: 'Assembleia da República, dados abertos', ficheiro: `Iniciativas${meta.legislatura ?? 'XVII'}`, sha256: meta.sha256 ?? null },
-      versoes: { estado_regras: 'R1-R8', parser_votacao: '1', esquema: '1' },
-      ordem: [...ORDEM_PARTIDOS, ...OUTROS_AUTORES], lugares: LUGARES_XVII, n, dados,
-    };
-    csv[id] = paraCsv(id, dados);
+  const periodos = periodosPadrao(meta.dadosAte, cfg.contexto_governo);
+  for (const periodo of periodos) {
+    for (const [id, b] of Object.entries(BLOCOS)) {
+      if (!ativo(cfg, id)) continue;
+      if (periodo.id !== LEGISLATURA && !b.base) continue; // blocos sem base de datas só para a legislatura inteira
+      const { env, csv: c } = envelopeDe(id, b, itens, meta, cfg, periodo);
+      const chave = periodo.id === LEGISLATURA ? id : `${id}@${periodo.id}`;
+      // sem opções redundantes: se o período dá exatamente o mesmo que a legislatura inteira, não se publica
+      if (periodo.id !== LEGISLATURA && !env.oculto && quaseIgual(env, envelopes[id])) continue;
+      envelopes[chave] = env; if (c) csv[chave] = c;
+    }
   }
-  return { envelopes, csv, contexto_governo: cfg.contexto_governo };
+  return { envelopes, csv, contexto_governo: cfg.contexto_governo, periodos };
+}
+
+/** Decisões finais tomadas no período (data da decisão no período), por tipo de iniciativa. Base diferente de `decisao` (que parte da data de entrada). */
+export function decisoesNoMes(itens, p) {
+  const t = {};
+  for (const { n } of itens) {
+    const d = n.ini.decisao; const dd = n.ini.decisao_data;
+    if (!d || !dd || dd < p.de || dd > p.ate) continue;
+    const c = (t[classeTipo(n.ini.tipo_desc)] ??= { aprovada: 0, rejeitada: 0, retirada: 0, prejudicada: 0 });
+    c[d] = (c[d] ?? 0) + 1;
+  }
+  return { definicao: 'iniciativas cuja decisão final tem data no período, por tipo (lei, resolução, outros)', por_tipo: t };
+}
+
+/** Resumo por mês (para reutilização, p.ex. publicações mensais): decisões, posições e coincidência. */
+export function calcularMensal(itens, meta, config = CONFIG_OMISSAO, desde = '2025-06') {
+  const cfg = { ...CONFIG_OMISSAO, ...config };
+  const out = {};
+  for (const ym of mesesDe(desde, meta.dadosAte)) {
+    const { de, ate } = limitesMes(ym);
+    const periodo = { id: ym, rotulo: ym, de, ate: ate < meta.dadosAte ? ate : meta.dadosAte };
+    const blocos = {}; const incompleto = ate > meta.dadosAte;
+    for (const id of ['decisao', 'posicoes', 'concordancia']) {
+      if (!ativo(cfg, id)) continue;
+      const { env } = envelopeDe(id, BLOCOS[id], itens, meta, cfg, periodo);
+      blocos[id] = env;
+    }
+    out[ym] = { schema: 'pulso.estatistica.mensal/1', mes: ym, mes_incompleto: incompleto, dados_ate: meta.dadosAte, decisoes_no_mes: decisoesNoMes(itens, periodo), blocos };
+  }
+  return out;
 }
 
 const esc = (v) => (v == null ? '' : /[";\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v));
