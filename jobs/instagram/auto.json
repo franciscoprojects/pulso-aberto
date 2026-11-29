@@ -3,7 +3,7 @@
   "ativo": "auto",
   "modo_eleitoral": false,
   "paginas_obrigatorias": ["/", "/sobre/", "/privacidade/", "/metodologia/", "/contacto/", "/partidos-em-numeros/"],
-  "mensal_desde": "2026-11",
+  "mensal_desde": "2099-01",
   "max_por_dia": 1,
   "max_leis_por_semana": 4,
   "janela_individual_dias": 14
