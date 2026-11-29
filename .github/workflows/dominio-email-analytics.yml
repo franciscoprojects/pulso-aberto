@@ -29,3 +29,21 @@ jobs:
           api "https://api.cloudflare.com/client/v4/zones/$ZID/email/routing/rules" | python3 -c 'import sys,json;[print("regra:",x["name"],[m.get("value") for m in x["matchers"]],"->",[a.get("value") for a in x["actions"]]) for x in json.load(sys.stdin).get("result",[])]'
           echo "== Web Analytics"
           api "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/rum/site_info/list" | python3 -c 'import sys,json;[print("site:",x.get("host") or x.get("ruleset",{}).get("zone_name"),x.get("auto_install"),x.get("site_tag")) for x in json.load(sys.stdin).get("result",[])]'
+      - name: Regras de email e Web Analytics (criar)
+        run: |
+          set -u
+          api() { curl -sS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
+          show() { python3 -c 'import sys,json; d=json.load(sys.stdin); r=d.get("result"); print("success:",d.get("success"),"erros:",d.get("errors")); print(json.dumps(r)[:500] if r is not None else "")'; }
+          ZID=$(api "https://api.cloudflare.com/client/v4/zones?name=$DOMINIO" | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"][0]["id"])')
+          api "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/email/routing/addresses" | python3 -c 'import sys,json;[print("destino:",x["email"],"verificado:",x.get("verified")) for x in json.load(sys.stdin).get("result",[])]'
+          for L in contacto privacidade; do
+            EX=$(api "https://api.cloudflare.com/client/v4/zones/$ZID/email/routing/rules" | python3 -c "import sys,json;print(sum(1 for x in json.load(sys.stdin).get('result',[]) if any(m.get('value')=='$L@$DOMINIO' for m in x['matchers'])))")
+            if [ "$EX" = 0 ]; then
+              echo "criar regra $L@$DOMINIO"
+              api -X POST "https://api.cloudflare.com/client/v4/zones/$ZID/email/routing/rules" --data "{\"name\":\"$L\",\"enabled\":true,\"matchers\":[{\"type\":\"literal\",\"field\":\"to\",\"value\":\"$L@$DOMINIO\"}],\"actions\":[{\"type\":\"forward\",\"value\":[\"$DESTINO\"]}]}" | show
+            else echo "regra $L já existe"; fi
+          done
+          echo "== Web Analytics (auto_install, sem script manual)"
+          N=$(api "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/rum/site_info/list" | python3 -c "import sys,json;print(sum(1 for x in json.load(sys.stdin).get('result',[]) if x.get('ruleset',{}).get('zone_name')=='$DOMINIO' or x.get('host')=='$DOMINIO'))")
+          if [ "$N" = 0 ]; then api -X POST "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/rum/site_info" --data "{\"host\":\"$DOMINIO\",\"zone_tag\":\"$ZID\",\"auto_install\":true}" | show; else echo "já existe"; fi
+          api "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/rum/site_info/list" | python3 -c 'import sys,json;[print("site:",x.get("host"),x.get("ruleset",{}).get("zone_name"),"auto_install:",x.get("auto_install"),x.get("site_tag")) for x in json.load(sys.stdin).get("result",[])]'
