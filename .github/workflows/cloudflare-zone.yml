@@ -45,3 +45,6 @@ jobs:
           print("erros:", d.get("errors"))
           for z in d.get("result",[]):
               print("ZONA", z["name"], "estado:", z["status"], "plano:", z.get("plan",{}).get("name"), "NS:", z.get("name_servers"), "NS atuais:", z.get("original_name_servers"))'
+          ZID=$(echo "$Z" | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"][0]["id"])')
+          echo "pedido de nova verificação de ativação:"
+          api -X PUT "https://api.cloudflare.com/client/v4/zones/$ZID/activation_check" | python3 -c 'import sys,json;d=json.load(sys.stdin);print("success:",d.get("success"),d.get("errors"))'
