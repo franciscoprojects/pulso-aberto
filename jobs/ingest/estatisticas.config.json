@@ -1,8 +1,21 @@
 {
   "blocos": {
-    "concordancia": { "ativo": true },
-    "apoio": { "ativo": true }
+    "concordancia": {
+      "ativo": true
+    },
+    "apoio": {
+      "ativo": true
+    }
   },
-  "periodo_eleitoral": { "ativo": false, "ate": null },
-  "contexto_governo": null
+  "periodo_eleitoral": {
+    "ativo": false,
+    "ate": null
+  },
+  "contexto_governo": {
+    "nome": "XXV Governo Constitucional",
+    "data_posse": "2025-06-05",
+    "partidos": null,
+    "fonte_url": "https://portugal.gov.pt/gc25/comunicacao/noticias/resolver-os-problemas-das-pessoas-e-transformar-portugal",
+    "consultado_em": "2026-11-29"
+  }
 }

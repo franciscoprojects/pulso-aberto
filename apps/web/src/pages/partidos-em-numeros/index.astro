@@ -16,7 +16,7 @@ const eleitoral = contexto.periodo_eleitoral?.ativo;
     {eleitoral && <p class="card aviso-bloco"><strong>Páginas comparativas ocultas durante o período eleitoral.</strong>{contexto.periodo_eleitoral.ate ? ` Voltam a ${fmtData(contexto.periodo_eleitoral.ate)}.` : ''}</p>}
     <p class="card aviso-bloco"><strong>O que isto não mede.</strong> {NAO_MEDE}</p>
     <p class="mut">{CONTEXTO}</p>
-    {contexto.contexto_governo && <p class="mut">Partidos que integram o Governo: {contexto.contexto_governo.partidos.join(', ')} (fonte: <a href={contexto.contexto_governo.fonte_url} rel="noopener">{contexto.contexto_governo.fonte_url}</a>, consultado em {fmtData(contexto.contexto_governo.consultado_em)}).</p>}
+    {contexto.contexto_governo && <p class="mut">O {contexto.contexto_governo.nome} tomou posse a {fmtData(contexto.contexto_governo.data_posse)} (fonte oficial: <a href={contexto.contexto_governo.fonte_url} rel="noopener">portugal.gov.pt</a>, consultada em {fmtData(contexto.contexto_governo.consultado_em)}). É a data usada no atalho "Desde a tomada de posse do Governo atual".{contexto.contexto_governo.partidos ? ` Partidos que integram o Governo: ${contexto.contexto_governo.partidos.join(', ')}.` : ''}</p>}
     {lista.length === 0 && <p class="mut">Ainda não há dados calculados.</p>}
     <ul class="lista-est">
       {lista.map(({ id, e }) => <li><a href={`/partidos-em-numeros/${id}/`}>{e.titulo}</a>{e.oculto ? <span class="mut"> (oculta durante o período eleitoral)</span> : <span class="mut"> · {BLOCOS_TEXTO[id].como_ler}</span>}</li>)}

@@ -23,3 +23,8 @@ Durante o período de campanha e o dia da eleição ou referendo, as páginas qu
 
 *Versão 0.1 · {{DATA_VERSAO}}*
 **Histórico:** 0.1, primeira versão.
+
+## Períodos
+- Os atalhos de período são fixos: **toda a legislatura**, **últimos 3, 6 e 12 meses fechados** (meses completos; o mês em curso fica de fora), **cada sessão legislativa** (começa a 15 de setembro, Constituição da República Portuguesa, artigo 174.º, n.º 1) e **desde a tomada de posse do Governo atual**. Um atalho que desse exatamente o mesmo resultado que a legislatura inteira não é mostrado.
+- Os blocos sobre iniciativas (autoria, ritmo, decisão, funil, áreas, tempos) contam as iniciativas **entradas** no período, com o estado que têm hoje. Os blocos sobre votações (posições, concordância, apoio) contam as votações **realizadas** no período. A participação nos debates só existe para a legislatura inteira, porque os dados abertos não datam cada intervenção.
+- Data de posse do Governo: o XXV Governo Constitucional tomou posse a **5 de junho de 2025** (fonte oficial: [portugal.gov.pt, discurso de posse do Primeiro-Ministro](https://portugal.gov.pt/gc25/comunicacao/noticias/resolver-os-problemas-das-pessoas-e-transformar-portugal), consultada a 29/11/2026). Não indicamos os partidos que integram o Governo por não termos encontrado fonte oficial que o diga em texto.

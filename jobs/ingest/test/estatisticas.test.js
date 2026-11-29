@@ -21,11 +21,19 @@ const itens = [
 
 test('períodos: janelas móveis terminam na última data e sessão começa a 15 de setembro', () => {
   const p = Object.fromEntries(periodosPadrao('2026-11-27').map((x) => [x.id, x]));
-  assert.equal(p['ultimos-12-meses'].de, '2025-11-28');
+  assert.deepEqual([p['ultimos-3-meses'].de, p['ultimos-3-meses'].ate], ['2026-08-01', '2026-10-31'], 'exclui o mês em curso');
+  assert.equal(p['ultimos-12-meses'].de, '2025-11-01');
+  assert.equal(periodosPadrao('2026-10-31').find((x) => x.id === 'ultimos-3-meses').ate, '2026-10-31', 'mês completo conta');
   assert.equal(p['sessao-2025-26'].de, '2025-09-15');
   assert.equal(p['sessao-2025-26'].ate, '2026-09-14');
   assert.equal(p['sessao-2026-27'].ate, '2026-11-27');
   assert.equal(p['governo-atual'], undefined, 'sem fonte oficial não há atalho do Governo');
+});
+test('período idêntico à legislatura inteira não é publicado', () => {
+  const so = [itens[1], itens[2]];
+  const r = calcularEstatisticas(so, META);
+  assert.equal(r.envelopes['autoria@sessao-2026-27'], undefined);
+  assert.ok(r.envelopes['autoria@ultimos-3-meses'] === undefined || JSON.stringify(r.envelopes['autoria@ultimos-3-meses'].dados) !== JSON.stringify(r.envelopes.autoria.dados));
 });
 test('períodos: atalho do Governo só com data e fonte', () => {
   assert.equal(periodosPadrao('2026-11-27', { data_posse: '2025-06-05' }).some((x) => x.id === 'governo-atual'), false);
@@ -51,7 +59,7 @@ test('calcularEstatisticas: chaves por período, ordem e sem nomes de pessoas', 
   assert.equal(r.envelopes['debates@ultimos-3-meses'], undefined, 'debates só para a legislatura inteira');
   const a = r.envelopes.autoria.dados.autores.map((x) => x.autor);
   assert.deepEqual(a, ['PS', 'PSD']);
-  assert.equal(r.envelopes['autoria@ultimos-3-meses'].n.iniciativas, 2);
+  assert.equal(r.envelopes['autoria@ultimos-3-meses'].n.iniciativas, 1, 'mês em curso excluído');
   assert.ok(!/"nome"|deputado/i.test(JSON.stringify(r.envelopes.posicoes.dados)), 'sem campos de nomes');
 });
 test('período sem dados → vazio, sem dados nem CSV', () => {

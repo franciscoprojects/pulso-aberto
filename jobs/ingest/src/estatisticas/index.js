@@ -43,6 +43,8 @@ export function calcularEstatisticas(itens, meta, config = CONFIG_OMISSAO) {
       if (periodo.id !== LEGISLATURA && !b.base) continue; // blocos sem base de datas só para a legislatura inteira
       const { env, csv: c } = envelopeDe(id, b, itens, meta, cfg, periodo);
       const chave = periodo.id === LEGISLATURA ? id : `${id}@${periodo.id}`;
+      // sem opções redundantes: se o período dá exatamente o mesmo que a legislatura inteira, não se publica
+      if (periodo.id !== LEGISLATURA && !env.oculto && JSON.stringify(env.dados) === JSON.stringify(envelopes[id]?.dados)) continue;
       envelopes[chave] = env; if (c) csv[chave] = c;
     }
   }

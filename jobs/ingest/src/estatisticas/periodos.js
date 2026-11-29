@@ -4,24 +4,26 @@
 //  - null: o bloco só existe para a legislatura inteira.
 export const LEGISLATURA = 'legislatura';
 
-const iso = (d) => d.toISOString().slice(0, 10);
-const addMeses = (data, k) => { const d = new Date(`${data}T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + k); return d; };
-const umDiaDepois = (d) => { const x = new Date(d); x.setUTCDate(x.getUTCDate() + 1); return x; };
 
-/** Períodos pré-calculados. Janelas móveis terminam na última data dos dados. A sessão legislativa começa a 15 de setembro (Constituição, art. 174.º, n.º 1). */
+const ultimoDia = (ym) => { const [y, m] = ym.split('-').map(Number); return `${ym}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0')}`; };
+const somaMes = (ym, k) => { const [y, m] = ym.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + k, 1)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+/** Último mês completo: o mês de `dadosAte` só conta se os dados chegam ao último dia desse mês. */
+export const ultimoMesFechado = (dadosAte) => (dadosAte === ultimoDia(dadosAte.slice(0, 7)) ? dadosAte.slice(0, 7) : somaMes(dadosAte.slice(0, 7), -1));
+
+/** Períodos pré-calculados. "Últimos N meses" são meses completos (excluem o mês em curso). A sessão legislativa começa a 15 de setembro (Constituição, art. 174.º, n.º 1). */
 export function periodosPadrao(dadosAte, governo = null) {
-  const ate = dadosAte;
   const lista = [{ id: LEGISLATURA, rotulo: 'Toda a legislatura', de: null, ate: null }];
-  for (const [id, m, rot] of [['ultimos-12-meses', 12, 'Últimos 12 meses'], ['ultimos-6-meses', 6, 'Últimos 6 meses'], ['ultimos-3-meses', 3, 'Últimos 3 meses']]) {
-    lista.push({ id, rotulo: rot, de: iso(umDiaDepois(addMeses(ate, -m))), ate });
+  const fim = ultimoMesFechado(dadosAte);
+  for (const [id, m, rot] of [['ultimos-12-meses', 12, 'Últimos 12 meses fechados'], ['ultimos-6-meses', 6, 'Últimos 6 meses fechados'], ['ultimos-3-meses', 3, 'Últimos 3 meses fechados']]) {
+    lista.push({ id, rotulo: rot, de: `${somaMes(fim, -(m - 1))}-01`, ate: ultimoDia(fim) });
   }
-  const [y, mo] = ate.split('-').map(Number);
+  const [y] = dadosAte.split('-').map(Number);
   for (let ano = 2025; ano <= y; ano++) {
-    const de = `${ano}-09-15`; if (de > ate) continue;
-    const fim = `${ano + 1}-09-14`;
-    lista.push({ id: `sessao-${ano}-${String(ano + 1).slice(2)}`, rotulo: `Sessão legislativa ${ano}/${ano + 1}`, de, ate: fim < ate ? fim : ate });
+    const de = `${ano}-09-15`; if (de > dadosAte) continue;
+    const fimSessao = `${ano + 1}-09-14`;
+    lista.push({ id: `sessao-${ano}-${String(ano + 1).slice(2)}`, rotulo: `Sessão legislativa ${ano}/${ano + 1}${fimSessao > dadosAte ? ' (em curso)' : ''}`, de, ate: fimSessao < dadosAte ? fimSessao : dadosAte });
   }
-  if (governo?.data_posse && governo?.fonte_url) lista.push({ id: 'governo-atual', rotulo: 'Desde a tomada de posse do Governo atual', de: governo.data_posse, ate });
+  if (governo?.data_posse && governo?.fonte_url) lista.push({ id: 'governo-atual', rotulo: 'Desde a tomada de posse do Governo atual', de: governo.data_posse, ate: dadosAte });
   return lista;
 }
 

@@ -27,7 +27,7 @@ const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
     {e.vazio && <p class="card aviso-bloco"><strong>Sem dados neste período.</strong> Escolha outro período ou veja <a href={caminho('legislatura')}>toda a legislatura</a>.</p>}
     {e.oculto ? <p class="card aviso-bloco"><strong>Páginas comparativas ocultas durante o período eleitoral.</strong>{e.ate ? ` Voltam a ${fmtData(e.ate)}.` : ''}</p> : e.vazio ? null : <>
     <p class="como-ler">{T.como_ler}</p>
-    {COM_CONTEXTO.has(bloco) && <p class="mut pequeno">{CONTEXTO}{contexto.contexto_governo ? ` Partidos que integram o Governo: ${contexto.contexto_governo.partidos.join(', ')} (fonte: ${contexto.contexto_governo.fonte_url}, consultado em ${fmtData(contexto.contexto_governo.consultado_em)}).` : ''}</p>}
+    {COM_CONTEXTO.has(bloco) && <p class="mut pequeno">{CONTEXTO}{contexto.contexto_governo && <> O {contexto.contexto_governo.nome} tomou posse a {fmtData(contexto.contexto_governo.data_posse)} (<a href={contexto.contexto_governo.fonte_url} rel="noopener">fonte oficial</a>).{contexto.contexto_governo.partidos ? ` Partidos que integram o Governo: ${contexto.contexto_governo.partidos.join(', ')}.` : ''}</>}</p>}
 
     {bloco === 'autoria' && (() => { const m = mx(autores.map((a) => a.total)); return (
       <div class="tabela" tabindex="0" role="region" aria-label="Tabela: iniciativas apresentadas por grupo parlamentar"><table>
