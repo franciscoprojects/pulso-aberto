@@ -1,0 +1,15 @@
+name: verificar-medicao
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -u
+          U=https://pulsoaberto.pt
+          curl -sS -D /tmp/h -o /tmp/b "$U/" ; grep -iE '^(HTTP|cache-control|set-cookie|content-security|server|cf-)' /tmp/h | tr -d '\r'
+          echo "== beacon no HTML:"; grep -oiE '<script[^>]*(cloudflareinsights|beacon|cdn-cgi)[^>]*>' /tmp/b || echo "nenhum"
+          echo "== domínios externos referenciados:"; grep -oE 'https?://[^"'"'"' )<]+' /tmp/b | sed -E 's#(https?://[^/]+).*#\1#' | sort -u
+          echo "== beacon script:"; curl -sS -o /dev/null -w '%{http_code}\n' "$U/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js"
+          echo "== MX/dns email:"; dig +short MX pulsoaberto.pt || true
