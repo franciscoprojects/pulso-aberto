@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Protótipo da página inicial · Pulso Aberto</title>
+<script>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f6f2;--fg:#1d2326;--mut:#4f5a5f;--card:#fff;--bd:#d9d6cc;--ctl:#6f777a;--pri:#0b6e75;--pri-fg:#fff;--sel:#e3f0f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14191b;--fg:#eaeeef;--mut:#a9b4b8;--card:#1c2326;--bd:#33403f;--ctl:#7d8a8e;--pri:#4cc2c9;--pri-fg:#06292b;--sel:#1f3235}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14191b;--fg:#eaeeef;--mut:#a9b4b8;--card:#1c2326;--bd:#33403f;--ctl:#7d8a8e;--pri:#4cc2c9;--pri-fg:#06292b;--sel:#1f3235}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--pri);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.wrap{max-width:56rem;margin:0 auto;padding:0 16px}
+.nota{background:var(--sel);border-bottom:1px solid var(--bd);font-size:.85rem;padding:.35rem 0}
+.nota strong{font-weight:600}
+header{background:var(--card);border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-top:.5rem;padding-bottom:.5rem}
+.marca{white-space:nowrap;font-weight:700;font-size:1.15rem;color:var(--fg);text-decoration:none}.marca span{color:var(--pri)}
+nav{display:flex;align-items:center;gap:.25rem}
+nav a{padding:.55rem .45rem;color:var(--fg);text-decoration:none;border-bottom:2px solid transparent;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{border-bottom-color:var(--pri);font-weight:600}
+.tema{width:3.4rem;height:1.9rem;border-radius:999px;border:1px solid var(--ctl);background:var(--card);position:relative;padding:0;cursor:pointer}
+.tema i{position:absolute;top:.18rem;left:.2rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--pri);color:var(--pri-fg);display:grid;place-items:center;font-style:normal;font-size:.85rem;transition:transform .15s}
+.tema[aria-checked=true] i{transform:translateX(1.5rem)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h1{font-size:clamp(1.6rem,4.5vw,2.2rem);line-height:1.15;margin:1.2rem 0 .4rem;max-width:36rem}
+.lead{color:var(--mut);margin:0 0 1rem;max-width:40rem}
+/* carrossel */
+.car{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1rem 1.1rem;margin:0 0 1.25rem}
+.car .slides{min-height:5.6rem;display:grid}
+.car .slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s}
+.car .slide.on{opacity:1;visibility:visible}
+.car .frase{font-size:1.2rem;line-height:1.35;margin:0;font-weight:600}
+.car .ref{margin:.4rem 0 0;font-size:.9rem}
+.car .ctl{display:flex;align-items:center;gap:.35rem;margin-top:.6rem}
+.car button{min-width:44px;min-height:44px;border:1px solid var(--ctl);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.car .dots{display:flex;margin-left:auto}
+.car .dots button{border:0;background:none;display:grid;place-items:center;min-width:28px}
+.car .dots button::before{content:"";width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--pri)}
+.car .dots button[aria-current=true]::before{background:var(--pri)}
+/* separadores */
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--bd);margin:0 0 1rem}
+.tabs [role=tab]{font:inherit;font-weight:600;padding:.7rem 1.1rem;min-height:44px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;color:var(--mut);cursor:pointer;margin-bottom:-1px}
+.tabs [role=tab][aria-selected=true]{background:var(--sel);color:var(--fg);border-color:var(--bd);border-bottom:3px solid var(--pri)}
+.tabs [role=tab]:hover{color:var(--fg)}
+/* filtros */
+.filtros{display:grid;gap:.6rem;grid-template-columns:1fr}
+@media(min-width:40rem){.filtros{grid-template-columns:2fr 1fr 1fr}}
+label{display:flex;flex-direction:column;font-size:.9rem;gap:.2rem}
+input,select{font:inherit;padding:.55rem .6rem;border:1px solid var(--ctl);border-radius:6px;background:var(--card);color:var(--fg);min-height:44px;max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .4rem;padding:0;list-style:none}
+.chips button{font:inherit;min-height:44px;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--ctl);background:var(--card);color:var(--fg);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sel);border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);font-weight:600}
+.chips b{font-weight:700}
+details.mais{margin:.2rem 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--pri)}
+.mut{color:var(--mut)}.peq{font-size:.9rem}
+.lista{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.5rem}
+.lista li{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.65rem .9rem}
+.lista h3{font-size:1rem;margin:.15rem 0;line-height:1.35}.lista h3 a{color:var(--fg)}
+.selo{display:inline-block;font-size:.78rem;font-weight:600;padding:.05rem .5rem;border-radius:999px;border:1px solid var(--ctl);color:var(--fg)}
+.selo.curso{border-style:dashed}.selo.aprovada::before{content:"✓ "}.selo.rejeitada::before{content:"✕ "}
+.btn{font:inherit;min-height:44px;padding:.5rem 1.1rem;border-radius:8px;border:1px solid var(--pri);background:var(--pri);color:var(--pri-fg);font-weight:600;cursor:pointer}
+.btn.sec{background:none;color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1rem 1.1rem}
+footer{border-top:1px solid var(--bd);background:var(--card);margin-top:2rem;padding:1rem 0 2rem;font-size:.9rem}
+footer ul{list-style:none;padding:0;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:0 .5rem}
+footer li a{display:inline-flex;align-items:center;min-height:36px;padding:0 .3rem}
+.vh-m{display:none}@media(min-width:40rem){.vh-m{display:inline}}
+.proto{font-size:.8rem;color:var(--mut);margin:.5rem 0}
+</style>
+</head>
+<body>
+<div class="nota" role="note"><div class="wrap"><strong>Só consulta.</strong> Votações em preparação. <a href="#a-seguir" data-tab="a-seguir">Saber mais</a></div></div>
+<header><div class="wrap">
+ <a class="marca" href="#">Pulso <span>Aberto</span></a>
+ <nav aria-label="Principal"><a href="#" aria-current="page">Propostas</a><a href="#">Partidos<span class="vh-m"> em números</span></a><a href="#">Sobre</a><button class="tema" id="tema" role="switch" aria-checked="false" aria-label="Tema escuro"><i>☀</i></button></nav>
+</div></header>
+<main><div class="wrap">
+ <p class="proto">Protótipo com dados de exemplo (não são propostas reais). Estrutura, hierarquia e comportamento é que contam.</p>
+ <h1>O que se decide no Parlamento, em linguagem clara.</h1>
+ <p class="lead">Propostas da Assembleia da República, fase a fase, com a votação de cada partido.</p>
+
+ <section class="car" aria-roledescription="carrossel" aria-label="Objetivos da plataforma" id="car">
+  <div class="slides" aria-live="off">
+   <div class="slide on" role="group" aria-roledescription="diapositivo" aria-label="1 de 5"><p class="frase">Todas as propostas da Assembleia da República, num só lugar e em linguagem clara.</p><p class="ref peq"><a href="#">Ver como organizamos os dados</a></p></div>
+   <div class="slide" role="group" aria-roledescription="diapositivo" aria-label="2 de 5"><p class="frase">Para cada proposta: em que fase está, quem a apresentou e como votou cada partido.</p><p class="ref peq"><a href="#">Exemplo de uma proposta</a></p></div>
+   <div class="slide" role="group" aria-roledescription="diapositivo" aria-label="3 de 5"><p class="frase">Cada página liga ao registo oficial. Confirme sempre na fonte.</p><p class="ref peq"><a href="#">Fontes e reutilização de dados</a></p></div>
+   <div class="slide" role="group" aria-roledescription="diapositivo" aria-label="4 de 5"><p class="frase">Os dados são apresentados da mesma forma para todos os partidos, com as regras à vista.</p><p class="ref peq"><a href="#">Metodologia</a> · <a href="#">Neutralidade e financiamento</a></p></div>
+   <div class="slide" role="group" aria-roledescription="diapositivo" aria-label="5 de 5"><p class="frase">Em preparação: dar ao público a possibilidade de opinar de forma anónima e voluntária, quando cumprirmos os requisitos legais.</p><p class="ref peq"><a href="#a-seguir" data-tab="a-seguir">O que vem a seguir</a></p></div>
+  </div>
+  <div class="ctl"><button id="ant" aria-label="Frase anterior">‹</button><button id="pausa" aria-label="Pausar rotação">❚❚</button><button id="seg" aria-label="Frase seguinte">›</button><div class="dots" id="dots"></div></div>
+ </section>
+
+ <div class="tabs" role="tablist" aria-label="Secções da página inicial">
+  <button role="tab" id="t-propostas" aria-controls="p-propostas" aria-selected="true">Explorar propostas</button>
+  <button role="tab" id="t-a-seguir" aria-controls="p-a-seguir" aria-selected="false" tabindex="-1">O que vem a seguir</button>
+ </div>
+
+ <section id="p-propostas" role="tabpanel" aria-labelledby="t-propostas">
+  <form class="filtros" onsubmit="return false" aria-label="Filtrar propostas">
+   <label>Pesquisar<input type="search" id="q" placeholder="Palavras do título"></label>
+   <label>Proponente<select><option>Todos</option><option>PS</option><option>PSD</option></select></label>
+   <label>Tipo<select><option>Todos</option><option>Projeto de Lei</option></select></label>
+  </form>
+  <details class="mais"><summary>Mais filtros (comissão, posição de um partido, ordenação)</summary><p class="mut peq">(campos actuais: Comissão · Posição de um partido na votação · Ordenar)</p></details>
+  <ul class="chips" aria-label="Estado da proposta" id="chips"></ul>
+  <p class="mut peq" id="resumo" role="status" aria-live="polite"></p>
+  <ol class="lista" id="lista"></ol>
+  <p><button class="btn sec" id="mais">Mostrar mais 20</button></p>
+ </section>
+
+ <section id="p-a-seguir" role="tabpanel" aria-labelledby="t-a-seguir" hidden>
+  <div class="card"><h2 style="margin-top:0;font-size:1.15rem">Porque ainda não abrimos votações?</h2><p>Queremos fazê-lo bem: proteger a privacidade de quem participa, deixar claro que os resultados não são uma sondagem e cumprir as regras, incluindo o silêncio em períodos eleitorais.</p>
+  <h2 style="font-size:1.15rem">O que vem a seguir</h2><p>Votação anónima e voluntária, com justificação opcional. Não há data fixada.</p>
+  <p><button class="btn" data-tab="propostas">Voltar às propostas</button></p></div>
+ </section>
+</div></main>
+<footer><div class="wrap">
+ <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="#">Versão do site 0.2, 29/11/2026</a></p>
+ <ul><li><a href="#">Sobre</a></li><li><a href="#">Metodologia</a></li><li><a href="#">Privacidade</a></li><li><a href="#">Neutralidade e financiamento</a></li><li><a href="#">Fontes e reutilização de dados</a></li><li><a href="#">Enquadramento legal</a></li><li><a href="#">Contacto</a></li><li><a href="https://www.instagram.com/pulsoaberto.pt/" rel="noopener me">Instagram @pulsoaberto.pt</a></li></ul>
+ <p class="mut">Dados: Assembleia da República (dados abertos), consultados em 29/11/2026. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
+</div></footer>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+// tema
+var b=$('#tema'),R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+function esc(){var t=R.dataset.theme;return t==='dark'||(t!=='light'&&mq.matches)}
+function mt(){b.setAttribute('aria-checked',esc());$('i',b).textContent=esc()?'☾':'☀'}mt();
+b.onclick=function(){var n=esc()?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}mt()};
+// separadores (estado no hash, botão "voltar" funciona)
+var tabs=$$('[role=tab]');
+function tab(n,foco){tabs.forEach(function(t){var on=t.id==='t-'+n;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on;if(on&&foco)t.focus()})}
+function doHash(){tab(location.hash==='#a-seguir'?'a-seguir':'propostas')}
+tabs.forEach(function(t){t.onclick=function(){location.hash=t.id.slice(2)==='propostas'?'#propostas':'#a-seguir'}});
+$$('[data-tab]').forEach(function(a){a.onclick=function(e){e.preventDefault();location.hash='#'+a.dataset.tab}});
+$('.tabs').onkeydown=function(e){var i=tabs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;location.hash='#'+tabs[j].id.slice(2);tabs[j].focus();e.preventDefault()}};
+addEventListener('hashchange',doHash);doHash();
+// carrossel
+var sl=$$('.slide'),dots=$('#dots'),i=0,tm=null,pausado=matchMedia('(prefers-reduced-motion: reduce)').matches;
+sl.forEach(function(_,k){var d=document.createElement('button');d.setAttribute('aria-label','Ir para a frase '+(k+1));d.onclick=function(){ir(k)};dots.appendChild(d)});
+function ir(k){i=(k+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle('on',j===i);$$('a',s).forEach(function(a){a.tabIndex=j===i?0:-1})});$$('button',dots).forEach(function(d,j){d.setAttribute('aria-current',j===i)})}
+function ciclo(){clearInterval(tm);if(!pausado)tm=setInterval(function(){ir(i+1)},8000);var p=$('#pausa');p.textContent=pausado?'▶':'❚❚';p.setAttribute('aria-label',pausado?'Retomar rotação':'Pausar rotação')}
+$('#ant').onclick=function(){ir(i-1)};$('#seg').onclick=function(){ir(i+1)};$('#pausa').onclick=function(){pausado=!pausado;ciclo()};
+var car=$('#car');car.onmouseenter=function(){clearInterval(tm)};car.onmouseleave=ciclo;car.addEventListener('focusin',function(){clearInterval(tm)});
+ir(0);ciclo();
+// lista de exemplo
+var tp=['Projeto de Lei','Projeto de Resolução','Proposta de Lei'],est=['curso','aprovada','rejeitada'],ET={curso:'Em curso',aprovada:'Aprovada',rejeitada:'Rejeitada'};
+var D=[];for(var n=0;n<60;n++)D.push({t:tp[n%3],n:200+n,e:est[(n*7)%5>2?(n%2?1:2):0],ti:'Proposta de exemplo '+(n+1)+' sobre um tema legislativo'});
+var f='',q='',vis=10;
+function cnt(k){return D.filter(function(x){return !k||x.e===k}).length}
+function chips(){var c=$('#chips');c.innerHTML='';[['','Todas'],['curso','Em curso'],['aprovada','Aprovadas'],['rejeitada','Rejeitadas']].forEach(function(p){var li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-pressed',f===p[0]);bt.innerHTML=p[1]+' <b>'+cnt(p[0])+'</b>';bt.onclick=function(){f=p[0];vis=10;pint()};li.appendChild(bt);c.appendChild(li)})}
+function pint(){chips();var L=D.filter(function(x){return(!f||x.e===f)&&(!q||x.ti.toLowerCase().indexOf(q)>=0)});var l=$('#lista');l.innerHTML='';L.slice(0,vis).forEach(function(x){var li=document.createElement('li');li.innerHTML='<span class="selo '+x.e+'">'+ET[x.e]+'</span> <span class="mut peq">'+x.t+' '+x.n+'/XVII</span><h3><a href="#">'+x.ti+'</a></h3><p class="mut peq" style="margin:0">PS, PSD · entrada 12/03/2026</p>';l.appendChild(li)});$('#resumo').textContent=Math.min(vis,L.length)+' de '+L.length+' propostas';$('#mais').hidden=vis>=L.length}
+$('#mais').onclick=function(){vis+=20;pint()};var tq;$('#q').oninput=function(e){clearTimeout(tq);tq=setTimeout(function(){q=e.target.value.toLowerCase();vis=10;pint()},200)};
+pint();
+})();
+</script>
+</body></html>
