@@ -1,5 +1,5 @@
 name: Bootstrap Cloudflare
-# Cria (de forma idempotente) as bases D1 e o bucket R2. Não imprime segredos.
+# Cria (de forma idempotente) as bases D1. R2 fica de fora: exige ativação no painel (provável cartão). Não imprime segredos.
 on:
   workflow_dispatch:
   push:
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Criar bases D1 e bucket R2 (se não existirem)
+      - name: Criar bases D1 (se não existirem)
         run: |
           set -e
           existing=$(npx --yes wrangler@4 d1 list --json)
@@ -39,8 +39,3 @@ jobs:
             fi
           done
           npx --yes wrangler@4 d1 list --json | jq '[.[] | {name, uuid}]' | tee -a "$GITHUB_STEP_SUMMARY"
-          if npx --yes wrangler@4 r2 bucket list | grep -q "pulso-aberto-arquivo"; then
-            echo "R2 já existe"
-          else
-            npx --yes wrangler@4 r2 bucket create pulso-aberto-arquivo
-          fi
