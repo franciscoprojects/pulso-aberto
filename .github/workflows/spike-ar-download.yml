@@ -1,0 +1,26 @@
+name: Spike AR download
+on:
+  push:
+    paths: ['jobs/ingest/spike-download.mjs', '.github/workflows/spike-ar-download.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'   # 1x/dia, também mede a frescura do ficheiro
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Descarregar e medir ficheiro da AR
+        run: node --max-old-space-size=4096 jobs/ingest/spike-download.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spike-result
+          path: spike-result.json
+          retention-days: 30
