@@ -34,3 +34,16 @@ export function estatisticasMes(itens, per) {
   }
   return { ...per, inicio, fim, decisoes, totalDecisoes: doMes.length, votacoes: vot.length, porPartido, coincidencia };
 }
+
+/** Converte o JSON mensal publicado pelo site (pulso.estatistica.mensal/1) no formato usado pelo gerador de cartões. */
+export function estatisticasDeSite(j, per) {
+  const nomeTipo = { lei: 'Leis (propostas e projetos)', resolucao: 'Projetos de resolução', outros: 'Outras iniciativas' };
+  const decisoes = Object.entries(j.decisoes_no_mes?.por_tipo ?? {}).map(([k, v]) => ({ tipo: nomeTipo[k] ?? k, aprovadas: v.aprovada ?? 0, rejeitadas: v.rejeitada ?? 0 }));
+  const totalDecisoes = Object.values(j.decisoes_no_mes?.por_tipo ?? {}).reduce((a, v) => a + Object.values(v).reduce((x, y) => x + y, 0), 0);
+  const porPartido = {};
+  for (const p of ORDEM_PARTIDOS) porPartido[p] = { favor: 0, abstencao: 0, contra: 0, n: 0 };
+  for (const x of j.blocos?.posicoes?.dados?.partidos ?? []) if (x.partido in porPartido) porPartido[x.partido] = { favor: x.contagens.favor, abstencao: x.contagens.abstencao, contra: x.contagens.contra, n: x.n };
+  const coincidencia = {};
+  for (const x of j.blocos?.concordancia?.dados?.pares ?? []) { coincidencia[`${x.a}|${x.b}`] = { n: x.n, pct: Math.round(x.coincide) }; coincidencia[`${x.b}|${x.a}`] = coincidencia[`${x.a}|${x.b}`]; }
+  return { ...per, inicio: primeiroDia(per), fim: ultimoDia(per), decisoes, totalDecisoes, votacoes: j.blocos?.posicoes?.dados?.n_votacoes_principais ?? 0, porPartido, coincidencia, mesIncompleto: !!j.mes_incompleto };
+}

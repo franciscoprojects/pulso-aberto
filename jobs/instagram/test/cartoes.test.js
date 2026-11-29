@@ -55,3 +55,17 @@ test('tema por série: lei claro; destaque e resumo escuro', () => {
   assert.equal(carrosselLei(oe, { consultadoEm: '2026-11-29' }).tema, 'escuro');
   assert.equal(carrosselResumo({ inicio: '2026-10-26', fim: '2026-10-30', itens: [lei] }, { consultadoEm: '2026-11-29' }).tema, 'escuro');
 });
+
+test('resumo mensal a partir do JSON do site: com e sem n mínimo', async () => {
+  const { estatisticasDeSite } = await import('../src/mensal.mjs');
+  const { carrosselMensal } = await import('../src/cartoes.mjs');
+  const ps = ['BE', 'PCP', 'L', 'PAN', 'JPP', 'PS', 'PSD', 'IL', 'CDS-PP', 'CH'];
+  const mk = (n) => ({ mes: '2026-12', mes_incompleto: false, decisoes_no_mes: { por_tipo: { lei: { aprovada: 4, rejeitada: 2 }, resolucao: { aprovada: 3, rejeitada: 5 } } },
+    blocos: { posicoes: { dados: { n_votacoes_principais: n, partidos: ps.map((p) => ({ partido: p, n, contagens: { favor: n, abstencao: 0, contra: 0 } })) } },
+      concordancia: { dados: { pares: [{ a: 'BE', b: 'PCP', n, coincide: 80.4 }] } } } });
+  const grande = carrosselMensal(estatisticasDeSite(mk(14), { ano: 2026, mes: 12 }), { consultadoEm: '2027-01-01' });
+  assert.equal(grande.slides.length, 5); assert.match(grande.legenda, /^Resumo de dezembro de 2026/); assert.equal(grande.alt.length, 5);
+  assert.equal(grande.meta.serie, 'explica'); assert.equal(grande.tema, 'escuro');
+  const pequeno = carrosselMensal(estatisticasDeSite(mk(3), { ano: 2026, mes: 12 }), { consultadoEm: '2027-01-01' });
+  assert.equal(pequeno.slides.length, 3); assert.equal(pequeno.alt.length, 3);
+});
