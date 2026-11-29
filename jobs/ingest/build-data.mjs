@@ -11,11 +11,24 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const SAIDA = process.argv[2] ?? 'apps/web/src/data';
 const leg = LEGISLATURA_MVP;
-const url = await descobrirUrl(leg);
-const res = await fetch(url, { headers: { 'user-agent': UA } });
-if (!res.ok) throw new Error(`download HTTP ${res.status}`);
-const buf = Buffer.from(await res.arrayBuffer());
-const todos = JSON.parse(buf.toString('utf8')).filter((i) => i.IniLeg === leg);
+// Download com repetições: o servidor da AR devolve por vezes uma página HTML em vez do JSON.
+let buf, todos;
+for (let tentativa = 1; tentativa <= 4; tentativa++) {
+  try {
+    const url = await descobrirUrl(leg);
+    const res = await fetch(url, { headers: { 'user-agent': UA } });
+    if (!res.ok) throw new Error(`download HTTP ${res.status}`);
+    buf = Buffer.from(await res.arrayBuffer());
+    const txt = buf.toString('utf8');
+    if (txt.trimStart().startsWith('<')) throw new Error('a AR devolveu HTML em vez de JSON');
+    todos = JSON.parse(txt).filter((i) => i.IniLeg === leg);
+    break;
+  } catch (e) {
+    console.error(`tentativa ${tentativa}/4 falhou: ${e.message}`);
+    if (tentativa === 4) throw e;
+    await new Promise((r) => setTimeout(r, 15000 * tentativa));
+  }
+}
 
 const gps = new Set(PARTIDOS_CONHECIDOS);
 for (const i of todos) for (const g of i.IniAutorGruposParlamentares ?? []) if (g.GP) gps.add(g.GP);
