@@ -48,3 +48,10 @@ test('destaque: Orçamento do Estado tem moldura, nome e série próprios; lei n
   const n = carrosselLei(lei, { consultadoEm: '2026-11-29' });
   assert.equal(n.meta.serie, 'lei'); assert.doesNotMatch(n.slides[0], /moldura/); assert.match(n.slides[0], /PROPOSTA DE LEI|Proposta de Lei · Governo/);
 });
+
+test('tema por série: lei claro; destaque e resumo escuro', () => {
+  const oe = { ...lei, id: '110', numero: '110', titulo: 'Orçamento do Estado para 2027' };
+  assert.equal(carrosselLei(lei, { consultadoEm: '2026-11-29' }).tema, 'claro');
+  assert.equal(carrosselLei(oe, { consultadoEm: '2026-11-29' }).tema, 'escuro');
+  assert.equal(carrosselResumo({ inicio: '2026-10-26', fim: '2026-10-30', itens: [lei] }, { consultadoEm: '2026-11-29' }).tema, 'escuro');
+});

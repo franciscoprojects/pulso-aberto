@@ -113,7 +113,8 @@ const autoria = (i) => i.autor_tipo === 'GOVERNO' ? 'Governo' : (i.autor_tipo ==
 
 const autoriaCurta = (i) => i.autor_tipo === 'GOVERNO' ? 'Governo' : (i.gps?.join(', ') || '');
 // ---------- carrossel de uma lei ----------
-export function carrosselLei(i, { consultadoEm, tema = 'claro' }) {
+export function carrosselLei(i, { consultadoEm, tema: temaForcado }) {
+  const tema = temaForcado ?? (destaqueDe(i) ? 'escuro' : 'claro'); // lei = claro; destaque = escuro
   TEMA = tema;
   const v = i.votacao; const semEstado = semCartaoEstado(i); const N = semEstado ? 2 : 3;
   for (const p of v.partidos) if (!(p.partido in COMP.lugares)) throw new Error(`partido sem lugares na composição: ${p.partido}`);
@@ -155,7 +156,7 @@ const ap = (n) => `${n} ${n === 1 ? 'aprovada' : 'aprovadas'}`;
 const rj = (n) => `${n} ${n === 1 ? 'rejeitada' : 'rejeitadas'}`;
 const iniN = (n) => (n === 1 ? '1 iniciativa' : `${n} iniciativas`);
 const eLei = (i) => ['Proposta de Lei', 'Projeto de Lei'].includes(i.tipo);
-export function carrosselResumo(semana, { consultadoEm, tema = 'claro' }) {
+export function carrosselResumo(semana, { consultadoEm, tema = 'escuro' }) {
   TEMA = tema;
   const todas = semana.itens; const leis = todas.filter(eLei).sort((a, b) => a.decisao_data.localeCompare(b.decisao_data) || Number(a.numero) - Number(b.numero));
   const outras = todas.filter((i) => !eLei(i));
