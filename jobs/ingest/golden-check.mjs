@@ -27,3 +27,14 @@ for (const [p, n] of Object.entries(R.debates.dados.intervencoes.por_grupo)) cmp
 for (const [p, n] of Object.entries(R.debates.dados.relatorias)) cmp(`relat ${p}`, n, gold.relatorias[p]);
 for (const t of R.tempos.dados.tipos) { const g = gold.tempos[`${t.tipo}|ate_1a_votacao_generalidade`]; if (g && t.ate_1a_votacao) { cmp(`tempos ${t.tipo} 1a n`, t.ate_1a_votacao.n, g.n); cmp(`tempos ${t.tipo} 1a mediana`, t.ate_1a_votacao.mediana, g.mediana); } }
 console.log(`GOLDEN ok=${ok} diferencas=${dif.length}`); for (const d of dif.slice(0, 200)) console.log('DIF', d);
+// Diagnóstico das intervenções: orador com vários deputados do mesmo grupo?
+{
+  const { jsonDuplo } = await import('./src/normalize.js'); const A = (v) => (Array.isArray(v) ? v : []);
+  const seen = new Set(); let multi = 0, semGp = 0, nulos = 0; const comDup = {}; const exemplo = [];
+  for (const { raw } of itens) for (const e of A(raw.IniEventos)) for (const d of A(jsonDuplo(e.Intervencoesdebates))) for (const o of A(d.oradores)) {
+    const id = A(o.publicacao).map((p) => p?.idInt).find(Boolean) ?? null; if (id == null) nulos++; if (seen.has(id)) continue; seen.add(id);
+    const gps = A(o.deputadosOradores).map((x) => x.GP); if (!gps.length && !o.membrosGoverno?.nome) semGp++;
+    if (gps.length > new Set(gps).size) { multi++; for (const g of gps) comDup[g] = (comDup[g] ?? 0) + 1; if (exemplo.length < 2) exemplo.push(JSON.stringify(o).slice(0, 500)); }
+  }
+  console.log('INTV unicas', seen.size, 'nulos', nulos, 'sem grupo nem governo', semGp, 'com varios deputados do mesmo grupo', multi, JSON.stringify(comDup)); for (const x of exemplo) console.log('INTV exemplo', x);
+}
