@@ -27,6 +27,16 @@ const publicadosIds = new Set();
 if (existsSync(saida)) for (const d of readdirSync(saida)) { const f = path.join(saida, d, 'meta.json'); if (existsSync(f)) { const m = JSON.parse(readFileSync(f, 'utf8')); if (m.ini_id) publicadosIds.add(String(m.ini_id)); } }
 
 const posts = await postsIG();
+// Tema alternado por publicação: nº de publicações par (a próxima é a 1.ª, 3.ª...) = claro; ímpar = escuro.
+async function mediaCount() {
+  const { IG_TOKEN: tk, IG_USER: us } = process.env;
+  if (!tk || !us) return posts.length;
+  const r = await fetch(`https://graph.facebook.com/v21.0/${us}?fields=media_count&access_token=${encodeURIComponent(tk)}`);
+  if (!r.ok) throw new Error(`Instagram media_count HTTP ${r.status}`);
+  return (await r.json()).media_count;
+}
+const tema = (await mediaCount()) % 2 === 0 ? 'claro' : 'escuro';
+console.log('Tema desta publicação:', tema);
 // Pacotes agendados (ex.: anúncio de uma secção nova): saem quando a página existir e o pacote estiver verificado, uma só vez.
 const SITE = process.env.SITE || 'https://pulsoaberto.pt';
 const agendados = existsSync(path.join(AQUI, 'agendados.json')) ? JSON.parse(readFileSync(path.join(AQUI, 'agendados.json'), 'utf8')) : [];
@@ -50,7 +60,7 @@ const plano = planear({ itens, hoje, postsIG: posts, publicadosIds, config });
 console.log(`PLANO ${hoje}: ${plano.acao} — ${plano.motivo}`);
 saidaGH('acao', plano.acao); saidaGH('motivo', plano.motivo.replace(/\n/g, ' '));
 if (plano.acao === 'nada') { saidaGH('pacote', ''); process.exit(0); }
-const ctx = { consultadoEm: meta.consultado_em };
+const ctx = { consultadoEm: meta.consultado_em, tema };
 const pacote = plano.acao === 'individual' ? carrosselLei(plano.item, ctx) : carrosselResumo(plano.semana, ctx);
 const pasta = path.join(saida, pacote.slug);
 await escrever(pacote, pasta);

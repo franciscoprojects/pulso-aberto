@@ -32,3 +32,10 @@ test('resumo: contagens e período no mesmo mês', () => {
   assert.match(r.legenda, /26 a 30 de outubro/); assert.match(r.legenda, /decidiu 2 iniciativas: 1 aprovada e 1 rejeitada/);
   assert.equal(r.alt.length, 3); assert.match(r.legenda, /^Resumo da semana/);
 });
+
+test('tema escuro: cores e CSS próprios', () => {
+  const p = carrosselLei(lei, { consultadoEm: '2026-11-29', tema: 'escuro' });
+  assert.equal(p.tema, 'escuro'); assert.match(p.slides[1], /fill="#(2fb3bf|8b94a3|e07a3a|3a4553)"/);
+  const c = carrosselLei(lei, { consultadoEm: '2026-11-29' });
+  assert.equal(c.tema, 'claro'); assert.match(c.slides[1], /fill="#0e5e6b"/);
+});

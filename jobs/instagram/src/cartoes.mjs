@@ -15,13 +15,16 @@ const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julh
 export const dataPt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m - 1]} de ${y}`; };
 const diaMes = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m - 1]}`; };
 const POS = { favor: ['A favor', 'pf'], abstencao: ['Abstenção', 'pa'], contra: ['Contra', 'pc'] };
-const COR = { favor: '#0e5e6b', abstencao: '#6b7280', contra: '#c0561a', nd: '#d9d5c8' };
+let TEMA = 'claro'; // definido por carrosselLei/carrosselResumo (construção síncrona)
+const COR_TEMAS = { claro: { favor: '#0e5e6b', abstencao: '#6b7280', contra: '#c0561a', nd: '#d9d5c8' }, escuro: { favor: '#2fb3bf', abstencao: '#8b94a3', contra: '#e07a3a', nd: '#3a4553' } };
+const DARK_CSS = ':root{--bg:#0e141b;--ink:#f3f1ea;--mute:#a3acb8;--line:#2a3440;--card:#16202b;--t:#3fb6c0;--a:#e08a4a}.pf{background:#1b8c99}.pa{background:#6b7280}.pc{background:#c8622a}.pd{background:#3a4553;color:#f3f1ea!important}.lbl{color:#f3f1ea}';
+const escurece = (svg) => TEMA === 'escuro' ? svg.replace(/#111827/gi, '#F3F1EA').replace(/#4B5563/gi, '#A3ACB8').replace(/#0E7C86/gi, '#3FB6C0') : svg;
 const MARCOS = { entrada: 'Entrada', debate: 'Em debate', em_comissao: 'Em comissão', votada_generalidade: 'Votada na generalidade', votada_final: 'Votada na final global', encerrada: 'Encerrada', publicada: 'Publicada' };
 
 const fonte = (ficheiro, peso) => `@font-face{font-family:"Inter";font-weight:${peso};src:url(data:font/otf;base64,${readFileSync(path.join(RAIZ, 'assets', 'fonts', ficheiro)).toString('base64')})}`;
 const FONTES = [fonte('Inter-Medium.otf', 500), fonte('Inter-Bold.otf', 700), fonte('Inter-ExtraBold.otf', 800)].join('');
-const simbolo = (px) => readFileSync(path.join(RAIZ, 'assets', 'simbolo-pulso-aberto.svg'), 'utf8').replace(/ width="120" height="120"/, ` width="${px}" height="${px}"`);
-const institucional = () => readFileSync(path.join(RAIZ, 'assets', 'rodape-institucional-compacto.svg'), 'utf8').replace(/ width="438" height="80"/, ' width="360" height="66"');
+const simbolo = (px) => escurece(readFileSync(path.join(RAIZ, 'assets', 'simbolo-pulso-aberto.svg'), 'utf8')).replace(/ width="120" height="120"/, ` width="${px}" height="${px}"`);
+const institucional = () => escurece(readFileSync(path.join(RAIZ, 'assets', 'rodape-institucional-compacto.svg'), 'utf8')).replace(/ width="438" height="80"/, ' width="360" height="66"');
 
 const CSS = `${FONTES}
 :root{--bg:#f7f5ef;--ink:#111827;--mute:#5b6370;--line:#dcd8cc;--card:#fff;--t:#0e7c86;--a:#c4601a}
@@ -53,7 +56,7 @@ body{width:${W}px;height:${H}px;background:var(--bg);color:var(--ink);font-famil
 .li .pill{font-size:24px;padding:6px 18px}
 `;
 const rodape = (n, total) => `<div class="foot"><div class="h">${simbolo(48)}<span>${HANDLE}</span></div><div class="dots">${Array.from({ length: total }, (_, k) => `<i class="${k + 1 === n ? 'on' : ''}"></i>`).join('')}</div></div>`;
-const pagina = (corpo) => `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${corpo}</body></html>`;
+const pagina = (corpo, tema) => `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><style>${CSS}${tema === 'escuro' ? DARK_CSS : ''}</style></head><body>${corpo}</body></html>`;
 
 // ---------- hemiciclo ----------
 const detPartido = (p) => {
@@ -84,14 +87,15 @@ function hemiciclo(partidos) {
   const soma = raios.reduce((a, b) => a + b, 0); let resto = total;
   raios.forEach((r, i) => { const n = i === linhas - 1 ? resto : Math.round(total * r / soma); resto -= n; for (let k = 0; k < n; k++) seats.push({ th: Math.PI - Math.PI * (k + 0.5) / n, r }); });
   seats.sort((a, b) => b.th - a.th || a.r - b.r);
-  const pontos = seats.map((s, i) => `<circle cx="${(cx + s.r * Math.cos(s.th)).toFixed(1)}" cy="${(cy - s.r * Math.sin(s.th)).toFixed(1)}" r="13" fill="${COR[cols[i]]}"/>`).join('');
+  const pontos = seats.map((s, i) => `<circle cx="${(cx + s.r * Math.cos(s.th)).toFixed(1)}" cy="${(cy - s.r * Math.sin(s.th)).toFixed(1)}" r="13" fill="${COR_TEMAS[TEMA][cols[i]]}"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="912" height="490" viewBox="0 0 912 490">${pontos}</svg>`;
 }
 
 const autoria = (i) => i.autor_tipo === 'GOVERNO' ? 'Governo' : (i.autor_tipo === 'GP' && i.gps?.length ? `Grupo parlamentar ${i.gps.join(', ')}` : '');
 
 // ---------- carrossel de uma lei ----------
-export function carrosselLei(i, { consultadoEm }) {
+export function carrosselLei(i, { consultadoEm, tema = 'claro' }) {
+  TEMA = tema;
   const v = i.votacao; const semEstado = semCartaoEstado(i); const N = semEstado ? 2 : 3;
   for (const p of v.partidos) if (!(p.partido in COMP.lugares)) throw new Error(`partido sem lugares na composição: ${p.partido}`);
   const partidos = ordenarPartidos(v.partidos, (p) => p.partido);
@@ -124,7 +128,7 @@ Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligaç�
     `Hemiciclo de 230 lugares, da esquerda para a direita, cada ponto colorido pela posição do grupo parlamentar. Votação por partido, pela ordem do hemiciclo: ${partidos.map(nomePos).join('; ')}.`,
     `Estado: ${MARCOS[i.marco] || i.marco || ''}${i.decisao ? `, ${i.decisao}` : ''}.${i.fase_atual ? ` Fase atual: ${i.fase_atual}${i.data_ultima_fase ? `, ${dataPt(i.data_ultima_fase)}` : ''}.` : ''}${i.comissao ? ` Comissão competente: ${i.comissao.nome}.` : ''} Fonte: Assembleia da República.`,
   ].slice(0, N);
-  return { slides, nomes: ['01-estado', '02-hemiciclo', '03-em-que-ponto-esta'].slice(0, N), legenda, alt, slug: `${v.data}-${i.id}`, meta: { tipo: 'lei', ini_id: String(i.id), rotulo: rotuloIni(i), votacao: v.data } };
+  return { slides, nomes: ['01-estado', '02-hemiciclo', '03-em-que-ponto-esta'].slice(0, N), legenda, alt, slug: `${v.data}-${i.id}`, tema, meta: { tipo: 'lei', tema, ini_id: String(i.id), rotulo: rotuloIni(i), votacao: v.data } };
 }
 
 // ---------- resumo semanal ----------
@@ -132,7 +136,8 @@ const ap = (n) => `${n} ${n === 1 ? 'aprovada' : 'aprovadas'}`;
 const rj = (n) => `${n} ${n === 1 ? 'rejeitada' : 'rejeitadas'}`;
 const iniN = (n) => (n === 1 ? '1 iniciativa' : `${n} iniciativas`);
 const eLei = (i) => ['Proposta de Lei', 'Projeto de Lei'].includes(i.tipo);
-export function carrosselResumo(semana, { consultadoEm }) {
+export function carrosselResumo(semana, { consultadoEm, tema = 'claro' }) {
+  TEMA = tema;
   const todas = semana.itens; const leis = todas.filter(eLei).sort((a, b) => a.decisao_data.localeCompare(b.decisao_data) || Number(a.numero) - Number(b.numero));
   const outras = todas.filter((i) => !eLei(i));
   const cont = (l) => ({ a: l.filter((i) => i.decisao === 'aprovada').length, r: l.filter((i) => i.decisao === 'rejeitada').length });
@@ -162,7 +167,7 @@ Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligaç�
     leis.length ? `Leis decididas: ${mostradas.map((i) => `${rotuloIni(i)}, ${i.decisao}`).join('; ')}${leis.length > MAX ? `; e mais ${leis.length - MAX} no site` : ''}.` : 'Nesta semana não foram decididas leis.',
     `Resoluções e outras iniciativas decididas: ${outras.length}, ${ap(cO.a)} e ${rj(cO.r)}. Fonte: Assembleia da República.`,
   ];
-  return { slides, nomes: ['01-resumo', '02-leis', '03-resolucoes'], legenda, alt, slug: `${semana.fim}-resumo-semanal`, meta: { tipo: 'resumo', semana: [semana.inicio, semana.fim], total: todas.length } };
+  return { slides, nomes: ['01-resumo', '02-leis', '03-resolucoes'], legenda, alt, slug: `${semana.fim}-resumo-semanal`, tema, meta: { tipo: 'resumo', tema, semana: [semana.inicio, semana.fim], total: todas.length } };
 }
 
 /** Renderiza para <pasta>/NN-*.jpg + legenda.txt + alt.json + meta.json. */
@@ -173,7 +178,7 @@ export async function escrever(pacote, pasta) {
   try {
     const page = await (await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 })).newPage();
     for (let k = 0; k < pacote.slides.length; k++) {
-      await page.setContent(pagina(pacote.slides[k]), { waitUntil: 'load' });
+      await page.setContent(pagina(pacote.slides[k], pacote.tema), { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: path.join(pasta, `${pacote.nomes[k]}.jpg`), type: 'jpeg', quality: 93 });
     }
