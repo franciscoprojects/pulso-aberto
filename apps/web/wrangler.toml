@@ -5,3 +5,12 @@ compatibility_date = "2026-11-01"
 directory = "./dist"
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
+
+# Domínio próprio (zona pulsoaberto.pt ativa na Cloudflare desde 2026-11-29)
+[[routes]]
+pattern = "pulsoaberto.pt"
+custom_domain = true
+
+[[routes]]
+pattern = "www.pulsoaberto.pt"
+custom_domain = true
