@@ -7,6 +7,9 @@ const nAprov = indice.filter((x) => x.decisao === 'aprovada').length;
 const nRej = indice.filter((x) => x.decisao === 'rejeitada').length;
 const nCurso = indice.filter((x) => !x.decisao).length;
 const fmt = (n) => n.toLocaleString('pt-PT');
+const contagem = (k) => indice.filter((x) => (x.decisao ?? 'em_curso') === k).length;
+const estadosComCasos = ESTADO_FILTRO.filter(([v]) => contagem(v) > 0);
+const semCasos = ESTADO_FILTRO.filter(([v]) => contagem(v) === 0).map(([, t]) => t);
 ---
 <Base titulo="">
   <section class="hero" aria-labelledby="h-hero">
@@ -32,17 +35,27 @@ const fmt = (n) => n.toLocaleString('pt-PT');
   <form id="filtros" class="card" aria-label="Filtrar propostas" onsubmit="return false">
     <div class="grelha">
       <label>Pesquisar<input type="search" id="f-q" placeholder="Palavras do título" autocomplete="off" /></label>
-      <label>Estado<select id="f-estado"><option value="">Todos</option>{ESTADO_FILTRO.map(([v, t]) => <option value={v}>{t}</option>)}</select></label>
+      <label>Estado<select id="f-estado"><option value="">Todos</option>{estadosComCasos.map(([v, t]) => <option value={v}>{t} ({fmt(contagem(v))})</option>)}</select></label>
       <label>Tipo<select id="f-tipo"><option value="">Todos</option></select></label>
       <label>Proponente<select id="f-autor"><option value="">Todos</option>{partidos.map((p) => <option value={p}>{p}</option>)}<option value="Governo">Governo</option><option value="outros">Outros (PAR, regiões, comissões, cidadãos)</option></select></label>
       <label>Comissão<select id="f-comissao"><option value="">Todas</option></select></label>
       <fieldset class="par"><legend>Posição de um partido na votação</legend>
         <select id="f-vpartido" aria-label="Partido"><option value="">Partido</option>{partidos.map((p) => <option value={p}>{p}</option>)}</select>
-        <select id="f-vposicao" aria-label="Posição"><option value="favor">A favor</option><option value="contra">Contra</option><option value="abstencao">Abstenção</option></select>
+        <select id="f-vposicao" aria-label="Posição" disabled><option value="favor">A favor</option><option value="contra">Contra</option><option value="abstencao">Abstenção</option></select>
       </fieldset>
       <label>Ordenar<select id="f-ordem"><option value="u">Última atualização</option><option value="e">Data de entrada</option></select></label>
     </div>
+    <p class="pequeno mut" id="f-ajuda-voto">A posição só se aplica depois de escolher um partido.</p>
     <p class="pequeno"><button type="reset" id="f-limpar">Limpar filtros</button></p>
+    <details class="pequeno"><summary>O que significa cada estado</summary>
+      <ul>
+        <li><strong>Em curso:</strong> ainda sem decisão final da Assembleia.</li>
+        <li><strong>Aprovada / Rejeitada:</strong> decisão final (votação final global, ou votação única quando não há outra).</li>
+        <li><strong>Retirada:</strong> o proponente retirou a iniciativa.</li>
+        <li><strong>Prejudicada:</strong> a Assembleia considera que a iniciativa perdeu o objeto, por exemplo por já ter sido decidida matéria idêntica, e não chega a ser votada no mérito. {semCasos.includes('Prejudicada') ? 'Nesta legislatura ainda não há casos, por isso o estado não aparece no filtro.' : ''}</li>
+      </ul>
+      <p class="mut">Regras completas na <a href="/metodologia/">metodologia</a>. O registo oficial prevalece.</p>
+    </details>
   </form>
 
   <p id="resumo" role="status" aria-live="polite" class="mut">A carregar propostas…</p>

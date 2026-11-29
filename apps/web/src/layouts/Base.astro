@@ -35,7 +35,7 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
     :root[data-theme="dark"] .previa { color:#1b1200; }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100vh; display:flex; flex-direction:column; } main#conteudo { flex:1; }
     a { color: var(--pri); text-underline-offset: 2px; }
     a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
     .skip { position:absolute; left:-999px; top:0; background:var(--pri); color:var(--pri-fg); padding:.5rem 1rem; z-index:10; }
@@ -51,7 +51,11 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
     @media (prefers-color-scheme: dark) { .previa { color:#1b1200; } }
     .aviso-topo { background:var(--card); border-bottom:1px solid var(--bd); text-align:center; padding:.45rem 1rem; font-size:.88rem; color:var(--mut); }
     .aviso-bloco { border-left:4px solid var(--pri); }
-    .tema { font-size:.85rem; padding:.2rem .7rem; border-radius:999px; }
+    button.tema { position:relative; display:inline-flex; align-items:center; width:3.4rem; height:1.8rem; padding:0 .4rem; border-radius:999px; border:1px solid var(--bd); background:var(--card); font-size:.85rem; line-height:1; }
+    button.tema[hidden] { display:none; }
+    .tema .bola { position:absolute; top:.17rem; left:.2rem; width:1.3rem; height:1.3rem; border-radius:50%; background:var(--pri); color:var(--pri-fg); display:grid; place-items:center; font-size:.85rem; transition:transform .15s ease; } .tema .bola::before { content:"☀"; } .tema[aria-checked="true"] .bola::before { content:"☾"; }
+    .tema[aria-checked="true"] .bola { transform:translateX(1.55rem); }
+    @media (prefers-reduced-motion: reduce) { .tema .bola { transition:none; } }
     input, select, button { font:inherit; padding:.45rem .55rem; border:1px solid var(--bd); border-radius:6px; background:var(--card); color:var(--fg); max-width:100%; } button { cursor:pointer; }
     @media (max-width: 40rem) { .aviso-topo { font-size:.8rem; padding:.35rem .75rem; } }
     input, select, button { transition: border-color .12s ease; }
@@ -83,21 +87,20 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   <aside class="aviso-topo" aria-label="Aviso"><strong>Votações em preparação.</strong> Estamos a tratar dos requisitos legais e de privacidade para as abrir ao público com segurança. Até lá, esta plataforma é só de consulta. <a href="/o-que-vai-mudar/">Saber mais</a></aside>
   <header class="site"><div class="wrap">
     <a class="marca" href="/" aria-label="Pulso Aberto, Transparência e Opinião Pública — início"><img class="logo logo-claro" src="/marca/logo-claro.svg" width="220" height="59" alt="" /><img class="logo logo-escuro" src="/marca/logo-escuro.svg" width="220" height="59" alt="" /></a>
-    <nav aria-label="Principal">{[['/', 'Propostas'], ['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia']].map(([h, t]) => <a href={h} aria-current={ativo(h) ? 'page' : undefined}>{t}</a>)}<button type="button" id="tema" class="tema" hidden aria-label="Alterar o tema de cores" title="Alternar entre tema automático, claro e escuro"></button></nav>
+    <nav aria-label="Principal">{[['/', 'Propostas'], ['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia']].map(([h, t]) => <a href={h} aria-current={ativo(h) ? 'page' : undefined}>{t}</a>)}<button type="button" id="tema" class="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Alternar entre tema claro e escuro" hidden><span class="bola" aria-hidden="true"></span></button></nav>
   </div></header>
   <main id="conteudo"><div class="wrap">{trilho && <nav class="migalhas" aria-label="Localização"><ol>{trilho.map(([t, h], i) => <li>{h && i < trilho.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>}<slot /></div></main>
   <footer class="site"><div class="wrap">
     <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">{versao.VERSAO} ({fmtData(versao.DATA_VERSAO)})</a></p>
     <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
-    <p class="mut">Votações em preparação · Plataforma de consulta de propostas da Assembleia da República · Sem ligação oficial à AR</p>
     <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
   </div></footer>
   <script is:inline>
-  (function(){var b=document.getElementById('tema');if(!b)return;var R=document.documentElement,O=['auto','light','dark'],N={auto:'Tema: automático',light:'Tema: claro',dark:'Tema: escuro'};
-  function atual(){var t=R.dataset.theme;return t==='light'||t==='dark'?t:'auto';}
-  function mostrar(){b.textContent=N[atual()];}
-  b.hidden=false;mostrar();
-  b.addEventListener('click',function(){var n=O[(O.indexOf(atual())+1)%3];if(n==='auto')delete R.dataset.theme;else R.dataset.theme=n;try{if(n==='auto')localStorage.removeItem('tema');else localStorage.setItem('tema',n);}catch(e){}mostrar();});})();
+  (function(){var b=document.getElementById('tema');if(!b)return;var R=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function escuro(){var t=R.dataset.theme;return t==='dark'||(t!=='light'&&mq.matches);}
+  function mostrar(){b.setAttribute('aria-checked',escuro()?'true':'false');}
+  b.hidden=false;mostrar();mq.addEventListener&&mq.addEventListener('change',mostrar);
+  b.addEventListener('click',function(){var n=escuro()?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('tema',n);}catch(e){}mostrar();});})();
   </script>
   {versao.publico && cfg.WEB_ANALYTICS_TOKEN && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfg.WEB_ANALYTICS_TOKEN })}></script>}
 </body>

@@ -40,6 +40,8 @@
   fetch('/indice.json').then(function (r) { return r.json(); }).then(function (d) {
     dados = d; opcoes(el('f-tipo'), tipos()); opcoes(el('f-comissao'), comissoes());
     ['f-q', 'f-estado', 'f-tipo', 'f-autor', 'f-comissao', 'f-vpartido', 'f-vposicao', 'f-ordem'].forEach(function (id) { el(id).addEventListener(id === 'f-q' ? 'input' : 'change', aplicar); });
-    el('f-limpar').addEventListener('click', function () { setTimeout(aplicar, 0); }); el('mais').addEventListener('click', mais); aplicar();
+    function posicao() { var t = !el('f-vpartido').value; el('f-vposicao').disabled = t; el('f-ajuda-voto').hidden = !t; }
+    el('f-vpartido').addEventListener('change', posicao); posicao();
+    el('f-limpar').addEventListener('click', function () { setTimeout(function () { posicao(); aplicar(); }, 0); }); el('mais').addEventListener('click', mais); aplicar();
   }).catch(function () { el('resumo').textContent = 'Não foi possível carregar as propostas. Tente novamente mais tarde.'; });
 })();
