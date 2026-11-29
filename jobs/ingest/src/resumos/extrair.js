@@ -3,7 +3,8 @@
 export const REGRA = 1;
 const MAX = 900;
 
-const limpar = (s) => s.replace(/­/g, '').replace(/\s+/g, ' ').trim();
+const RODAPE = /Assembleia da República\s*[-–]\s*Palácio de S(?:ão|\.)\s*Bento[^@]{0,140}?@\S+(?:\s*[-–]\s*\S+)?/g;
+const limpar = (s) => s.replace(RODAPE, ' ').replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
 /** Corta em fim de frase (ou, se não houver, na última palavra) e marca o corte. */
 function cortar(s) {
   if (s.length <= MAX) return { texto: s, truncado: false };
@@ -33,10 +34,11 @@ export function extrairObjeto(texto) {
 /** Parte resolutiva de um projeto/proposta de resolução. */
 export function extrairResolutiva(texto) {
   const t = limpar(texto.replace(/\f/g, ' '));
-  const fim = '(?=\\s*(?:Palácio de São Bento|Assembleia da República,?\\s+\\d|Os Deputados|As Deputadas|O Deputado|A Deputada|[A-ZÁÉÍÓÚ][^.]{0,40},\\s+\\d{1,2}\\s+de\\s+\\w+\\s+de\\s+20\\d\\d)|$)';
+  const fim = '(?=\\s*(?:Palácio de S(?:ão|\\.)\\s*Bento,?\\s+\\d|Assembleia da República,?\\s+\\d|Os Deputados|As Deputadas|O Deputado|A Deputada|[A-ZÁÉÍÓÚ][^.]{0,40},\\s+\\d{1,2}\\s+de\\s+\\w+\\s+de\\s+20\\d\\d)|$)';
   const com2pontos = new RegExp(`resolve,?\\s+(?:nos\\s+termos|ao\\s+abrigo)[^:]{0,320}?(?:Constitui[çc][ãa]o(?:\\s+da\\s+Rep[úu]blica(?:\\s+Portuguesa)?)?)[^:]{0,100}?:\\s*(.{25,}?)${fim}`, 'is');
   const semPontos = new RegExp(`resolve,?\\s+nos\\s+termos[^,]{0,260}?Constitui[^,]{0,80},\\s*(.{25,}?)${fim}`, 'is');
-  for (const re of [com2pontos, semPontos]) {
+  const recomenda = new RegExp(`Assembleia da República[^:;]{0,260}?\\b(?:recomend[ae]|exorta|insta)\\b[^:;]{0,120}?\\bque\\b[:,]?\\s*(.{25,}?)${fim}`, 'is');
+  for (const re of [com2pontos, semPontos, recomenda]) {
     const m = t.match(re);
     if (m) { const x = m[1].replace(/^[“"]\s*/, '').replace(/\s*[”"]\s*$/, ''); if (x.length >= 25) return cortar(x); }
   }

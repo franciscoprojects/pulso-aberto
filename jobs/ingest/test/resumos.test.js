@@ -43,3 +43,11 @@ test('tipos que não são lei nem resolução → null; textos longos são corta
   const longo = `Artigo 1.º\nObjeto\nA presente lei ${'estabelece regras muito detalhadas. '.repeat(60)}\nArtigo 2.º\nx`;
   const r = extrairResumo(longo, 'Proposta de Lei'); assert.equal(r.truncado, true); assert.match(r.texto, /\[…\]$/); assert.ok(r.texto.length <= 920);
 });
+test('resolução que "recomenda ao Governo que:" (com rodapé de página no meio)', () => {
+  const t = 'Projeto de Resolução n.º 64/XVII\nRecomenda ao Governo a adoção de medidas\nExposição de motivos: x.\nNestes termos, a deputada do Bloco de Esquerda propõe que a Assembleia da República recomende ao Governo que:\nAssembleia da República - Palácio de S. Bento - 1249-068 Lisboa - Telefone: 21 391 7592 - Fax: 21 391 7459 Email: bloco.esquerda@be.parlamento.pt - http://www.beparlamento.net/\n1 – Negocie e acorde com as farmácias um novo modelo;\n2 – Reveja a portaria.\nPalácio de S. Bento, 12 de junho de 2025';
+  const r = extrairResumo(t, 'Projeto de Resolução');
+  assert.equal(r.texto, '1 – Negocie e acorde com as farmácias um novo modelo; 2 – Reveja a portaria.');
+});
+test('o título "Recomenda ao Governo…" não é tomado pela parte resolutiva', () => {
+  assert.equal(extrairResumo('Recomenda ao Governo a adoção de medidas para melhorar o acesso\nExposição de motivos: O acesso é importante.', 'Projeto de Resolução'), null);
+});
