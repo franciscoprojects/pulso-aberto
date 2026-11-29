@@ -1,0 +1,30 @@
+name: instagram-token-watch
+# Verificação semanal só de leitura: token válido e conta acessível. Falha (e notifica o dono do repositório) se algo estiver errado.
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+    steps:
+      - name: Verificar token e conta
+        run: |
+          set -eu
+          [ -n "${IG_TOKEN:-}" ] || { echo "SECRET INSTAGRAM_TOKEN AUSENTE"; exit 1; }
+          B=https://graph.facebook.com/v21.0
+          curl -sS -G "$B/debug_token" --data-urlencode "input_token=$IG_TOKEN" --data-urlencode "access_token=$IG_TOKEN" | python3 -c '
+          import sys, json, time
+          d = json.load(sys.stdin).get("data", {})
+          ea = d.get("expires_at", -1)
+          print("tipo:", d.get("type"), "| válido:", d.get("is_valid"), "| expira:", "nunca" if ea == 0 else ea)
+          if not d.get("is_valid"): sys.exit("TOKEN INVÁLIDO")
+          if "instagram_content_publish" not in d.get("scopes", []): sys.exit("FALTA A PERMISSÃO instagram_content_publish")
+          if ea and ea - time.time() < 14 * 86400: sys.exit("TOKEN EXPIRA EM MENOS DE 14 DIAS")
+          '
+          curl -fsS -G "$B/$IG_USER" --data-urlencode "fields=username" --data-urlencode "access_token=$IG_TOKEN" >/dev/null && echo "conta acessível"
