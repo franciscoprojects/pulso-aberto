@@ -11,6 +11,7 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{completo}</title>
+  <script is:inline>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
   <meta name="description" content={descricao} />
   {!versao.publico && <meta name="robots" content="noindex, nofollow" />}
   <meta property="og:title" content={completo} />
@@ -20,7 +21,9 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style is:global>
     :root { --bg:#f7f6f2; --fg:#1d2326; --mut:#4f5a5f; --card:#fff; --bd:#d9d6cc; --pri:#0b6e75; --pri-fg:#fff; --warn:#8a4b00; --ok:#1d6b3a; --bad:#9b2c2c; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; } }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; } }
+    :root[data-theme="dark"] { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; }
+    :root[data-theme="dark"] .previa { color:#1b1200; }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
@@ -37,6 +40,7 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
     @media (prefers-color-scheme: dark) { .previa { color:#1b1200; } }
     .aviso-topo { background:var(--card); border-bottom:1px solid var(--bd); text-align:center; padding:.45rem 1rem; font-size:.88rem; color:var(--mut); }
     .aviso-bloco { border-left:4px solid var(--pri); }
+    .tema { font-size:.85rem; padding:.2rem .6rem; border-radius:999px; }
     main { padding: 1.5rem 0 3rem; }
     h1 { font-size:1.6rem; line-height:1.25; margin:.2rem 0 1rem; } h2 { font-size:1.2rem; margin:1.8rem 0 .6rem; }
     .mut { color: var(--mut); } .pequeno { font-size:.9rem; }
@@ -55,7 +59,7 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   <div class="aviso-topo" role="note"><strong>Votações em preparação.</strong> Estamos a tratar dos requisitos legais e de privacidade para as abrir ao público com segurança. Até lá, esta plataforma é só de consulta. <a href="/o-que-vai-mudar/">Saber mais</a></div>
   <header class="site"><div class="wrap">
     <a class="marca" href="/">Pulso Aberto</a>
-    <nav aria-label="Principal"><a href="/">Propostas</a><a href="/sobre/">Sobre</a><a href="/metodologia/">Metodologia</a></nav>
+    <nav aria-label="Principal"><a href="/">Propostas</a><a href="/sobre/">Sobre</a><a href="/metodologia/">Metodologia</a><button type="button" id="tema" class="tema" hidden aria-label="Alterar o tema de cores"></button></nav>
   </div></header>
   <main id="conteudo"><div class="wrap"><slot /></div></main>
   <footer class="site"><div class="wrap">
@@ -64,5 +68,12 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
     <p class="mut">Votações em preparação · Plataforma de consulta de propostas da Assembleia da República · Sem ligação oficial à AR</p>
     <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
   </div></footer>
+  <script is:inline>
+  (function(){var b=document.getElementById('tema');if(!b)return;var R=document.documentElement,O=['auto','light','dark'],N={auto:'Tema: automático',light:'Tema: claro',dark:'Tema: escuro'};
+  function atual(){var t=R.dataset.theme;return t==='light'||t==='dark'?t:'auto';}
+  function mostrar(){b.textContent=N[atual()];}
+  b.hidden=false;mostrar();
+  b.addEventListener('click',function(){var n=O[(O.indexOf(atual())+1)%3];if(n==='auto')delete R.dataset.theme;else R.dataset.theme=n;try{if(n==='auto')localStorage.removeItem('tema');else localStorage.setItem('tema',n);}catch(e){}mostrar();});})();
+  </script>
 </body>
 </html>
