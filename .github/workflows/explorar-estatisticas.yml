@@ -1,0 +1,23 @@
+name: explorar-estatisticas
+on:
+  push:
+    paths: ['jobs/ingest/explorar-estatisticas.mjs', '.github/workflows/explorar-estatisticas.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  explorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: node --max-old-space-size=4096 jobs/ingest/explorar-estatisticas.mjs
+      - name: Guardar resultados na branch (exploração temporária)
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add -f exploracao-estatisticas
+          git commit -m "chore(exploracao): dataset slim e censo de campos (temporário)" || exit 0
+          git push
