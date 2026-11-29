@@ -5,6 +5,19 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#38;/g, '&');
 
 export class EstruturaAlterada extends Error {}
 
+/** Devolve a página da legislatura (HTML e URL) onde estão as ligações dos ficheiros abertos. */
+export async function paginaLegislatura(leg, fetchFn = fetch) {
+  const r1 = await fetchFn(START, { headers: { 'user-agent': UA } });
+  if (!r1.ok) throw new Error(`pagina inicial HTTP ${r1.status}`);
+  const h1 = await r1.text();
+  const m1 = h1.match(new RegExp(`<a[^>]+href="([^"]+)"[^>]*>\\s*(?:<[^>]+>\\s*)*${leg}\\s+Legislatura`, 'i'));
+  if (!m1) throw new EstruturaAlterada(`ligacao "${leg} Legislatura" nao encontrada`);
+  const url = new URL(decode(m1[1]), START).toString();
+  const r2 = await fetchFn(url, { headers: { 'user-agent': UA } });
+  if (!r2.ok) throw new Error(`pagina legislatura HTTP ${r2.status}`);
+  return { url, html: await r2.text() };
+}
+
 /** @param {string} leg numeral romano, ex. 'XVII' */
 export async function descobrirUrl(leg, fetchFn = fetch) {
   const r1 = await fetchFn(START, { headers: { 'user-agent': UA } });
