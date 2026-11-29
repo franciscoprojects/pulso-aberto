@@ -1,0 +1,2 @@
+- v0.1 · 2026-11-29 · Site · Primeira versão (pré-visualização) com a consulta de propostas da XVII Legislatura.
+- v0.1 · 2026-11-29 · Textos legais · Sobre 0.1, Privacidade 0.1, Neutralidade e financiamento 0.1, Fontes e reutilização de dados 0.1, Enquadramento legal 0.1.

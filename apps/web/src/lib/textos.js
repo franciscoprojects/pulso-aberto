@@ -1,0 +1,1 @@
+export const MAPA = { 'o-que-somos': 'sobre', 'metodologia-dados': 'metodologia', 'politica-privacidade': 'privacidade', 'neutralidade-financiamento': 'neutralidade-e-financiamento', 'fontes-e-reutilizacao-de-dados': 'fontes-e-reutilizacao-de-dados', 'enquadramento-legal': 'enquadramento-legal', 'contacto-e-erros': 'contacto' };

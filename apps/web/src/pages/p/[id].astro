@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { iniciativas, meta } from '../../lib/dados.js';
+import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, POSICAO, FORMATO } from '../../lib/etiquetas.js';
+export function getStaticPaths() { return iniciativas.map((p) => ({ params: { id: p.id }, props: { p } })); }
+const { p } = Astro.props;
+const estado = rotuloEstado(p.marco, p.decisao);
+const v = p.votacao;
+const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos, v.partidos.flatMap((x) => x.posicoes.filter((q) => q.posicao === pos).map((q) => ({ partido: x.partido, n: q.n_deputados })))]).filter(([, l]) => l.length) : [];
+---
+<Base titulo={`${p.tipo} ${p.numero ?? ''}: ${p.titulo}`.slice(0, 110)} descricao={`${p.tipo} ${p.numero ?? ''}. ${estado}. Proponentes: ${rotuloProponentes(p)}.`}>
+  <p><a href="/">← Todas as propostas</a></p>
+  <p><span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{estado}</span> <span class="mut">{p.tipo} {p.numero}</span></p>
+  <h1>{p.titulo}</h1>
+  <dl class="ficha">
+    <dt>Proponentes</dt><dd>{rotuloProponentes(p)}</dd>
+    <dt>Data de entrada</dt><dd>{fmtData(p.data_entrada)}</dd>
+    <dt>Fase atual</dt><dd>{p.fase_atual} ({fmtData(p.data_ultima_fase)})</dd>
+    {p.comissao && <><dt>Comissão</dt><dd>{p.comissao.nome}</dd></>}
+    <dt>Texto oficial</dt><dd>{p.texto ? <a href={p.texto.url} rel="noopener">Abrir na Assembleia da República{p.texto.formato ? ` (${FORMATO[p.texto.formato] ?? p.texto.formato})` : ''}</a> : 'A Assembleia ainda não publicou o texto.'}</dd>
+  </dl>
+
+  {v && (
+    <section aria-labelledby="h-votacao">
+      <h2 id="h-votacao">Votação na Assembleia</h2>
+      <p>{v.fase}, {fmtData(v.data)}: <strong>{v.resultado}</strong>{v.unanime ? ' por unanimidade' : ''}.</p>
+      {v.parse_estado === 'inferido_unanime' && <p class="mut pequeno">Votação unânime: a Assembleia não publica o voto partido a partido, por isso mostramos todos a favor como inferência.</p>}
+      {v.parse_estado === 'sem_dados' && <p class="mut pequeno">A Assembleia não publicou o voto por partido.</p>}
+      {grupos.length > 0 && (
+        <ul class="votos">{grupos.map(([pos, l]) => <li><strong>{POSICAO[pos]}:</strong> {l.map((x) => x.n ? `${x.partido} (${x.n} deputado${x.n > 1 ? 's' : ''})` : x.partido).join(', ')}</li>)}</ul>
+      )}
+      {v.partidos.some((x) => x.dividido) && <p class="mut pequeno">Quando um partido aparece em duas posições, parte dos seus deputados votou de forma diferente da bancada.</p>}
+    </section>
+  )}
+
+  <section aria-labelledby="h-fases">
+    <h2 id="h-fases">Percurso</h2>
+    <ol class="fases">{p.fases.map((f) => <li><span class="mut">{fmtData(f.data)}</span> · {f.fase}</li>)}</ol>
+  </section>
+
+  <p class="card">
+    <strong>Registo oficial:</strong> <a href={p.url_oficial} rel="noopener">ver esta proposta no site da Assembleia da República</a>.<br />
+    Fonte: Assembleia da República, dados abertos. Consultado em {fmtData(meta.consultado_em)}. O registo oficial prevalece.
+    Encontrou um erro? <a href="/contacto/">Diga-nos</a>.
+  </p>
+</Base>
+<style is:global>
+  .ficha { display:grid; grid-template-columns: max-content 1fr; gap:.4rem 1.2rem; margin:1rem 0; }
+  .ficha dt { color:var(--mut); } .ficha dd { margin:0; }
+  @media (max-width: 34rem) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom:.4rem; } }
+  .votos { list-style:none; padding:0; display:grid; gap:.3rem; } .fases { padding-left:1.2rem; }
+</style>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { meta } from '../lib/dados.js';
+import { ESTADO_FILTRO, fmtData } from '../lib/etiquetas.js';
+const partidos = meta.partidos;
+---
+<Base titulo="">
+  <h1>Propostas da Assembleia da República</h1>
+  <p class="mut">XVII Legislatura · {meta.total} propostas · dados até {fmtData(meta.max_data_fase)} (consultados em {fmtData(meta.consultado_em)}). <strong>Em breve:</strong> votação do público; ainda não está ativa.</p>
+
+  <form id="filtros" class="card" aria-label="Filtrar propostas" onsubmit="return false">
+    <div class="grelha">
+      <label>Pesquisar<input type="search" id="f-q" placeholder="Palavras do título" autocomplete="off" /></label>
+      <label>Estado<select id="f-estado"><option value="">Todos</option>{ESTADO_FILTRO.map(([v, t]) => <option value={v}>{t}</option>)}</select></label>
+      <label>Tipo<select id="f-tipo"><option value="">Todos</option></select></label>
+      <label>Proponente<select id="f-autor"><option value="">Todos</option>{partidos.map((p) => <option value={p}>{p}</option>)}<option value="Governo">Governo</option><option value="outros">Outros (PAR, regiões, comissões, cidadãos)</option></select></label>
+      <label>Comissão<select id="f-comissao"><option value="">Todas</option></select></label>
+      <fieldset class="par"><legend>Posição de um partido na votação</legend>
+        <select id="f-vpartido" aria-label="Partido"><option value="">Partido</option>{partidos.map((p) => <option value={p}>{p}</option>)}</select>
+        <select id="f-vposicao" aria-label="Posição"><option value="favor">A favor</option><option value="contra">Contra</option><option value="abstencao">Abstenção</option></select>
+      </fieldset>
+      <label>Ordenar<select id="f-ordem"><option value="u">Última atualização</option><option value="e">Data de entrada</option></select></label>
+    </div>
+    <p class="pequeno"><button type="reset" id="f-limpar">Limpar filtros</button></p>
+  </form>
+
+  <p id="resumo" role="status" aria-live="polite" class="mut">A carregar propostas…</p>
+  <ol id="lista" class="lista"></ol>
+  <p><button id="mais" hidden>Mostrar mais</button></p>
+  <noscript><p class="card">Para filtrar é necessário JavaScript. Sem ele, use a <a href="/sitemap.xml">lista completa de páginas</a>.</p></noscript>
+  <script is:inline src="/lista.js" defer></script>
+</Base>
+<style is:global>
+  .grelha { display:grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap:.75rem 1rem; }
+  label, fieldset.par { display:flex; flex-direction:column; font-size:.9rem; gap:.25rem; }
+  fieldset.par { border:0; padding:0; margin:0; } fieldset.par legend { padding:0; margin-bottom:.25rem; } fieldset.par select + select { margin-top:.35rem; }
+  input, select, button { font:inherit; padding:.45rem .55rem; border:1px solid var(--bd); border-radius:6px; background:var(--card); color:var(--fg); max-width:100%; }
+  button { cursor:pointer; } button[hidden] { display:none; }
+  .lista { list-style:none; padding:0; margin:1rem 0; display:grid; gap:.75rem; }
+  .lista li { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.8rem 1rem; }
+  .lista h2 { font-size:1.05rem; margin:.3rem 0; } .lista a { color:var(--fg); }
+</style>

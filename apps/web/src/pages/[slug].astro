@@ -1,0 +1,15 @@
+---
+import { readFileSync, readdirSync } from 'node:fs';
+import { marked } from 'marked';
+import Base from '../layouts/Base.astro';
+import { MAPA } from '../lib/textos.js';
+export function getStaticPaths() {
+  return readdirSync('src/textos').filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')).filter((n) => MAPA[n]).map((n) => {
+    const md = readFileSync(`src/textos/${n}.md`, 'utf8');
+    const titulo = md.match(/^#\s+(.+)$/m)?.[1] ?? n;
+    return { params: { slug: MAPA[n] }, props: { html: marked.parse(md), titulo } };
+  });
+}
+const { html, titulo } = Astro.props;
+---
+<Base titulo={titulo}><article class="texto" set:html={html} /></Base>

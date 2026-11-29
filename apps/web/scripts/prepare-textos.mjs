@@ -1,0 +1,36 @@
+// Copia os textos legais para src/textos, remove "Nota interna", substitui variáveis e valida.
+// Em produção (publico=true) falha se restar uma variável por preencher.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ORIGEM = process.env.TEXTOS_DIR ?? 'content/textos-fase-a';
+const DESTINO = 'src/textos';
+const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+const [maj, min] = pkg.version.split('.');
+const hoje = new Date().toISOString().slice(0, 10);
+const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
+const vars = {
+  RESPONSAVEL_NOME: cfg.RESPONSAVEL_NOME || '[nome do responsável por definir]',
+  EMAIL_CONTACTO: cfg.EMAIL_CONTACTO || '[email de contacto por definir]',
+  VERSAO: `v${maj}.${min}`, DATA_VERSAO: hoje, DATA_CONSULTA_AR: meta.consultado_em,
+};
+mkdirSync(DESTINO, { recursive: true });
+const falhas = [];
+for (const f of readdirSync(ORIGEM).filter((x) => x.endsWith('.md') && x !== 'README.md')) {
+  let t = readFileSync(join(ORIGEM, f), 'utf8');
+  t = t.split('\n').filter((l) => !/^\*?Nota interna/i.test(l.trim())).join('\n');
+  t = t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in vars ? vars[k] : (falhas.push(`${f}: variável desconhecida ${k}`), m)));
+  if (/Nota interna/i.test(t)) falhas.push(`${f}: nota interna por remover`);
+  writeFileSync(join(DESTINO, f), t);
+}
+if (cfg.publico) {
+  if (!cfg.RESPONSAVEL_NOME) falhas.push('publico=true mas RESPONSAVEL_NOME vazio');
+  if (!cfg.EMAIL_CONTACTO) falhas.push('publico=true mas EMAIL_CONTACTO vazio');
+}
+if (falhas.length) { console.error(falhas.join('\n')); process.exit(1); }
+mkdirSync('public', { recursive: true });
+writeFileSync('public/robots.txt', cfg.publico ? `User-agent: *\nAllow: /\nSitemap: ${process.env.SITE_URL ?? 'https://pulsoaberto.pt'}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
+copyFileSync('src/data/indice.json', 'public/indice.json');
+writeFileSync('src/data/versao.json', JSON.stringify({ ...vars, publico: !!cfg.publico }));
+console.log('textos preparados:', readdirSync(DESTINO).length, 'publico=', !!cfg.publico);

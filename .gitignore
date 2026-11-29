@@ -7,3 +7,9 @@ dist/
 out/
 *.log
 tmp/
+apps/web/src/data/
+apps/web/src/textos/
+apps/web/public/indice.json
+apps/web/public/robots.txt
+apps/web/dist/
+apps/web/.astro/

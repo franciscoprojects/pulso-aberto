@@ -1,0 +1,7 @@
+---
+import { readFileSync } from 'node:fs';
+import { marked } from 'marked';
+import Base from '../layouts/Base.astro';
+const html = marked.parse(readFileSync('CHANGELOG.md', 'utf8'));
+---
+<Base titulo="Versão e alterações"><article class="texto"><h1>Versão e alterações</h1><p>Aqui registamos o que muda no site, nos dados e nos textos legais, em linguagem simples.</p><div set:html={html} /></article></Base>

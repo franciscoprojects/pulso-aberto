@@ -1,0 +1,64 @@
+---
+import { meta, versao } from '../lib/dados.js';
+import { fmtData } from '../lib/etiquetas.js';
+const { titulo, descricao = 'As propostas da Assembleia da República em linguagem clara: fase, proponentes e votação por partido, com ligação ao registo oficial.' } = Astro.props;
+const completo = titulo ? `${titulo} · Pulso Aberto` : 'Pulso Aberto';
+const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privacidade/', 'Privacidade'], ['/neutralidade-e-financiamento/', 'Neutralidade e financiamento'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados'], ['/enquadramento-legal/', 'Enquadramento legal'], ['/contacto/', 'Contacto']];
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{completo}</title>
+  <meta name="description" content={descricao} />
+  {!versao.publico && <meta name="robots" content="noindex, nofollow" />}
+  <meta property="og:title" content={completo} />
+  <meta property="og:description" content={descricao} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_PT" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style is:global>
+    :root { --bg:#f7f6f2; --fg:#1d2326; --mut:#4f5a5f; --card:#fff; --bd:#d9d6cc; --pri:#0b6e75; --pri-fg:#fff; --warn:#8a4b00; --ok:#1d6b3a; --bad:#9b2c2c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; } }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    a { color: var(--pri); text-underline-offset: 2px; }
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
+    .skip { position:absolute; left:-999px; top:0; background:var(--pri); color:var(--pri-fg); padding:.5rem 1rem; z-index:10; }
+    .skip:focus { left:0; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 0 16px; }
+    header.site { border-bottom:1px solid var(--bd); background:var(--card); }
+    header.site .wrap { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:center; justify-content:space-between; padding-top:.75rem; padding-bottom:.75rem; }
+    header.site a.marca { font-weight:700; font-size:1.2rem; color:var(--fg); text-decoration:none; }
+    header.site nav a { margin-right:1rem; }
+    .previa { background:var(--warn); color:#fff; text-align:center; padding:.4rem 1rem; font-size:.9rem; }
+    @media (prefers-color-scheme: dark) { .previa { color:#1b1200; } }
+    main { padding: 1.5rem 0 3rem; }
+    h1 { font-size:1.6rem; line-height:1.25; margin:.2rem 0 1rem; } h2 { font-size:1.2rem; margin:1.8rem 0 .6rem; }
+    .mut { color: var(--mut); } .pequeno { font-size:.9rem; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:1rem 1.1rem; }
+    .selo { display:inline-block; font-size:.8rem; font-weight:600; padding:.1rem .55rem; border-radius:999px; border:1px solid currentColor; }
+    .selo.aprovada { color:var(--ok); } .selo.rejeitada,.selo.retirada,.selo.prejudicada { color:var(--bad); } .selo.em_curso { color:var(--pri); }
+    footer.site { border-top:1px solid var(--bd); background:var(--card); padding:1.2rem 0 2rem; font-size:.9rem; }
+    footer.site ul { list-style:none; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:.4rem 1rem; }
+    .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .texto :where(p,ul,ol){ max-width: 42rem; } .texto h1{ margin-top:0 }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  {!versao.publico && <div class="previa" role="note">Pré-visualização: ainda não é a versão pública.</div>}
+  <header class="site"><div class="wrap">
+    <a class="marca" href="/">Pulso Aberto</a>
+    <nav aria-label="Principal"><a href="/">Propostas</a><a href="/sobre/">Sobre</a><a href="/metodologia/">Metodologia</a></nav>
+  </div></header>
+  <main id="conteudo"><div class="wrap"><slot /></div></main>
+  <footer class="site"><div class="wrap">
+    <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">{versao.VERSAO} ({fmtData(versao.DATA_VERSAO)})</a></p>
+    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+    <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
+  </div></footer>
+</body>
+</html>
