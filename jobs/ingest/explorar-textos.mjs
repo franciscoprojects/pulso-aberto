@@ -29,7 +29,7 @@ for (const i of amostra) {
   const e = ext(i.IniLinkTexto); const u = i.IniLinkTexto.replace(/^http:/, 'https:');
   let buf; try { const r = await fetch(u, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(r.status); buf = Buffer.from(await r.arrayBuffer()); } catch { res.falha_download++; continue; }
   if (!['docx', 'pdf'].includes(e)) { res.formato_nao_suportado++; continue; }
-  let t; try { t = texto(buf, e); } catch { res.falha_extracao++; continue; }
+  let t; try { t = texto(buf, e); } catch (err) { res.falha_extracao++; if ((res.erros ??= []).length < 4) res.erros.push(`${e} ${buf.length}B inicio=${JSON.stringify(buf.subarray(0, 8).toString('latin1'))} ${String(err.message).slice(0, 120).replace(/\n/g, ' ')}`); continue; }
   res.ok++; res.comprimentos.push(t.length);
   const ex = /exposi[çc][ãa]o\s+de\s+motivos/i.test(t), pre = /pre[âa]mbulo/i.test(t); if (ex) res.com_exposicao++; if (pre) res.com_preambulo++;
   if (exemplos.length < 4 && ex) { const k = t.search(/exposi[çc][ãa]o\s+de\s+motivos/i); exemplos.push(`[${i.IniDescTipo} ${i.IniNr}] ${t.slice(k, k + 500).replace(/\s+/g, ' ')}`); }
