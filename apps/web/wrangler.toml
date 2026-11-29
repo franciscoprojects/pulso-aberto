@@ -1,5 +1,6 @@
 name = "pulso-aberto-site"
 compatibility_date = "2026-11-01"
+workers_dev = true # mantém pré-visualização em workers.dev; desligar quando o domínio estiver estável
 
 [assets]
 directory = "./dist"
