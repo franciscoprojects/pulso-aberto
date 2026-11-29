@@ -12,7 +12,4 @@ Segundo a página de dados abertos do Parlamento, os dados podem ser reutilizado
 
 
 ## Erros
-Se encontrar um erro, escreva para {{EMAIL_CONTACTO}} indicando a proposta. Corrigimos e registamos a correção em /versao quando relevante.
-
-*Versão 0.1 · {{DATA_VERSAO}}*
-**Histórico:** 0.1, primeira versão.
+Se encontrar um erro, escreva para {{EMAIL_CONTACTO}} indicando a proposta. Corrigimos e registamos a correção em «Versão e alterações» quando relevante.

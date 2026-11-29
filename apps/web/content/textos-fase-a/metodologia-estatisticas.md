@@ -13,16 +13,13 @@ Contagens e percentagens de **atos públicos registados nos dados abertos da Ass
 A qualidade ou o impacto das propostas; o trabalho fora do plenário (comissões, negociação, fiscalização); a diferença entre partidos do Governo e da oposição; o tamanho de cada grupo. Contar propostas ou votos coincidentes **não é avaliar** um partido. Os resultados das votações dependem muito de quem apoia o Governo e da aritmética parlamentar.
 
 ## Limitações e correções
-Os dados podem conter atrasos ou erros e a nossa leitura pode falhar; o registo oficial prevalece e cada número liga à fonte. Cálculos e regras estão publicados. **Se encontrar um erro, escreva para {{EMAIL_CONTACTO}}**: respondemos em 10 dias úteis e registamos as correções relevantes em /versao. Isto vale para qualquer pessoa ou partido.
+Os dados podem conter atrasos ou erros e a nossa leitura pode falhar; o registo oficial prevalece e cada número liga à fonte. Cálculos e regras estão publicados. **Se encontrar um erro, escreva para {{EMAIL_CONTACTO}}**: respondemos em 10 dias úteis e registamos as correções relevantes em «Versão e alterações». Isto vale para qualquer pessoa ou partido.
 
 ## Temas
 Classificamos as iniciativas por **comissão competente**, que é um dado oficial. Não usamos classificação automática por tema. Se um dia o fizermos, será identificada como automática, com a exatidão medida publicada e a possibilidade de reportar erros.
 
 ## Períodos eleitorais
 Durante o período de campanha e o dia da eleição ou referendo, as páginas que comparam partidos ficam ocultas; mantemos apenas os dados oficiais por iniciativa.
-
-*Versão 0.1 · {{DATA_VERSAO}}*
-**Histórico:** 0.1, primeira versão.
 
 ## Períodos
 - Os atalhos de período são fixos: **toda a legislatura**, **últimos 3, 6 e 12 meses fechados** (meses completos; o mês em curso fica de fora), **cada sessão legislativa** (começa a 15 de setembro, Constituição da República Portuguesa, artigo 174.º, n.º 1) e **desde a tomada de posse do Governo atual**. Um atalho que cubra 99 % ou mais da base da legislatura inteira (é o caso do atalho do Governo, enquanto este tiver tomado posse no início da legislatura) não é mostrado, para não haver opções redundantes.

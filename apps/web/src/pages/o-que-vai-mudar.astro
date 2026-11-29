@@ -1,16 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { versao } from '../lib/dados.js';
+import OQueVemASeguir from '../components/OQueVemASeguir.astro';
 ---
 <Base titulo="O que vai mudar" descricao="Porque ainda não abrimos votações, o que já está disponível e o que vem a seguir.">
-  <article class="texto">
+  <article>
     <h1>O que vai mudar</h1>
-    <h2>Porque ainda não abrimos votações?</h2>
-    <p>Queremos fazê-lo bem: proteger a privacidade de quem participa, deixar claro que os resultados não são uma sondagem nem representam a população, e cumprir as regras, incluindo o silêncio em períodos eleitorais.</p>
-    <h2>O que já está disponível</h2>
-    <p>As propostas da Assembleia da República, o estado de cada uma e a votação por partido, sempre com ligação à fonte oficial.</p>
-    <h2>O que vem a seguir</h2>
-    <p>Votação anónima e voluntária, com justificação opcional. A metodologia e a política de privacidade completas serão publicadas antes de abrir.</p>
-    <p>Não há data fixada. Siga-nos no Instagram <strong>@pulsoaberto.pt</strong> ou escreva para <a href={`mailto:${versao.EMAIL_CONTACTO}`}>{versao.EMAIL_CONTACTO}</a>.</p>
+    <OQueVemASeguir />
+    <p class="pequeno mut"><a href="/#a-seguir">Ver na página inicial</a></p>
   </article>
 </Base>

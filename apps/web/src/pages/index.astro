@@ -1,82 +1,127 @@
 ---
 import Base from '../layouts/Base.astro';
+import OQueVemASeguir from '../components/OQueVemASeguir.astro';
 import { meta, iniciativas as indice } from '../lib/dados.js';
 import { ESTADO_FILTRO, fmtData } from '../lib/etiquetas.js';
 const partidos = meta.partidos;
-const nAprov = indice.filter((x) => x.decisao === 'aprovada').length;
-const nRej = indice.filter((x) => x.decisao === 'rejeitada').length;
-const nCurso = indice.filter((x) => !x.decisao).length;
-const fmt = (n) => n.toLocaleString('pt-PT');
 const contagem = (k) => indice.filter((x) => (x.decisao ?? 'em_curso') === k).length;
-const estadosComCasos = ESTADO_FILTRO.filter(([v]) => contagem(v) > 0);
+const PLURAL = { em_curso: 'Em curso', aprovada: 'Aprovadas', rejeitada: 'Rejeitadas', retirada: 'Retiradas', prejudicada: 'Prejudicadas' };
+const estadosComCasos = ESTADO_FILTRO.filter(([v]) => contagem(v) > 0).map(([v]) => [v, PLURAL[v]]);
 const semCasos = ESTADO_FILTRO.filter(([v]) => contagem(v) === 0).map(([, t]) => t);
+// Frases do carrossel: curtas (cabem em 3 s) e cada uma sustentada por uma página pública (ver docs/design-ux).
+const FRASES = [
+  'Todas as propostas da Assembleia da República, num só lugar.',
+  'Fase, proponentes e votação de cada partido, proposta a proposta.',
+  'Cada página liga ao registo oficial. Confirme na fonte.',
+  'As mesmas regras de apresentação para todas as propostas e partidos.',
+  'Em preparação: opinião do público, anónima e voluntária.',
+];
 ---
 <Base titulo="">
   <section class="hero" aria-labelledby="h-hero">
-    <p class="kicker">Transparência e Opinião Pública</p>
     <h1 id="h-hero">O que se decide no Parlamento, em linguagem clara.</h1>
-    <p class="lead">Todas as propostas da Assembleia da República: o que são, em que fase estão e como votou cada partido, sempre com ligação ao registo oficial.</p>
-    <p class="cta"><a class="btn" href="#filtros">Explorar propostas</a> <a class="btn sec" href="/o-que-vai-mudar/">O que vem a seguir</a></p>
-    <ul class="numeros" aria-label="Números da XVII Legislatura">
-      <li><strong>{fmt(meta.total)}</strong><span>propostas</span></li>
-      <li><strong>{fmt(nCurso)}</strong><span>em curso</span></li>
-      <li><strong>{fmt(nAprov)}</strong><span>aprovadas</span></li>
-      <li><strong>{fmt(nRej)}</strong><span>rejeitadas</span></li>
-    </ul>
+    <section class="car" id="car" aria-roledescription="carrossel" aria-label="Objetivos da plataforma">
+      <div class="slides">{FRASES.map((f, i) => <div class="slide" role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
+      <div class="dots" id="dots" role="group" aria-label="Escolher frase" hidden></div>
+    </section>
   </section>
-  <ol class="passos">
-    <li><strong>Veja</strong> o estado de cada proposta e quem a apresentou.</li>
-    <li><strong>Compare</strong> a posição de cada partido na votação.</li>
-    <li><strong>Confirme</strong> na fonte: cada página liga ao registo oficial da Assembleia.</li>
-  </ol>
-  <h2 id="propostas">Propostas da XVII Legislatura</h2>
-  <p class="mut">Dados até {fmtData(meta.max_data_fase)} (consultados em {fmtData(meta.consultado_em)}). <strong>Em breve:</strong> votação do público; ainda não está ativa.</p>
 
-  <form id="filtros" class="card" aria-label="Filtrar propostas" onsubmit="return false">
-    <div class="grelha">
+  <div class="tabs" id="separadores" role="tablist" aria-label="Secções da página inicial" hidden>
+    <button type="button" role="tab" id="t-propostas" aria-controls="p-propostas" aria-selected="true">Explorar propostas</button>
+    <button type="button" role="tab" id="t-a-seguir" aria-controls="p-a-seguir" aria-selected="false" tabindex="-1">O que vem a seguir</button>
+  </div>
+
+  <section id="p-propostas" role="tabpanel" aria-labelledby="t-propostas" tabindex="-1">
+    <h2 class="visually-hidden" id="propostas">Propostas da XVII Legislatura</h2>
+    <p class="mut pequeno">Dados até {fmtData(meta.max_data_fase)} (consultados em {fmtData(meta.consultado_em)}).</p>
+    <form id="filtros" class="filtros" aria-label="Filtrar propostas" onsubmit="return false">
       <label>Pesquisar<input type="search" id="f-q" placeholder="Palavras do título" autocomplete="off" /></label>
-      <label>Estado<select id="f-estado"><option value="">Todos</option>{estadosComCasos.map(([v, t]) => <option value={v}>{t} ({fmt(contagem(v))})</option>)}</select></label>
-      <label>Tipo<select id="f-tipo"><option value="">Todos</option></select></label>
-      <label>Proponente<select id="f-autor"><option value="">Todos</option>{partidos.map((p) => <option value={p}>{p}</option>)}<option value="Governo">Governo</option><option value="outros">Outros (PAR, regiões, comissões, cidadãos)</option></select></label>
-      <label>Comissão<select id="f-comissao"><option value="">Todas</option></select></label>
-      <fieldset class="par"><legend>Posição de um partido na votação</legend>
-        <select id="f-vpartido" aria-label="Partido"><option value="">Partido</option>{partidos.map((p) => <option value={p}>{p}</option>)}</select>
-        <select id="f-vposicao" aria-label="Posição" disabled><option value="favor">A favor</option><option value="contra">Contra</option><option value="abstencao">Abstenção</option></select>
-      </fieldset>
-      <label>Ordenar<select id="f-ordem"><option value="u">Última atualização</option><option value="e">Data de entrada</option></select></label>
-    </div>
-    <p class="pequeno mut" id="f-ajuda-voto">A posição só se aplica depois de escolher um partido.</p>
-    <p class="pequeno"><button type="reset" id="f-limpar">Limpar filtros</button></p>
-    <details class="pequeno"><summary>O que significa cada estado</summary>
+      <div class="principais">
+        <label>Proponente<select id="f-autor"><option value="">Todos</option>{partidos.map((p) => <option value={p}>{p}</option>)}<option value="Governo">Governo</option><option value="outros">Outros (PAR, regiões, comissões, cidadãos)</option></select></label>
+        <label>Tipo<select id="f-tipo"><option value="">Todos</option></select></label>
+      </div>
+      <details class="mais" id="mais-filtros"><summary>Mais filtros</summary>
+        <div class="campos">
+          <label>Comissão<select id="f-comissao"><option value="">Todas</option></select></label>
+          <fieldset class="par"><legend>Posição de um partido na votação</legend>
+            <select id="f-vpartido" aria-label="Partido"><option value="">Partido</option>{partidos.map((p) => <option value={p}>{p}</option>)}</select>
+            <select id="f-vposicao" aria-label="Posição" disabled><option value="favor">A favor</option><option value="contra">Contra</option><option value="abstencao">Abstenção</option></select>
+          </fieldset>
+          <label>Ordenar<select id="f-ordem"><option value="u">Última atualização</option><option value="e">Data de entrada</option></select></label>
+        </div>
+        <p class="pequeno mut" id="f-ajuda-voto">A posição só se aplica depois de escolher um partido.</p>
+      </details>
+    </form>
+
+    <ul class="chips" id="chips" aria-label="Estado da proposta" data-estados={JSON.stringify(estadosComCasos)}></ul>
+    <details class="pequeno glossario"><summary>O que significa cada estado</summary>
       <ul>
         <li><strong>Em curso:</strong> ainda sem decisão final da Assembleia.</li>
         <li><strong>Aprovada / Rejeitada:</strong> decisão final (votação final global, ou votação única quando não há outra).</li>
         <li><strong>Retirada:</strong> o proponente retirou a iniciativa.</li>
-        <li><strong>Prejudicada:</strong> a Assembleia considera que a iniciativa perdeu o objeto, por exemplo por já ter sido decidida matéria idêntica, e não chega a ser votada no mérito. {semCasos.includes('Prejudicada') ? 'Nesta legislatura ainda não há casos, por isso o estado não aparece no filtro.' : ''}</li>
+        <li><strong>Prejudicada:</strong> a Assembleia considera que a iniciativa perdeu o objeto, por exemplo por já ter sido decidida matéria idêntica, e não chega a ser votada no mérito. {semCasos.includes('Prejudicada') ? 'Nesta legislatura ainda não há casos, por isso o estado não aparece nos filtros.' : ''}</li>
       </ul>
       <p class="mut">Regras completas na <a href="/metodologia/">metodologia</a>. O registo oficial prevalece.</p>
     </details>
-  </form>
 
-  <p id="resumo" role="status" aria-live="polite" class="mut">A carregar propostas…</p>
-  <ol id="lista" class="lista"></ol>
-  <p><button id="mais" hidden>Mostrar mais</button></p>
-  <noscript><p class="card">Para filtrar é necessário JavaScript. Sem ele, use a <a href="/sitemap.xml">lista completa de páginas</a>.</p></noscript>
+    <div class="barra">
+      <p id="resumo" role="status" aria-live="polite" class="mut pequeno" tabindex="-1">A carregar propostas…</p>
+      <div class="barra-dir">
+        <button type="button" id="f-limpar" class="pequeno" hidden>Limpar filtros</button>
+        <label class="pp">Por página<select id="f-pp"><option>10</option><option>20</option><option>30</option></select></label>
+      </div>
+    </div>
+    <ol id="lista" class="lista"></ol>
+    <nav class="pag" id="pag" aria-label="Páginas de propostas" hidden></nav>
+    <noscript><p class="card">Para filtrar é necessário JavaScript. Sem ele, use a <a href="/sitemap.xml">lista completa de páginas</a>.</p></noscript>
+  </section>
+
+  <section id="p-a-seguir" role="tabpanel" aria-labelledby="t-a-seguir" tabindex="-1">
+    <h2 class="so-sem-js">O que vem a seguir</h2>
+    <OQueVemASeguir />
+  </section>
+
+  <script is:inline src="/home.js" defer></script>
   <script is:inline src="/lista.js" defer></script>
 </Base>
 <style is:global>
-  .hero { padding:1.2rem 0 .5rem; } .kicker { text-transform:uppercase; letter-spacing:.08em; font-size:.8rem; font-weight:600; color:var(--pri); margin:0; }
-  .hero h1 { font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.15; max-width:34rem; margin:.3rem 0 .8rem; } .lead { font-size:1.1rem; max-width:40rem; color:var(--mut); }
-  .cta { display:flex; flex-wrap:wrap; gap:.6rem; } .btn { display:inline-block; padding:.6rem 1.1rem; border-radius:8px; background:var(--pri); color:var(--pri-fg); font-weight:600; text-decoration:none; } .btn.sec { background:transparent; color:var(--pri); border:1px solid var(--pri); }
-  .numeros { list-style:none; padding:0; margin:1.4rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(8rem,1fr)); gap:.75rem; }
-  .numeros li { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.7rem .9rem; display:flex; flex-direction:column; } .numeros strong { font-size:1.6rem; line-height:1.1; } .numeros span { color:var(--mut); font-size:.9rem; }
-  .passos { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:.75rem; padding:0; margin:0 0 1rem; list-style:none; counter-reset:p; } .passos li { counter-increment:p; padding:.2rem 0 .2rem 2.2rem; position:relative; } .passos li::before { content:counter(p); position:absolute; left:0; top:.1rem; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--pri); color:var(--pri-fg); display:grid; place-items:center; font-weight:700; font-size:.85rem; }
-  .grelha { display:grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap:.75rem 1rem; }
+  .hero h1 { font-size:clamp(1.45rem,4.5vw,2.1rem); line-height:1.15; max-width:36rem; margin:.2rem 0 .5rem; }
+  /* carrossel: frase simples + bolinhas; sem JavaScript as frases ficam todas visíveis em lista */
+  .car { margin:0 0 1.1rem; } .car .slide p { margin:0; } .car .slide { margin:.2rem 0; font-size:clamp(1.05rem,3.6vw,1.3rem); line-height:1.35; font-weight:500; }
+  .car.js .slides { display:grid; min-height:3.4rem; } .car.js .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transition:opacity .35s; } .car.js .slide.on { opacity:1; visibility:visible; }
+  @media (min-width: 40rem) { .car.js .slides { min-height:2rem; } }
+  .car .dots { display:flex; margin:.15rem 0 0 -.3rem; } .car .dots[hidden] { display:none; }
+  .car .dots button { border:0; background:none; width:28px; height:28px; display:grid; place-items:center; cursor:pointer; padding:0; }
+  .car .dots button::before { content:""; width:9px; height:9px; border-radius:99px; background:var(--ctl); opacity:.55; transition:all .2s; }
+  .car .dots button:hover::before, .car .dots button:focus-visible::before { opacity:1; background:var(--pri); transform:scale(1.5); }
+  .car .dots button[aria-current="true"]::before { background:var(--pri); opacity:1; width:22px; }
+  @media (prefers-reduced-motion: reduce) { .car .slide, .car .dots button::before { transition:none; } }
+  /* separadores */
+  .tabs { display:flex; gap:.25rem; border-bottom:1px solid var(--bd); margin:0 0 1rem; } .tabs[hidden] { display:none; }
+  .tabs [role="tab"] { font:inherit; font-weight:600; padding:.7rem 1.1rem; min-height:44px; border:1px solid transparent; border-bottom:0; border-radius:10px 10px 0 0; background:none; color:var(--mut); margin-bottom:-1px; flex:1 1 0; }
+  @media (min-width: 40rem) { .tabs [role="tab"] { flex:0 0 auto; } }
+  .tabs [role="tab"]:hover { color:var(--fg); border-color:transparent; }
+  .tabs [role="tab"][aria-selected="true"] { background:var(--sel); color:var(--fg); border-color:var(--bd); border-bottom:3px solid var(--pri); }
+  .tabs-js .so-sem-js { display:none; } [role="tabpanel"][hidden] { display:none; }
+  /* filtros */
+  .filtros { display:grid; gap:.6rem; } .principais { display:grid; gap:.6rem; grid-template-columns:1fr 1fr; }
+  @media (max-width: 30rem) { .principais { grid-template-columns:1fr; } }
+  .mais .campos { display:grid; gap:.6rem; grid-template-columns:1fr; padding:.2rem 0 .4rem; } @media (min-width: 40rem) { .mais .campos { grid-template-columns:repeat(3,1fr); } }
   label, fieldset.par { display:flex; flex-direction:column; font-size:.9rem; gap:.25rem; }
   fieldset.par { border:0; padding:0; margin:0; } fieldset.par legend { padding:0; margin-bottom:.25rem; } fieldset.par select + select { margin-top:.35rem; }
-  input, select, button { font:inherit; padding:.45rem .55rem; border:1px solid var(--bd); border-radius:6px; background:var(--card); color:var(--fg); max-width:100%; }
+  input, select, button { font:inherit; padding:.45rem .55rem; border:1px solid var(--ctl); border-radius:6px; background:var(--card); color:var(--fg); max-width:100%; min-height:44px; }
   button { cursor:pointer; } button[hidden] { display:none; }
-  .lista { list-style:none; padding:0; margin:1rem 0; display:grid; gap:.75rem; }
-  .lista li { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.8rem 1rem; }
-  .lista h2 { font-size:1.05rem; margin:.3rem 0; } .lista a { color:var(--fg); }
+  summary { cursor:pointer; min-height:44px; display:flex; align-items:center; color:var(--pri); }
+  .chips { display:flex; gap:.5rem; margin:.7rem 0 .2rem; padding:2px 16px; margin-left:-16px; margin-right:-16px; list-style:none; overflow-x:auto; scrollbar-width:none; }
+  @media (min-width: 40rem) { .chips { flex-wrap:wrap; margin-left:0; margin-right:0; padding:0; overflow:visible; } }
+  .chips button { white-space:nowrap; padding:.4rem .9rem; border-radius:999px; } .chips b { font-weight:700; }
+  .chips button[aria-pressed="true"] { background:var(--sel); border-color:var(--pri); box-shadow:inset 0 0 0 1px var(--pri); font-weight:600; }
+  .barra { display:flex; align-items:flex-end; justify-content:space-between; gap:.75rem; margin:.4rem 0 .2rem; } .barra #resumo { margin:0 0 .45rem; } .barra-dir { display:flex; align-items:flex-end; gap:.75rem; }
+  label.pp { flex-direction:row; align-items:center; gap:.5rem; white-space:nowrap; } label.pp select { min-height:40px; padding:.3rem .5rem; } #f-limpar { min-height:40px; margin-bottom:0; }
+  .lista { list-style:none; padding:0; margin:.5rem 0; display:grid; gap:.5rem; }
+  .lista li { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.65rem .9rem; }
+  .lista h3 { font-size:1.02rem; margin:.25rem 0; line-height:1.35; } .lista a { color:var(--fg); }
+  .pag { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem; margin:.9rem 0; } .pag[hidden] { display:none; }
+  .pag button { min-width:44px; padding:.4rem .9rem; } .pag button:disabled { opacity:.45; cursor:default; } .pag .atual { padding:0 .5rem; color:var(--mut); }
+  #p-propostas:focus, #p-a-seguir:focus, #resumo:focus { outline:none; }
 </style>

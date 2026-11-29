@@ -1,0 +1,130 @@
+{
+ "nota": "Registo reconstruído a partir do histórico do código a 29/11/2026. As versões 0.2 e 0.3 do site agrupam alterações feitas no mesmo dia.",
+ "site": [
+  {
+   "versao": "0.1",
+   "data": "2026-11-29",
+   "resumo": "Primeira versão pública: consulta das propostas da XVII Legislatura, com estado, proponentes e votação por partido."
+  },
+  {
+   "versao": "0.2",
+   "data": "2026-11-29",
+   "resumo": "Logótipo, tema claro/escuro, filtro de estado só com casos, glossário dos estados e avisos de votações em preparação."
+  },
+  {
+   "versao": "0.3",
+   "data": "2026-11-29",
+   "resumo": "Os partidos em números: estatísticas por partido e por período; ligação ao Instagram."
+  },
+  {
+   "versao": "0.4",
+   "data": "2026-11-29",
+   "resumo": "Redesenho da página inicial: frases sobre os objetivos que rodam, separadores «Explorar propostas» e «O que vem a seguir», filtros de estado em botões, paginação (10, 20 ou 30 por página) com filtros guardados no endereço. Estados das propostas sem cores de bom/mau, cabeçalho e rodapé reorganizados, controlos mais fáceis de tocar e com mais contraste. Versão e data do rodapé e dos textos passam a sair de um registo único, com verificação automática."
+  }
+ ],
+ "textos": {
+  "o-que-somos": [
+   {
+    "versao": "0.1",
+    "data": "2026-11-29",
+    "resumo": "Primeira versão."
+   }
+  ],
+  "metodologia-dados": [
+   {
+    "versao": "0.1",
+    "data": "2026-11-29",
+    "resumo": "Primeira versão."
+   },
+   {
+    "versao": "0.2",
+    "data": "2026-11-29",
+    "resumo": "Ordem dos partidos (convenção do hemiciclo)."
+   }
+  ],
+  "metodologia-estatisticas": [
+   {
+    "versao": "0.1",
+    "data": "2026-11-29",
+    "resumo": "Primeira versão."
+   },
+   {
+    "versao": "0.2",
+    "data": "2026-11-29",
+    "resumo": "Secção «Períodos» (atalhos, meses fechados, Governo e data de posse); ligação para «Versão e alterações»."
+   }
+  ],
+  "politica-privacidade": [
+   {
+    "versao": "0.1",
+    "data": "2026-11-29",
+    "resumo": "Primeira versão (Fase A)."
+   },
+   {
+    "versao": "0.2",
+    "data": "2026-11-29",
+    "resumo": "Métricas agregadas (Cloudflare Web Analytics) e preferência de tema em localStorage."
+   },
+   {
+    "versao": "0.3",
+    "data": "2026-11-29",
+    "resumo": "Endereço dedicado para pedidos de privacidade."
+   },
+   {
+    "versao": "0.4",
+    "data": "2026-11-29",
+    "resumo": "Indicação dos dois pedidos do Cloudflare Web Analytics."
+   },
+   {
+    "versao": "0.5",
+    "data": "2026-11-29",
+    "resumo": "Ligação para «Versão e alterações» (antes escrita como /versao)."
+   }
+  ],
+  "neutralidade-financiamento": [
+   {
+    "versao": "0.1",
+    "data": "2026-11-29",
+    "resumo": "Primeira versão."
+   }
+  ],
+  "fontes-e-reutilizacao-de-dados": [
+   {
+    "versao": "0.1",
+    "data": "2026-11-29",
+    "resumo": "Primeira versão."
+   },
+   {
+    "versao": "0.2",
+    "data": "2026-11-29",
+    "resumo": "Datas em dd/mm/aaaa; ligação para «Versão e alterações» (antes escrita como /versao)."
+   }
+  ],
+  "enquadramento-legal": [
+   {
+    "versao": "0.1",
+    "data": "2026-11-29",
+    "resumo": "Primeira versão."
+   }
+  ],
+  "contacto-e-erros": [
+   {
+    "versao": "0.1",
+    "data": "2026-11-29",
+    "resumo": "Primeira versão."
+   },
+   {
+    "versao": "0.2",
+    "data": "2026-11-29",
+    "resumo": "Ligação para «Versão e alterações» (antes escrita como /versao)."
+   }
+  ],
+  "estatisticas-textos": [
+   {
+    "versao": "1.0",
+    "data": "2026-11-29",
+    "resumo": "Textos explicativos dos blocos de estatísticas por partido."
+   }
+  ]
+ }
+}
