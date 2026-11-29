@@ -20,3 +20,5 @@ jobs:
           echo "--- perfil"; get "$IG_USER" "username,name,biography,website,media_count,followers_count,follows_count"
           echo "--- publicações"; get "$IG_USER/media" "id,media_type,media_product_type,timestamp,permalink,caption,children{id,media_type}"
           echo "--- quota de publicação"; get "$IG_USER/content_publishing_limit" "quota_usage,config"
+          echo "--- validade do token"
+          curl -sS -G "$B/debug_token" --data-urlencode "input_token=$IG_TOKEN" --data-urlencode "access_token=$IG_TOKEN" | python3 -c 'import sys,json,time;d=json.load(sys.stdin).get("data",{});print(json.dumps({k:d.get(k) for k in ("type","is_valid","expires_at","data_access_expires_at","scopes")},indent=1));ea=d.get("expires_at");print("expira:", "nunca (0)" if ea==0 else (time.strftime("%Y-%m-%d", time.gmtime(ea)) if ea else "desconhecido"))'
