@@ -1,7 +1,7 @@
 {
   "blocos": {
-    "concordancia": { "ativo": false },
-    "apoio": { "ativo": false }
+    "concordancia": { "ativo": true },
+    "apoio": { "ativo": true }
   },
   "periodo_eleitoral": { "ativo": false, "ate": null },
   "contexto_governo": null
