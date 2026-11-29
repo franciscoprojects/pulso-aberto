@@ -8,6 +8,8 @@ import { carrosselLei, carrosselResumo, escrever } from './src/cartoes.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const horaLisboa = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', hour12: false }).format(new Date());
+const hora = arg('hora', Number(horaLisboa) < 17 ? '14' : '19');
 const dadosDir = arg('dados'); const saida = arg('saida', 'assets/posts'); const hoje = arg('hoje', dataLisboa(new Date()));
 if (!dadosDir) { console.error('falta --dados'); process.exit(2); }
 const config = JSON.parse(readFileSync(path.join(AQUI, 'auto.json'), 'utf8'));
@@ -32,7 +34,9 @@ const posts = await postsIG();
 const SITE = process.env.SITE || 'https://pulsoaberto.pt';
 const agendados = existsSync(path.join(AQUI, 'agendados.json')) ? JSON.parse(readFileSync(path.join(AQUI, 'agendados.json'), 'utf8')) : [];
 async function agendadoPronto() {
-  if (posts.filter((p) => dataLisboa(new Date(p.timestamp)) === hoje).length >= config.max_por_dia) { console.log('agendado: já houve publicação hoje'); return null; }
+  if (hora === '14') { console.log('agendado: só às 19h'); return null; }
+  const limite = config.max_por_dia + (hoje.endsWith('-01') ? 1 : 0); // dia 1: lei/resumo às 14h + mensal às 19h
+  if (posts.filter((p) => dataLisboa(new Date(p.timestamp)) === hoje).length >= limite) { console.log('agendado: limite diário atingido'); return null; }
   for (const a of agendados) {
     if (!a.verificado) { console.log(`agendado ${a.pacote}: aguarda verificação`); continue; }
     const primeira = readFileSync(path.join(a.pacote, 'legenda.txt'), 'utf8').split('\n')[0].trim();
@@ -47,7 +51,7 @@ if (ag) {
   saidaGH('acao', 'agendado'); saidaGH('motivo', `pacote agendado ${ag.pacote}`); saidaGH('pacote', ag.pacote);
   process.exit(0);
 }
-const plano = planear({ itens, hoje, postsIG: posts, publicadosIds, config });
+const plano = planear({ itens, hoje, postsIG: posts, publicadosIds, config, hora });
 console.log(`PLANO ${hoje}: ${plano.acao} — ${plano.motivo}`);
 saidaGH('acao', plano.acao); saidaGH('motivo', plano.motivo.replace(/\n/g, ' '));
 if (plano.acao === 'nada') { saidaGH('pacote', ''); process.exit(0); }

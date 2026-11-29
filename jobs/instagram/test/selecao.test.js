@@ -39,10 +39,16 @@ test('sábado: resumo semanal, só uma vez e só com decisões; sexta é dia nor
   assert.equal(planear({ itens, hoje: '2026-11-13', postsIG: [], config: cfg }).acao, 'individual'); // sexta
 });
 
-test('sábado dia 1 (resumo mensal): resumo semanal passa para domingo', () => {
-  const itens = [lei(1, '2027-04-28')]; // 1 mai 2027 = sábado
-  assert.equal(planear({ itens, hoje: '2027-05-01', postsIG: [], config: cfg }).acao, 'nada');
-  assert.equal(planear({ itens, hoje: '2027-05-02', postsIG: [], config: cfg }).acao, 'resumo');
+test('dia 1: normal às 14h, 19h reservada ao resumo mensal; fora do dia 1 não há ronda das 14h', () => {
+  const sab = [lei(1, '2027-04-28')]; // 1 mai 2027 = sábado
+  assert.equal(planear({ itens: sab, hoje: '2027-05-01', postsIG: [], config: cfg, hora: '14' }).acao, 'resumo');
+  assert.equal(planear({ itens: sab, hoje: '2027-05-01', postsIG: [], config: cfg, hora: '19' }).acao, 'nada');
+  const util = [lei(1, '2026-12-01')]; // 1 dez 2026 = terça
+  assert.equal(planear({ itens: [lei(1, '2026-11-25')], hoje: '2026-12-01', postsIG: [], config: cfg, hora: '14' }).acao, 'individual');
+  assert.equal(planear({ itens: util, hoje: '2026-12-01', postsIG: [], config: cfg, hora: '19' }).acao, 'nada');
+  assert.equal(planear({ itens: sab, hoje: '2027-05-02', postsIG: [], config: cfg, hora: '14' }).acao, 'nada'); // domingo dia 2, não é dia 1
+  assert.equal(planear({ itens: [lei(1, '2026-11-25')], hoje: '2026-12-02', postsIG: [], config: cfg, hora: '14' }).acao, 'nada');
+  assert.equal(planear({ itens: sab, hoje: '2027-08-01', postsIG: [], config: cfg, hora: '19' }).acao, 'nada'); // domingo dia 1: 19h é do mensal
 });
 
 test('fim de semana, modo eleitoral e veto', () => {

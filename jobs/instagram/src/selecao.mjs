@@ -29,16 +29,19 @@ export const semCartaoEstado = (i) => SEM_ESTADO_IDS.includes(String(i.id)) || /
  * @param {{itens:object[], hoje:string, postsIG:{timestamp:string, caption:string}[], publicadosIds?:Set<string>, config:object}} a
  * @returns {{acao:'individual'|'resumo'|'nada', item?:object, semana?:object, motivo:string}}
  */
-export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), config }) {
+export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), config, hora = '19' }) {
   if (config.modo_eleitoral) return { acao: 'nada', motivo: 'modo eleitoral ativo' };
+  // Dia 1 = resumo mensal às 19h; a publicação normal do dia (lei ou resumo semanal) passa para as 14h.
+  const dia1 = hoje.endsWith('-01');
+  if (hora === '14' && !dia1) return { acao: 'nada', motivo: 'ronda das 14h só existe no dia 1' };
+  if (hora === '19' && dia1) return { acao: 'nada', motivo: 'dia 1, 19h: vez do resumo mensal (conteúdo agendado)' };
   const dow = diaSemana(hoje); // 0 = segunda ... 5 = sábado, 6 = domingo
   const posts = postsIG.map((p) => ({ dia: dataLisboa(new Date(p.timestamp)), caption: p.caption ?? '' }));
   if (posts.filter((p) => p.dia === hoje).length >= config.max_por_dia) return { acao: 'nada', motivo: 'já houve publicação hoje' };
   const seg = segundaDe(hoje);
   const daSemana = posts.filter((p) => p.dia >= seg);
-  // Resumo semanal ao sábado; se o sábado for dia 1 (reservado ao resumo mensal), passa para o domingo.
-  const sabado = new Date(ms(seg) + 5 * DIA).toISOString().slice(0, 10);
-  const diaResumo = sabado.endsWith('-01') ? 6 : 5;
+  // Resumo semanal ao sábado (se for dia 1, sai às 14h; o mensal fica às 19h).
+  const diaResumo = 5;
   if (dow === diaResumo && !daSemana.some((p) => /^Resumo da semana/.test(p.caption))) {
     const decididas = itens.filter((i) => ['aprovada', 'rejeitada'].includes(i.decisao) && i.decisao_data && i.decisao_data >= seg && i.decisao_data <= hoje);
     if (decididas.length) return { acao: 'resumo', semana: { inicio: seg, fim: hoje, itens: decididas }, motivo: `resumo semanal (${decididas.length} decisões)` };

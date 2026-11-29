@@ -1,9 +1,11 @@
 name: instagram-diario
-# Ronda diária do Instagram às 19:00 de Lisboa (todos os dias; fim de semana só resumo semanal ao sábado): decide, gera e (se jobs/instagram/auto.json tiver "ativo": true) publica.
+# Ronda diária do Instagram às 19:00 de Lisboa (+14:00 só no dia 1). Fim de semana: só resumo semanal ao sábado: decide, gera e (se jobs/instagram/auto.json tiver "ativo": true) publica.
 # Regra editorial: 04-instagram/automacao-editorial.md (0.1). Em ensaio só gera o pacote e guarda-o como artefacto.
 on:
   schedule:
     # duas horas UTC por causa da hora de verão; o job "hora" só deixa passar a execução das 19-20h de Lisboa
+    - cron: "0 13 * * *"
+    - cron: "0 14 * * *"
     - cron: "0 18 * * *"
     - cron: "0 19 * * *"
   workflow_dispatch:
@@ -26,11 +28,17 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       ok: ${{ steps.h.outputs.ok }}
+      hora: ${{ steps.h.outputs.hora }}
     steps:
       - id: h
         run: |
-          H=$(TZ=Europe/Lisbon date +%H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$H" = "19" ] || [ "$H" = "20" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          H=$(TZ=Europe/Lisbon date +%H); D=$(TZ=Europe/Lisbon date +%d)
+          OK=false; HORA=19
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then OK=true; [ "$H" -lt 17 ] && HORA=14
+          elif [ "$H" = "19" ] || [ "$H" = "20" ]; then OK=true
+          elif { [ "$H" = "14" ] || [ "$H" = "15" ]; } && [ "$D" = "01" ]; then OK=true; HORA=14
+          fi
+          echo "ok=$OK" >> "$GITHUB_OUTPUT"; echo "hora=$HORA" >> "$GITHUB_OUTPUT"
   ronda:
     needs: hora
     if: needs.hora.outputs.ok == 'true'
@@ -54,9 +62,10 @@ jobs:
           set -eu
           ARGS=""
           [ -n "$HOJE" ] && ARGS="--hoje $HOJE"
-          node jobs/instagram/diario.mjs --dados "$RUNNER_TEMP/dados" --saida assets/posts $ARGS
+          node jobs/instagram/diario.mjs --dados "$RUNNER_TEMP/dados" --saida assets/posts --hora "$HORA" $ARGS
         env:
           HOJE: ${{ inputs.hoje }}
+          HORA: ${{ needs.hora.outputs.hora }}
       - name: Guardar pacote (revisão)
         if: steps.ronda.outputs.pacote != ''
         uses: actions/upload-artifact@v4
