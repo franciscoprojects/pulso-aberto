@@ -1,0 +1,20 @@
+{
+ "legislatura": "XVII",
+ "total": 2414,
+ "max_data_fase": "2026-11-27",
+ "consultado_em": "2026-11-29",
+ "gerado_em": "2026-11-29T19:11:44.877Z",
+ "sha256": "48a557184d6697f1f3cba71ec6b2f8486498bf70bbe25f664c0474839d7d4648",
+ "partidos": [
+  "BE",
+  "PCP",
+  "L",
+  "PAN",
+  "JPP",
+  "PS",
+  "PSD",
+  "IL",
+  "CDS-PP",
+  "CH"
+ ]
+}
