@@ -3,7 +3,7 @@ import { meta, versao } from '../lib/dados.js';
 import { fmtData } from '../lib/etiquetas.js';
 const { titulo, descricao = 'As propostas da Assembleia da República em linguagem clara: fase, proponentes e votação por partido, com ligação ao registo oficial.' } = Astro.props;
 const completo = titulo ? `${titulo} · Pulso Aberto` : 'Pulso Aberto';
-const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privacidade/', 'Privacidade'], ['/neutralidade-e-financiamento/', 'Neutralidade e financiamento'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados'], ['/enquadramento-legal/', 'Enquadramento legal'], ['/contacto/', 'Contacto']];
+const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privacidade/', 'Privacidade'], ['/neutralidade-e-financiamento/', 'Neutralidade e financiamento'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados'], ['/enquadramento-legal/', 'Enquadramento legal'], ['/o-que-vai-mudar/', 'O que vai mudar'], ['/contacto/', 'Contacto']];
 ---
 <!doctype html>
 <html lang="pt-PT">
@@ -35,6 +35,8 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
     header.site nav a { margin-right:1rem; }
     .previa { background:var(--warn); color:#fff; text-align:center; padding:.4rem 1rem; font-size:.9rem; }
     @media (prefers-color-scheme: dark) { .previa { color:#1b1200; } }
+    .aviso-topo { background:var(--card); border-bottom:1px solid var(--bd); text-align:center; padding:.45rem 1rem; font-size:.88rem; color:var(--mut); }
+    .aviso-bloco { border-left:4px solid var(--pri); }
     main { padding: 1.5rem 0 3rem; }
     h1 { font-size:1.6rem; line-height:1.25; margin:.2rem 0 1rem; } h2 { font-size:1.2rem; margin:1.8rem 0 .6rem; }
     .mut { color: var(--mut); } .pequeno { font-size:.9rem; }
@@ -50,6 +52,7 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
 <body>
   <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
   {!versao.publico && <div class="previa" role="note">Pré-visualização: ainda não é a versão pública.</div>}
+  <div class="aviso-topo" role="note"><strong>Votações em preparação.</strong> Estamos a tratar dos requisitos legais e de privacidade para as abrir ao público com segurança. Até lá, esta plataforma é só de consulta. <a href="/o-que-vai-mudar/">Saber mais</a></div>
   <header class="site"><div class="wrap">
     <a class="marca" href="/">Pulso Aberto</a>
     <nav aria-label="Principal"><a href="/">Propostas</a><a href="/sobre/">Sobre</a><a href="/metodologia/">Metodologia</a></nav>
@@ -58,6 +61,7 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   <footer class="site"><div class="wrap">
     <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">{versao.VERSAO} ({fmtData(versao.DATA_VERSAO)})</a></p>
     <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+    <p class="mut">Votações em preparação · Plataforma de consulta de propostas da Assembleia da República · Sem ligação oficial à AR</p>
     <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
   </div></footer>
 </body>

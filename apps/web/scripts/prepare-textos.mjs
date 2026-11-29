@@ -11,7 +11,6 @@ const [maj, min] = pkg.version.split('.');
 const hoje = new Date().toISOString().slice(0, 10);
 const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
 const vars = {
-  RESPONSAVEL_NOME: cfg.RESPONSAVEL_NOME || '[nome do responsável por definir]',
   EMAIL_CONTACTO: cfg.EMAIL_CONTACTO || '[email de contacto por definir]',
   VERSAO: `v${maj}.${min}`, DATA_VERSAO: hoje, DATA_CONSULTA_AR: meta.consultado_em,
 };
@@ -25,7 +24,6 @@ for (const f of readdirSync(ORIGEM).filter((x) => x.endsWith('.md') && x !== 'RE
   writeFileSync(join(DESTINO, f), t);
 }
 if (cfg.publico) {
-  if (!cfg.RESPONSAVEL_NOME) falhas.push('publico=true mas RESPONSAVEL_NOME vazio');
   if (!cfg.EMAIL_CONTACTO) falhas.push('publico=true mas EMAIL_CONTACTO vazio');
 }
 if (falhas.length) { console.error(falhas.join('\n')); process.exit(1); }

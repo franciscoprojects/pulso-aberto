@@ -2,11 +2,11 @@
 
 O Pulso Aberto reúne, em linguagem clara, as propostas da Assembleia da República: o que são, quem as apresentou, em que fase estão e como votou cada partido, com ligação sempre ao registo oficial.
 
-**Em breve:** a possibilidade de qualquer pessoa dar a sua opinião, de forma anónima e voluntária. **Ainda não está ativa.** Quando existir, será explicado aqui, com a metodologia e a política de privacidade correspondentes.
+**Em breve:** a possibilidade de qualquer pessoa dar a sua opinião, de forma anónima e voluntária. **Ainda não está ativa.** Estamos a tratar dos requisitos legais e de privacidade para abrir as votações ao público com segurança e responsabilidade, sem pôr em causa os direitos de terceiros. Quando existirem, serão explicados aqui, com a metodologia e a política de privacidade correspondentes.
 
 ## O que somos
 - Um portal independente, gratuito e sem fins lucrativos, um projeto TOP — Transparência e Opinião Pública.
-- Responsável: {{RESPONSAVEL_NOME}}, pessoa singular. Contacto: {{EMAIL_CONTACTO}}.
+- Responsável: projeto gerido por uma pessoa singular, contactável em {{EMAIL_CONTACTO}}.
 
 ## O que não somos
 - Não somos a Assembleia da República nem temos qualquer ligação oficial a ela ou a partidos, ao Governo ou a outras instituições.

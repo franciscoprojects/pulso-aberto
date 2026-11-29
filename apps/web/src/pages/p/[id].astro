@@ -33,6 +33,11 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
     </section>
   )}
 
+  <aside class="card aviso-bloco" aria-labelledby="h-voto-breve">
+    <h2 id="h-voto-breve" style="margin-top:0">A opinião do público chega em breve</h2>
+    <p>Ainda não é possível votar nesta proposta. Estamos a garantir que a participação será anónima, voluntária e respeita a lei e os direitos de terceiros. <a href="/o-que-vai-mudar/">O que vai mudar</a></p>
+  </aside>
+
   <section aria-labelledby="h-fases">
     <h2 id="h-fases">Percurso</h2>
     <ol class="fases">{p.fases.map((f) => <li><span class="mut">{fmtData(f.data)}</span> · {f.fase}</li>)}</ol>

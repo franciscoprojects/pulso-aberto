@@ -1,6 +1,6 @@
 # Política de Privacidade (Fase A: consulta)
 
-**Responsável:** {{RESPONSAVEL_NOME}}, pessoa singular. Contacto: {{EMAIL_CONTACTO}}.
+**Responsável:** projeto gerido por uma pessoa singular, contactável em {{EMAIL_CONTACTO}}.
 
 ## Resumo
 Nesta fase só pode consultar propostas. **Não pedimos conta, nem recolhemos votos, nem usamos cookies de seguimento ou publicidade.**
