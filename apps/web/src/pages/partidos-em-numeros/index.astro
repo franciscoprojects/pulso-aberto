@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { estatisticas, ids, contexto } from '../../lib/estatisticas.js';
 import { BLOCOS_TEXTO, CONTEXTO, NAO_MEDE } from '../../lib/estatisticas-textos.js';
-import { fmtData } from '../../lib/etiquetas.js';
+import { fmtData, consulta } from '../../lib/etiquetas.js';
+import { meta } from '../../lib/dados.js';
 const ORDEM = ['autoria', 'ritmo', 'decisao', 'funil', 'posicoes', 'concordancia', 'apoio', 'areas', 'areas_partido', 'tempos', 'debates'];
 const lista = ORDEM.filter((i) => estatisticas[i]).map((i) => ({ id: i, e: estatisticas[i] }));
 const dadosAte = lista[0]?.e.dados_ate;
@@ -12,7 +13,7 @@ const eleitoral = contexto.periodo_eleitoral?.ativo;
   <article class="texto">
     <h1>Os partidos em números</h1>
     <p class="lead">O que ficou registado nos dados abertos da Assembleia da República sobre cada grupo parlamentar na XVII Legislatura: que iniciativas apresentou, como votou e a que comissões foram. Só contagens e percentagens, sempre com o total de que partem, e sem classificações.</p>
-    {dadosAte && <p class="mut">Dados até {fmtData(dadosAte)}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. Os grupos aparecem sempre pela mesma ordem, a da disposição no hemiciclo (convenção nossa, da esquerda para a direita; não é uma classificação política). <a href="/metodologia-estatisticas/">Como lemos os dados</a>.</p>}
+    {dadosAte && <p class="mut">Dados até {fmtData(dadosAte)}, consultados em {consulta(meta).texto}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. Os grupos aparecem sempre pela mesma ordem, a da disposição no hemiciclo (convenção nossa, da esquerda para a direita; não é uma classificação política). <a href="/metodologia-estatisticas/">Como lemos os dados</a>.</p>}
     {eleitoral && <p class="card aviso-bloco"><strong>Páginas comparativas ocultas durante o período eleitoral.</strong>{contexto.periodo_eleitoral.ate ? ` Voltam a ${fmtData(contexto.periodo_eleitoral.ate)}.` : ''}</p>}
     <p class="card aviso-bloco"><strong>O que isto não mede.</strong> {NAO_MEDE}</p>
     <p class="mut">{CONTEXTO}</p>

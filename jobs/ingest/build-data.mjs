@@ -30,6 +30,8 @@ for (let tentativa = 1; tentativa <= 4; tentativa++) {
   }
 }
 
+const descarregadoEm = new Date().toISOString(); // instante em que o ficheiro da AR foi descarregado com sucesso
+
 const gps = new Set(PARTIDOS_CONHECIDOS);
 for (const i of todos) for (const g of i.IniAutorGruposParlamentares ?? []) if (g.GP) gps.add(g.GP);
 const ctx = { partidos: gps, representados: [...gps], publicarTipo: () => 1 };
@@ -55,7 +57,7 @@ writeFileSync(`${SAIDA}/iniciativas.json`, JSON.stringify(itens));
 writeFileSync(`${SAIDA}/indice.json`, JSON.stringify(itens.map(paraIndice)));
 writeFileSync(`${SAIDA}/meta.json`, JSON.stringify({
   legislatura: leg, total: itens.length, max_data_fase: maxDataFase,
-  consultado_em: new Date().toISOString().slice(0, 10), gerado_em: new Date().toISOString(),
+  consultado_em: descarregadoEm.slice(0, 10), descarregado_em: descarregadoEm, gerado_em: new Date().toISOString(),
   sha256: createHash('sha256').update(buf).digest('hex'), partidos: ordenarPartidos([...gps]),
 }, null, 1));
 // Estatísticas por grupo parlamentar (JSON/CSV estáticos; sem D1 nem Worker)

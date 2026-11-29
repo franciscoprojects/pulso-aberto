@@ -1,6 +1,6 @@
 ---
 import { meta, versao } from '../lib/dados.js';
-import { fmtData } from '../lib/etiquetas.js';
+import { fmtData, consulta } from '../lib/etiquetas.js';
 import cfg from '../../site.config.json';
 const canonico = new URL(Astro.url.pathname, Astro.site ?? 'https://pulsoaberto.pt').href;
 const { titulo, migalhas, descricao = 'As propostas da Assembleia da República em linguagem clara: fase, proponentes e votação por partido, com ligação ao registo oficial.' } = Astro.props;
@@ -48,17 +48,21 @@ const grupos = [
     header.site { border-bottom:1px solid var(--bd); background:var(--card); }
     header.site .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding-top:12px; padding-bottom:0; }
     img.logo { display:block; width:auto; height:40px; } img.logo-escuro { display:none; } header.site a.marca { display:block; line-height:0; height:40px; }
-    .topo { display:flex; align-items:center; height:40px; order:2; }
+    .topo { display:flex; align-items:center; gap:12px; height:40px; order:2; }
+    a.ig { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px; height:32px; min-width:32px; padding:0; border:1px solid var(--ctl); border-radius:999px; color:var(--fg); text-decoration:none; font-size:.85rem; line-height:1; white-space:nowrap; }
+    a.ig svg { width:18px; height:18px; display:block; } a.ig:hover { border-color:var(--pri); color:var(--pri); }
+
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.logo-claro { display:none; } :root:not([data-theme="light"]) img.logo-escuro { display:block; } }
     :root[data-theme="dark"] img.logo-claro { display:none; } :root[data-theme="dark"] img.logo-escuro { display:block; }
     .previa { background:var(--warn); color:#fff; text-align:center; padding:.4rem 1rem; font-size:.9rem; }
     @media (prefers-color-scheme: dark) { .previa { color:#1b1200; } }
     .aviso-topo { background:var(--card); border-bottom:1px solid var(--bd); text-align:center; padding:.35rem 1rem; line-height:1.3; font-size:.88rem; color:var(--mut); }
     .aviso-bloco { border-left:4px solid var(--pri); }
-    button.tema { position:relative; display:inline-flex; align-items:center; width:3.4rem; height:1.8rem; min-height:0; padding:0 .4rem; border-radius:999px; border:1px solid var(--bd); background:var(--card); font-size:.85rem; line-height:1; }
+    button.tema { position:relative; display:inline-flex; align-items:center; width:56px; height:32px; min-height:0; padding:0; border-radius:999px; border:1px solid var(--ctl); background:var(--card); font-size:.85rem; line-height:1; }
+    button.tema::after, a.ig::after { content:""; position:absolute; inset:-6px; }
     button.tema[hidden] { display:none; }
-    .tema .bola { position:absolute; top:.17rem; left:.2rem; width:1.3rem; height:1.3rem; border-radius:50%; background:var(--pri); color:var(--pri-fg); display:grid; place-items:center; font-size:.85rem; transition:transform .15s ease; } .tema .bola::before { content:"☀"; } .tema[aria-checked="true"] .bola::before { content:"☾"; }
-    .tema[aria-checked="true"] .bola { transform:translateX(1.55rem); }
+    .tema .bola { position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:var(--pri); color:var(--pri-fg); display:grid; place-items:center; font-size:.85rem; transition:transform .15s ease; } .tema .bola::before { content:"☀"; } .tema[aria-checked="true"] .bola::before { content:"☾"; }
+    .tema[aria-checked="true"] .bola { transform:translateX(24px); }
     @media (prefers-reduced-motion: reduce) { .tema .bola { transition:none; } }
     input, select, button { font:inherit; padding:.45rem .55rem; border:1px solid var(--ctl); border-radius:6px; background:var(--card); color:var(--fg); max-width:100%; } button { cursor:pointer; }
     @media (max-width: 40rem) { .aviso-topo { font-size:.85rem; padding:.3rem .75rem; } }
@@ -100,14 +104,14 @@ const grupos = [
   <aside class="aviso-topo" aria-label="Aviso"><strong>Votações em preparação.</strong> <span class="so-largo">Estamos a tratar dos requisitos legais e de privacidade para as abrir ao público com segurança. Até lá, esta plataforma é só de consulta.</span><span class="so-estreito">Só consulta.</span> <a href="/#a-seguir">Saber mais<span class="visually-hidden"> sobre as votações em preparação</span></a></aside>
   <header class="site"><div class="wrap">
     <a class="marca" href="/" aria-label="Pulso Aberto, Transparência e Opinião Pública — início"><img class="logo logo-claro" src="/marca/logo-claro.svg" width="180" height="48" alt="" /><img class="logo logo-escuro" src="/marca/logo-escuro.svg" width="180" height="48" alt="" /></a>
-    <div class="topo"><button type="button" id="tema" class="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Alternar entre tema claro e escuro" hidden><span class="bola" aria-hidden="true"></span></button></div>
+    <div class="topo"><a class="ig" href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me" aria-label="Instagram @pulsoaberto.pt (abre noutro separador)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><button type="button" id="tema" class="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Alternar entre tema claro e escuro" hidden><span class="bola" aria-hidden="true"></span></button></div>
     <nav aria-label="Principal"><a href="/" aria-current={ativo('/') ? 'page' : undefined}>Propostas</a><a href="/partidos-em-numeros/" aria-label="Os partidos em números" aria-current={ativo('/partidos-em-numeros/') ? 'page' : undefined}><span class="so-estreito">Partidos</span><span class="so-largo">Os partidos em números</span></a><a href="/sobre/" aria-current={ativo('/sobre/') ? 'page' : undefined}>Sobre</a><a href="/metodologia/" aria-current={ativo('/metodologia/') ? 'page' : undefined}>Metodologia</a></nav>
   </div></header>
   <main id="conteudo"><div class="wrap">{trilho && <nav class="migalhas" aria-label="Localização"><ol>{trilho.map(([t, h], i) => <li>{h && i < trilho.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>}<slot /></div></main>
   <footer class="site"><div class="wrap">
     <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">Versão {versao.VERSAO} · {fmtData(versao.DATA_VERSAO)}</a></p>
     <nav class="rodape-grupos" aria-label="Rodapé">{grupos.map(([t, l], i) => <div><h2>{t}</h2><ul>{l.map(([h, x]) => <li><a href={h}>{x}</a></li>)}{i === 0 && <li><a class="ext-instagram" href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me">Instagram @pulsoaberto.pt<span class="visually-hidden"> (abre noutro separador)</span></a></li>}</ul></div>)}</nav>
-    <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
+    <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {consulta(meta).texto}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
   </div></footer>
   <script is:inline>
   (function(){var b=document.getElementById('tema');if(!b)return;var R=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');

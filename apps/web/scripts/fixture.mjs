@@ -10,4 +10,4 @@ const itens = raws.map((r) => paraSite(r, normalizarIniciativa(r, ctx)));
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/iniciativas.json', JSON.stringify(itens));
 writeFileSync('src/data/indice.json', JSON.stringify(itens.map(paraIndice)));
-writeFileSync('src/data/meta.json', JSON.stringify({ legislatura: 'XVII', total: itens.length, max_data_fase: '2026-02-03', consultado_em: '2026-11-29', partidos: PARTIDOS_CONHECIDOS }));
+writeFileSync('src/data/meta.json', JSON.stringify({ legislatura: 'XVII', total: itens.length, max_data_fase: '2026-02-03', consultado_em: '2026-11-29', descarregado_em: '2026-11-29T19:41:00.000Z', partidos: PARTIDOS_CONHECIDOS }));

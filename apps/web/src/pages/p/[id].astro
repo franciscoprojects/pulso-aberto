@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { iniciativas, meta } from '../../lib/dados.js';
-import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, POSICAO, FORMATO } from '../../lib/etiquetas.js';
+import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, consulta, POSICAO, FORMATO } from '../../lib/etiquetas.js';
 export function getStaticPaths() { return iniciativas.map((p) => ({ params: { id: p.id }, props: { p } })); }
 const { p } = Astro.props;
 const estado = rotuloEstado(p.marco, p.decisao);
@@ -45,7 +45,7 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
 
   <p class="card">
     <strong>Registo oficial:</strong> <a href={p.url_oficial} rel="noopener">ver esta proposta no site da Assembleia da República</a>.<br />
-    Fonte: Assembleia da República, dados abertos. Consultado em {fmtData(meta.consultado_em)}. O registo oficial prevalece.
+    Fonte: Assembleia da República, dados abertos. Consultado em {consulta(meta).texto}. O registo oficial prevalece.
     Encontrou um erro? <a href="/contacto/">Diga-nos</a>.
   </p>
 </Base>

@@ -20,6 +20,7 @@ if (ler('sobre/index.html').split(`href="${inst}"`).length - 1 < 2) falhas.push(
 const sv = reg.site.at(-1);
 for (const f of ['index.html', 'sobre/index.html', 'versao/index.html']) exige(f, `Versão ${sv.versao} · ${fmt(sv.data)}`, 'versão do site no rodapé');
 for (const [chave, slug] of Object.entries(MAPA)) { const u = reg.textos[chave].at(-1); exige(`${slug}/index.html`, `<strong>Versão ${u.versao}</strong> · atualizada em ${fmt(u.data)}`, `versão do texto ${chave}`); }
+for (const f of ['index.html', 'sobre/index.html', 'privacidade/index.html', 'partidos-em-numeros/index.html']) { if (!/consultados em \d{2}\/\d{2}\/\d{4} às \d{2}:\d{2} \(hora de Lisboa\)/.test(ler(f))) falhas.push(`${f}: falta a hora da consulta (dd/mm/aaaa às HH:MM, hora de Lisboa) no rodapé`); }
 if (/Versão [0-9.]+ · \d{4}-\d{2}-\d{2}/.test(ler('fontes-e-reutilizacao-de-dados/index.html'))) falhas.push('fontes: data em formato ISO na página');
 if (falhas.length) { console.error('check-dist FALHOU:\n- ' + falhas.join('\n- ')); process.exit(1); }
 console.log('check-dist ok');

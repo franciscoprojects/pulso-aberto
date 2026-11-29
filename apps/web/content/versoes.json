@@ -20,6 +20,11 @@
    "versao": "0.4",
    "data": "2026-11-29",
    "resumo": "Redesenho da página inicial: frases sobre os objetivos que rodam, separadores «Explorar propostas» e «O que vem a seguir», filtros de estado em botões, paginação (10, 20 ou 30 por página) com filtros guardados no endereço. Estados das propostas sem cores de bom/mau, cabeçalho e rodapé reorganizados, controlos mais fáceis de tocar e com mais contraste. Versão e data do rodapé e dos textos passam a sair de um registo único, com verificação automática."
+  },
+  {
+   "versao": "0.5",
+   "data": "2026-11-29",
+   "resumo": "Hora da consulta à Assembleia (ao minuto, hora de Lisboa) junto da data dos dados; ligação ao Instagram (símbolo) no cabeçalho de todas as páginas."
   }
  ],
  "textos": {

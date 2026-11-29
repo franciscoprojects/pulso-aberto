@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, cpSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { carregar, ultima, fmtData } from './lib-versoes.mjs';
+import { consulta } from '../src/lib/etiquetas.js';
 
 const ORIGEM = process.env.TEXTOS_DIR ?? 'content/textos-fase-a';
 const DESTINO = 'src/textos';
@@ -13,7 +14,7 @@ const meta = JSON.parse(readFileSync('src/data/meta.json', 'utf8'));
 const vars = {
   EMAIL_CONTACTO: cfg.EMAIL_CONTACTO || '[email de contacto por definir]',
   EMAIL_PRIVACIDADE: cfg.EMAIL_PRIVACIDADE || '[email de privacidade por definir]',
-  VERSAO: siteAtual.versao, DATA_VERSAO: siteAtual.data, DATA_CONSULTA_AR: fmtData(meta.consultado_em),
+  VERSAO: siteAtual.versao, DATA_VERSAO: siteAtual.data, DATA_CONSULTA_AR: consulta(meta).texto,
 };
 const LIGACOES = { 'Fontes e reutilização de dados': '/fontes-e-reutilizacao-de-dados/', 'Metodologia dos dados': '/metodologia/', 'Enquadramento legal': '/enquadramento-legal/', 'Política de privacidade': '/privacidade/', 'Neutralidade e financiamento': '/neutralidade-e-financiamento/', 'O que vai mudar': '/o-que-vai-mudar/' };
 const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

@@ -38,7 +38,7 @@ test('entrada nova + atualizar torna a verificação coerente; entrada sem alter
   assert.ok(verificar(d).some((x) => /lock ainda está/.test(x)));
   assert.deepEqual(atualizar(d), []);
   assert.deepEqual(verificar(d), []);
-  v.site.push({ versao: '0.5', data: '2026-12-01', resumo: 'Entrada sem qualquer alteração.' });
+  v.site.push({ versao: '99.0', data: '2026-12-01', resumo: 'Entrada sem qualquer alteração.' });
   writeFileSync(vf, JSON.stringify(v));
   assert.ok(verificar(d).some((x) => /sem qualquer alteração/.test(x) || /lock ainda está/.test(x)));
 });

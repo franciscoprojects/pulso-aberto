@@ -18,3 +18,11 @@ const AUTOR = { GOVERNO: 'Governo', PAR: 'Presidente da Assembleia da República
 export const rotuloProponentes = (p) => (p.autor_tipo === 'GP' ? p.gps.join(', ') : (p.autor_outro ?? AUTOR[p.autor_tipo] ?? p.autor_tipo));
 export const fmtData = (s) => (s ? s.split('-').reverse().join('/') : '');
 export const FORMATO = { pdf: 'PDF', docx: 'Word', doc: 'Word' };
+// Data e hora (ao minuto) da consulta à Assembleia, em hora de Lisboa. Sem instante guardado, só a data.
+export function consulta(meta) {
+  const iso = meta.descarregado_em ?? meta.gerado_em;
+  if (!iso) return { data: fmtData(meta.consultado_em), hora: null, texto: fmtData(meta.consultado_em) };
+  const p = Object.fromEntries(new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  const data = `${p.day}/${p.month}/${p.year}`, hora = `${p.hour}:${p.minute}`;
+  return { data, hora, texto: `${data} às ${hora} (hora de Lisboa)` };
+}
