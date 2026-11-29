@@ -13,6 +13,7 @@ const mx = (arr) => Math.max(1, ...arr);
 // rampas fixas (limites, em %)
 const LIM_CONC = [20, 40, 60, 80]; const LIM_HEAT = [5, 10, 15, 20];
 const rotuloMarco = { ate_1a_votacao: '1.ª votação', ate_votacao_final_global: 'Votação final global', ate_publicacao: 'Publicação' };
+const pctC = (p, c) => (100 * (p.por_comissao[c.id] ?? 0)) / p.total;
 const largura = (v, m) => `${Math.round((100 * v) / m)}%`;
 const autores = d.autores ?? [];
 const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
@@ -72,7 +73,7 @@ const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
 
     {bloco === 'areas_partido' && (<>
       <ul class="legenda">{['< 5 %', '5–9 %', '10–14 %', '15–19 %', '≥ 20 %'].map((t, i) => <li><span class={`sw r${i}`}></span> {t}</li>)}</ul>
-      <div class="tabela" tabindex="0" role="region" aria-label="Mapa de calor: percentagem das iniciativas de cada grupo por comissão competente"><table class="matriz"><thead><tr><th scope="col">Grupo</th><th scope="col">Iniciativas</th>{d.colunas.map((c) => <th scope="col" class="vert"><span>{c.nome.length > 34 ? `${c.nome.slice(0, 32)}…` : c.nome}</span></th>)}</tr></thead><tbody>{d.partidos.map((p) => <tr><th scope="row">{p.partido}</th><td>{pt(p.total)}{p.total < 30 ? '*' : ''}</td>{d.colunas.map((c) => { const n = p.por_comissao[c.id] ?? 0; const v = (100 * n) / p.total; return <td class={`r${passo(v, LIM_HEAT)}`} title={`${c.nome}: ${n} de ${p.total}`}>{pt(v, 0)}</td>; })}</tr>)}</tbody></table></div>
+      <div class="tabela" tabindex="0" role="region" aria-label="Mapa de calor: percentagem das iniciativas de cada grupo por comissão competente"><table class="matriz"><thead><tr><th scope="col">Grupo</th><th scope="col">Iniciativas</th>{d.colunas.map((c) => <th scope="col" class="vert"><span>{c.nome.length > 34 ? `${c.nome.slice(0, 32)}…` : c.nome}</span></th>)}</tr></thead><tbody>{d.partidos.map((p) => <tr><th scope="row">{p.partido}</th><td>{pt(p.total)}{p.total < 30 ? '*' : ''}</td>{d.colunas.map((c) => <td class={`r${passo(pctC(p, c), LIM_HEAT)}`} title={`${c.nome}: ${p.por_comissao[c.id] ?? 0} de ${p.total}`}>{pt(pctC(p, c), 0)}</td>)}</tr>)}</tbody></table></div>
       <p class="mut pequeno">Cada célula é a percentagem das iniciativas do grupo (a coluna "Iniciativas" é o total do grupo) que têm essa comissão como competente; co-autorias contam para cada grupo. Passe o cursor sobre a célula para ver o nome completo e os números.</p></>)}
 
     {bloco === 'tempos' && (<>
