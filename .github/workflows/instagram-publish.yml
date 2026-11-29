@@ -1,0 +1,21 @@
+name: instagram-publish
+# Publica um pacote aprovado (assets/posts/<pacote>) como carrossel. Só por disparo manual; nada sai sem aprovação prévia do responsável.
+on:
+  workflow_dispatch:
+    inputs:
+      pacote:
+        description: "Pasta do pacote, ex.: assets/posts/2026-11-29-apresentacao"
+        required: true
+permissions:
+  contents: read
+concurrency: instagram-publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar carrossel
+        run: python3 .github/scripts/publish_carousel.py "${{ inputs.pacote }}"
