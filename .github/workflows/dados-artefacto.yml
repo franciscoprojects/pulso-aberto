@@ -1,5 +1,5 @@
 name: dados-artefacto
-on: { workflow_dispatch: {} }
+on: { push: { branches: [wip-estatisticas], paths: [".github/workflows/dados-artefacto.yml", "jobs/ingest/**"] } }
 permissions: { contents: read }
 jobs:
   d:
