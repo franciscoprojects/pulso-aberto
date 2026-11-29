@@ -57,3 +57,20 @@ test('circuit breaker', () => {
   assert.equal(validarAntesDePublicar({ n: 1000, maxDataFase: '2026-11-01', semChave: 0 }, ant).length, 1);
   assert.ok(validarAntesDePublicar({ n: 0, maxDataFase: null, semChave: 0 }, null).length > 0);
 });
+
+test('comissão competente e fase atual', () => {
+  const r = normalizarIniciativa(bruto({ IniEventos: [
+    { EvtId: 'e1', Fase: 'Entrada', DataFase: '2026-01-02' },
+    { EvtId: 'e2', Fase: 'Baixa comissão', DataFase: '2026-01-05', Comissao: [
+      { IdComissao: '1', Nome: 'Comissão A ', Competente: 'N' }, { IdComissao: '2', Nome: 'Comissão B ', Competente: 'S' }] },
+  ] }), ctx);
+  assert.equal(r.ini.comissao_id, '2');
+  assert.equal(r.comissao.nome, 'Comissão B');
+  assert.equal(r.ini.fase_atual, 'Baixa comissão');
+});
+
+test('comissão como string JSON (JSON dentro de JSON) e ausente', () => {
+  const com = JSON.stringify([{ IdComissao: '7', Nome: 'X', Competente: 'S' }]);
+  assert.equal(normalizarIniciativa(bruto({ IniEventos: [{ EvtId: 'a', Fase: 'Baixa', DataFase: '2026-01-01', Comissao: com }] }), ctx).ini.comissao_id, '7');
+  assert.equal(normalizarIniciativa(bruto(), ctx).ini.comissao_id, null);
+});

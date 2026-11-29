@@ -17,4 +17,4 @@ jobs:
       - run: npm test
       - name: Validar migrações SQL
         run: |
-          for d in ref votos; do sqlite3 :memory: < migrations/$d/0001_init.sql && echo "migração $d ok"; done
+          for d in ref votos; do cat migrations/$d/*.sql | sqlite3 :memory: && echo "migrações $d ok"; done

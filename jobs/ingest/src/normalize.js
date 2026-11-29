@@ -67,6 +67,15 @@ export function normalizarIniciativa(raw, { partidos, representados, publicarTip
     }
   }
 
+  // Comissão competente (AR): último evento com `Comissao`; preferir Competente='S'.
+  let comissao = null;
+  for (const e0 of ARRAY(raw.IniEventos)) {
+    const lista = ARRAY(jsonDuplo(e0.Comissao));
+    if (!lista.length) continue;
+    const c = lista.find((x) => x?.Competente === 'S') ?? lista[0];
+    if (c?.IdComissao) comissao = { id: String(c.IdComissao), nome: String(c.Nome ?? '').trim() };
+  }
+
   const ini = {
     ini_id: String(raw.IniId), leg: raw.IniLeg ?? '', numero: raw.IniNr ?? null,
     tipo_cod: raw.IniTipo ?? '', tipo_desc: raw.IniDescTipo ?? '',
@@ -79,6 +88,8 @@ export function normalizarIniciativa(raw, { partidos, representados, publicarTip
     marco: estado.marco, decisao: estado.decisao, decisao_data: estado.decisao_data,
     votacao_decisiva_id: estado.votacao_decisiva_id,
     publicada_no_site: publicarTipo(raw.IniDescTipo ?? '') ? 1 : 0,
+    fase_atual: eventos.length ? eventos[eventos.length - 1].fase : null,
+    comissao_id: comissao?.id ?? null,
     atualizada_em: agora,
   };
   const conteudo = JSON.stringify([ini, autores, eventos.map((e) => [e.evt_id, e.fase, e.data]), votacoes.map((v) => [v.vot_id, v.resultado, v.detalhe_raw])]);
@@ -87,6 +98,6 @@ export function normalizarIniciativa(raw, { partidos, representados, publicarTip
   return {
     ini, autores,
     fases: eventos.map(({ evt_id, fase, codigo_fase, data, ordem }) => ({ ini_id: ini.ini_id, evt_id, fase, codigo_fase, data, ordem })),
-    votacoes, votacoes_partido, regra: estado.regra,
+    votacoes, votacoes_partido, regra: estado.regra, comissao,
   };
 }
