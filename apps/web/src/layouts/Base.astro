@@ -92,7 +92,7 @@ const links = [['/partidos-em-numeros/', 'Os partidos em números'], ['/sobre/',
   <main id="conteudo"><div class="wrap">{trilho && <nav class="migalhas" aria-label="Localização"><ol>{trilho.map(([t, h], i) => <li>{h && i < trilho.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>}<slot /></div></main>
   <footer class="site"><div class="wrap">
     <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">{versao.VERSAO} ({fmtData(versao.DATA_VERSAO)})</a></p>
-    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+    <ul>{links.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a class="ext-instagram" href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me">Instagram @pulsoaberto.pt<span class="visually-hidden"> (abre noutro separador)</span></a></li></ul>
     <p class="mut">Dados: Assembleia da República (dados abertos), consultados em {fmtData(meta.consultado_em)}. Sem ligação oficial à Assembleia da República nem a partidos. O registo oficial prevalece.</p>
   </div></footer>
   <script is:inline>
