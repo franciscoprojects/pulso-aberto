@@ -38,12 +38,14 @@ for (const i of amostra) {
   if (lei) { res.alvo.leis++; if (obj) res.alvo.leis_objeto++; } else if (res_) { res.alvo.resolucoes++; if (resolve) res.alvo.resolucoes_resolve++; } else res.alvo.outros++;
   if (lei && obj && (res.ex_obj ??= []).length < 3) res.ex_obj.push(`[${i.IniDescTipo} ${i.IniNr}] ${obj[1].replace(/\s+/g, ' ').slice(0, 260)}`);
   if (res_ && resolve && (res.ex_res ??= []).length < 3) res.ex_res.push(`[${i.IniDescTipo} ${i.IniNr}] ${resolve[1].replace(/\s+/g, ' ').slice(0, 260)}`);
+  if (res_ && (res.dbg ??= []).length < 8) { const k = t.search(/resolve|recomend/i); res.dbg.push(`[${i.IniDescTipo} ${i.IniNr}] k=${k} ${k >= 0 ? t.slice(Math.max(0, k - 120), k + 330).replace(/\s+/g, ' ') : t.slice(0, 200).replace(/\s+/g, ' ')}`); }
   const ex = /exposi[çc][ãa]o\s+de\s+motivos/i.test(t), pre = /pre[âa]mbulo/i.test(t); if (ex) res.com_exposicao++; if (pre) res.com_preambulo++;
   if (exemplos.length < 4 && ex) { const k = t.search(/exposi[çc][ãa]o\s+de\s+motivos/i); exemplos.push(`[${i.IniDescTipo} ${i.IniNr}] ${t.slice(k, k + 500).replace(/\s+/g, ' ')}`); }
 }
 const c = res.comprimentos.sort((a, b) => a - b);
-console.log('AMOSTRA', amostra.length, JSON.stringify({ ...res, ex_obj: undefined, ex_res: undefined, comprimentos: undefined, mediana_chars: c[Math.floor(c.length / 2)] ?? null, p10: c[Math.floor(c.length * 0.1)] ?? null }));
+console.log('AMOSTRA', amostra.length, JSON.stringify({ ...res, dbg: undefined, ex_obj: undefined, ex_res: undefined, comprimentos: undefined, mediana_chars: c[Math.floor(c.length / 2)] ?? null, p10: c[Math.floor(c.length * 0.1)] ?? null }));
 for (const x of exemplos) console.log('EXEMPLO', x);
 for (const x of res.ex_obj ?? []) console.log('OBJETO', x);
+for (const x of res.dbg ?? []) console.log('DBG', x);
 for (const x of res.ex_res ?? []) console.log('RESOLVE', x);
 rmSync(tmp, { recursive: true, force: true });
