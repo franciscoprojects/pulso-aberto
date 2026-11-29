@@ -191,15 +191,15 @@ export function debates(itens) {
 }
 
 export const BLOCOS = {
-  autoria: { fn: autoria, titulo: 'Quem apresenta iniciativas', comparativo: false },
-  ritmo: { fn: ritmo, titulo: 'Ritmo ao longo do tempo', comparativo: false },
-  decisao: { fn: decisao, titulo: 'O que acontece às iniciativas', comparativo: true },
-  funil: { fn: funil, titulo: 'Do projeto à publicação', comparativo: true },
-  posicoes: { fn: posicoes, titulo: 'Como votam os partidos', comparativo: true },
-  concordancia: { fn: concordancia, titulo: 'Que partidos votam de forma semelhante', comparativo: true },
-  apoio: { fn: apoio, titulo: 'Quem apoia as iniciativas de quem', comparativo: true },
-  areas: { fn: areas, titulo: 'Áreas das iniciativas', comparativo: false },
-  areas_partido: { fn: areasPartido, titulo: 'Áreas de cada partido', comparativo: true },
-  tempos: { fn: tempos, titulo: 'Quanto tempo demora', comparativo: false },
-  debates: { fn: debates, titulo: 'Participação nos debates', comparativo: true },
+  autoria: { base: 'entrada', fn: autoria, titulo: 'Quem apresenta iniciativas', comparativo: false },
+  ritmo: { base: 'entrada', fn: ritmo, titulo: 'Ritmo ao longo do tempo', comparativo: false },
+  decisao: { base: 'entrada', fn: decisao, titulo: 'O que acontece às iniciativas', comparativo: true },
+  funil: { base: 'entrada', fn: funil, titulo: 'Do projeto à publicação', comparativo: true },
+  posicoes: { base: 'votacao', fn: posicoes, titulo: 'Como votam os partidos', comparativo: true },
+  concordancia: { base: 'votacao', fn: concordancia, titulo: 'Que partidos votam de forma semelhante', comparativo: true },
+  apoio: { base: 'votacao', fn: apoio, titulo: 'Quem apoia as iniciativas de quem', comparativo: true },
+  areas: { base: 'entrada', fn: areas, titulo: 'Áreas das iniciativas', comparativo: false },
+  areas_partido: { base: 'entrada', fn: areasPartido, titulo: 'Áreas de cada partido', comparativo: true },
+  tempos: { base: 'entrada', fn: tempos, titulo: 'Quanto tempo demora', comparativo: false },
+  debates: { base: null, fn: debates, titulo: 'Participação nos debates', comparativo: true },
 };

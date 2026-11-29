@@ -1,13 +1,14 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { estatisticas, ids, contexto, LUGARES, pt, passo } from '../../lib/estatisticas.js';
-import { BLOCOS_TEXTO, CONTEXTO, NAO_MEDE, COM_CONTEXTO, VERSAO_TEXTOS, nomeAutor } from '../../lib/estatisticas-textos.js';
-import { fmtData } from '../../lib/etiquetas.js';
-export function getStaticPaths() {
-  return ids.filter((i) => BLOCOS_TEXTO[i]).map((id) => ({ params: { bloco: id } }));
-}
-const { bloco } = Astro.params;
-const e = estatisticas[bloco]; const T = BLOCOS_TEXTO[bloco]; const d = e.dados;
+import Base from '../layouts/Base.astro';
+import { estatisticas, porPeriodo, periodosDoBloco, ficheiro, contexto, LUGARES, pt, passo } from '../lib/estatisticas.js';
+import { BLOCOS_TEXTO, CONTEXTO, NAO_MEDE, COM_CONTEXTO, VERSAO_TEXTOS, nomeAutor } from '../lib/estatisticas-textos.js';
+import { fmtData } from '../lib/etiquetas.js';
+const { bloco, periodo = 'legislatura' } = Astro.props;
+const e = periodo === 'legislatura' ? estatisticas[bloco] : porPeriodo[bloco][periodo]; const T = BLOCOS_TEXTO[bloco]; const d = e.dados ?? {};
+const opcoes = periodosDoBloco(bloco); const per = e.periodo ?? { id: 'legislatura', rotulo: 'Toda a legislatura', de: null, ate: null };
+const baseTxt = { entrada: 'iniciativas entradas no período (com o estado que têm hoje)', votacao: 'votações realizadas no período' }[per.base] ?? null;
+const arq = ficheiro(bloco, periodo);
+const caminho = (p) => `/partidos-em-numeros/${bloco}/${p === 'legislatura' ? '' : `${p}/`}`;
 const ORDEM = e.ordem ?? [];
 const mx = (arr) => Math.max(1, ...arr);
 // rampas fixas (limites, em %)
@@ -18,10 +19,13 @@ const largura = (v, m) => `${Math.round((100 * v) / m)}%`;
 const autores = d.autores ?? [];
 const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
 ---
-<Base migalhas={[['Início', '/'], ['Os partidos em números', '/partidos-em-numeros/'], [e.titulo]]} titulo={`${e.titulo} · Os partidos em números`} descricao={T.como_ler}>
+<Base migalhas={[['Início', '/'], ['Os partidos em números', '/partidos-em-numeros/'], [e.titulo]]} titulo={`${e.titulo}${periodo === 'legislatura' ? '' : ` (${per.rotulo})`} · Os partidos em números`} descricao={T.como_ler}>
   <article class="est">
     <h1>{e.titulo}</h1>
-    {e.oculto ? <p class="card aviso-bloco"><strong>Páginas comparativas ocultas durante o período eleitoral.</strong>{e.ate ? ` Voltam a ${fmtData(e.ate)}.` : ''}</p> : <>
+    {opcoes.length > 1 && !e.oculto && <nav class="periodos" aria-label="Período"><span class="mut">Período:</span> {opcoes.map((o) => o.id === periodo ? <strong aria-current="true">{o.rotulo}</strong> : <a href={caminho(o.id)}>{o.rotulo}</a>)}</nav>}
+    {!e.oculto && per.de && <p class="mut pequeno">De {fmtData(per.de)} a {fmtData(per.ate)}{baseTxt ? `: ${baseTxt}` : ''}. {e.vazio ? '' : `Total de partida: ${pt(Object.values(e.n)[0])}.`}</p>}
+    {e.vazio && <p class="card aviso-bloco"><strong>Sem dados neste período.</strong> Escolha outro período ou veja <a href={caminho('legislatura')}>toda a legislatura</a>.</p>}
+    {e.oculto ? <p class="card aviso-bloco"><strong>Páginas comparativas ocultas durante o período eleitoral.</strong>{e.ate ? ` Voltam a ${fmtData(e.ate)}.` : ''}</p> : e.vazio ? null : <>
     <p class="como-ler">{T.como_ler}</p>
     {COM_CONTEXTO.has(bloco) && <p class="mut pequeno">{CONTEXTO}{contexto.contexto_governo ? ` Partidos que integram o Governo: ${contexto.contexto_governo.partidos.join(', ')} (fonte: ${contexto.contexto_governo.fonte_url}, consultado em ${fmtData(contexto.contexto_governo.consultado_em)}).` : ''}</p>}
 
@@ -90,11 +94,12 @@ const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
 
     <details class="como"><summary>Como é calculado</summary><p>{T.definicao}</p><p class="pequeno mut">Cálculo aberto no <a href="https://github.com/pulsoaberto/pulso-aberto/tree/main/jobs/ingest/src/estatisticas" rel="noopener">repositório</a>; fórmulas e limites em <a href="/metodologia-estatisticas/">Como lemos os dados</a>.</p></details>
     <aside class="card aviso-bloco nao-mede"><h2>O que isto não mede</h2><p>{NAO_MEDE}</p><p>{T.nao_mede}</p></aside>
-    <p class="mut pequeno rodape-est">Fonte: Assembleia da República, dados abertos. Dados até {fmtData(e.dados_ate)}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. <a href="mailto:contacto@pulsoaberto.pt?subject=Erro%20em%20%22{encodeURIComponent(e.titulo)}%22">Reportar erro</a>. Descarregar dados: <a href={`/dados/estatisticas/${bloco}.csv`}>CSV</a>, <a href={`/dados/estatisticas/${bloco}.json`}>JSON</a>. Texto v{VERSAO_TEXTOS}.</p>
+    <p class="mut pequeno rodape-est">Fonte: Assembleia da República, dados abertos. Dados até {fmtData(e.dados_ate)}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. <a href="mailto:contacto@pulsoaberto.pt?subject=Erro%20em%20%22{encodeURIComponent(e.titulo)}%22">Reportar erro</a>. Descarregar dados: <a href={`/dados/estatisticas/${arq}.csv`}>CSV</a>, <a href={`/dados/estatisticas/${arq}.json`}>JSON</a>. Texto v{VERSAO_TEXTOS}.</p>
     </>}
   </article>
 </Base>
 <style is:global>
+  .est .periodos { display:flex; flex-wrap:wrap; gap:.3rem .9rem; align-items:baseline; margin:.4rem 0; } .est .periodos strong { border-bottom:2px solid var(--pri); }
   .est .como-ler { font-size:1.05rem; max-width:42rem; }
   .est h2 { font-size:1.1rem; } .est .nao-mede h2 { margin-top:0; }
   .est .tabela table { width:100%; } .est th[scope=row] { font-weight:600; white-space:nowrap; }

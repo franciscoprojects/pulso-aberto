@@ -1,6 +1,6 @@
 // Copia os textos legais para src/textos, remove "Nota interna", substitui variáveis e valida.
 // Em produção (publico=true) falha se restar uma variável por preencher.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, cpSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ORIGEM = process.env.TEXTOS_DIR ?? 'content/textos-fase-a';
@@ -40,7 +40,7 @@ writeFileSync('public/robots.txt', cfg.publico ? `User-agent: *\nAllow: /\nSitem
 copyFileSync('src/data/indice.json', 'public/indice.json');
 if (existsSync('src/data/estatisticas')) {
   mkdirSync('public/dados/estatisticas', { recursive: true });
-  for (const f of readdirSync('src/data/estatisticas').filter((x) => !x.startsWith('_'))) copyFileSync(join('src/data/estatisticas', f), join('public/dados/estatisticas', f));
+  cpSync('src/data/estatisticas', 'public/dados/estatisticas', { recursive: true, filter: (o) => !/(^|[\\/])_[^\\/]*$/.test(o) });
 }
 writeFileSync('src/data/versao.json', JSON.stringify({ ...vars, publico: !!cfg.publico }));
 console.log('textos preparados:', readdirSync(DESTINO).length, 'publico=', !!cfg.publico);

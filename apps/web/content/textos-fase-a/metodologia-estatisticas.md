@@ -1,5 +1,4 @@
 # Os partidos em números: como lemos os dados
-*(Texto-base para a metodologia da secção de estatísticas; ajustar o título final à decisão do Francisco.)*
 
 ## O que mostramos
 Contagens e percentagens de **atos públicos registados nos dados abertos da Assembleia da República**: iniciativas apresentadas, votações, posições de voto de cada grupo parlamentar e a comissão competente de cada iniciativa. Cada número mostra o total em que se baseia (n), a fórmula e a data dos dados. Os dados e os cálculos podem ser descarregados.
