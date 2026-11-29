@@ -10,7 +10,7 @@ const padroes = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'chave privada'],
 ];
 const ficheiros = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean)
-  .filter((f) => !/\.(jpg|png|lock)$|package-lock\.json$|check-secrets\.mjs$/.test(f));
+  .filter((f) => !/\.(jpg|jpeg|png|gif|webp|ico|otf|ttf|woff2?|lock)$|package-lock\.json$|check-secrets\.mjs$/.test(f));
 let falhas = 0;
 for (const f of ficheiros) {
   let txt; try { txt = readFileSync(f, 'utf8'); } catch { continue; }
