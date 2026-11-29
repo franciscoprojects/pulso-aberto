@@ -1,0 +1,8 @@
+{
+  "name": "@pulso/instagram",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "dependencies": { "@pulso/shared": "*", "playwright": "1.63.0" }
+}

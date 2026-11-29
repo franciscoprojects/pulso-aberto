@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { planear, elegivelIndividual, semCartaoEstado, segundaDe } from '../src/selecao.mjs';
+
+const cfg = { modo_eleitoral: false, max_por_dia: 1, max_leis_por_semana: 4, janela_individual_dias: 14 };
+const lei = (id, data, extra = {}) => ({ id: String(id), tipo: 'Projeto de Lei', numero: String(id), titulo: 'T' + id, decisao: 'rejeitada', decisao_data: data, fase_atual: 'Arquivo', votacao: { fase: 'Votação na generalidade', data, resultado: 'Rejeitado', parse_estado: 'ok', partidos: [] }, ...extra });
+
+test('elegível: rejeitada ou final global aprovada; não a generalidade aprovada nem resoluções', () => {
+  assert.equal(elegivelIndividual(lei(1, '2026-11-10')), true);
+  assert.equal(elegivelIndividual(lei(2, '2026-11-10', { decisao: 'aprovada', votacao: { fase: 'Votação final global', data: '2026-11-10', resultado: 'Aprovado', parse_estado: 'ok' } })), true);
+  assert.equal(elegivelIndividual(lei(3, '2026-11-10', { decisao: null, votacao: { fase: 'Votação na generalidade', data: '2026-11-10', resultado: 'Aprovado', parse_estado: 'ok' } })), false);
+  assert.equal(elegivelIndividual(lei(4, '2026-11-10', { tipo: 'Projeto de Resolução' })), false);
+  assert.equal(elegivelIndividual(lei(5, '2026-11-10', { votacao: { ...lei(5, 'x').votacao, parse_estado: 'incerto' } })), false);
+});
+
+test('ordem cronológica e janela de 14 dias', () => {
+  const itens = [lei(1, '2026-11-10'), lei(2, '2026-11-05'), lei(3, '2026-10-01')];
+  const p = planear({ itens, hoje: '2026-11-11', postsIG: [], config: cfg }); // quarta
+  assert.equal(p.acao, 'individual'); assert.equal(p.item.id, '2'); // 3 está fora da janela
+});
+
+test('1 por dia, limite semanal e não repete', () => {
+  const itens = [lei(1, '2026-11-10'), lei(2, '2026-11-10')];
+  const hoje = '2026-11-12';
+  assert.equal(planear({ itens, hoje, postsIG: [{ timestamp: '2026-11-12T08:00:00Z', caption: 'x' }], config: cfg }).acao, 'nada');
+  const quatro = [9, 8, 7, 6].map((d) => ({ timestamp: `2026-11-0${d === 9 ? 9 : 9}T10:00:00Z`, caption: 'a. Resultado da x' }));
+  assert.equal(planear({ itens, hoje, postsIG: quatro, config: cfg }).acao, 'nada');
+  const feito = [{ timestamp: '2026-11-11T10:00:00Z', caption: 'Projeto de Lei n.º 1/XVII. Resultado da votação' }];
+  assert.equal(planear({ itens, hoje, postsIG: feito, config: cfg }).item.id, '2');
+});
+
+test('sexta: resumo semanal, só uma vez e só com decisões', () => {
+  const itens = [lei(1, '2026-11-10')];
+  const sexta = '2026-11-13';
+  assert.equal(segundaDe(sexta), '2026-11-09');
+  assert.equal(planear({ itens, hoje: sexta, postsIG: [], config: cfg }).acao, 'resumo');
+  assert.equal(planear({ itens, hoje: sexta, postsIG: [{ timestamp: '2026-11-12T10:00:00Z', caption: 'Resumo da semana' }], config: cfg }).acao, 'individual');
+  assert.equal(planear({ itens: [], hoje: sexta, postsIG: [], config: cfg }).acao, 'nada');
+});
+
+test('fim de semana, modo eleitoral e veto', () => {
+  assert.equal(planear({ itens: [lei(1, '2026-11-10')], hoje: '2026-11-14', postsIG: [], config: cfg }).acao, 'nada');
+  assert.equal(planear({ itens: [lei(1, '2026-11-10')], hoje: '2026-11-11', postsIG: [], config: { ...cfg, modo_eleitoral: true } }).acao, 'nada');
+  assert.equal(semCartaoEstado(lei(315160, '2026-11-10')), true);
+  assert.equal(semCartaoEstado(lei(7, '2026-11-10', { fase_atual: 'Reapreciação após veto' })), true);
+});

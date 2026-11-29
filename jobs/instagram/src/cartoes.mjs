@@ -1,0 +1,182 @@
+// Geração dos cartões (1080x1350 JPEG), legenda e alt text. Layout aprovado em 2026-11-29 (3 cartões por proposta).
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { ORDEM_PARTIDOS, ordenarPartidos } from '@pulso/shared';
+import { rotuloIni, semCartaoEstado } from './selecao.mjs';
+
+const AQUI = path.dirname(fileURLToPath(import.meta.url));
+const RAIZ = path.join(AQUI, '..');
+const W = 1080, H = 1350, HANDLE = '@pulsoaberto.pt', CONTACTO = 'pulsoaberto@proton.me';
+export const LINK_NA_BIO = false;
+const COMP = JSON.parse(readFileSync(path.join(RAIZ, 'dados', 'composicao-ar-xvii.json'), 'utf8'));
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+export const dataPt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m - 1]} de ${y}`; };
+const diaMes = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m - 1]}`; };
+const POS = { favor: ['A favor', 'pf'], abstencao: ['Abstenção', 'pa'], contra: ['Contra', 'pc'] };
+const COR = { favor: '#0e5e6b', abstencao: '#6b7280', contra: '#c0561a', nd: '#d9d5c8' };
+const MARCOS = { entrada: 'Entrada', debate: 'Em debate', em_comissao: 'Em comissão', votada_generalidade: 'Votada na generalidade', votada_final: 'Votada na final global', encerrada: 'Encerrada', publicada: 'Publicada' };
+
+const fonte = (ficheiro, peso) => `@font-face{font-family:"Inter";font-weight:${peso};src:url(data:font/otf;base64,${readFileSync(path.join(RAIZ, 'assets', 'fonts', ficheiro)).toString('base64')})}`;
+const FONTES = [fonte('Inter-Medium.otf', 500), fonte('Inter-Bold.otf', 700), fonte('Inter-ExtraBold.otf', 800)].join('');
+const simbolo = (px) => readFileSync(path.join(RAIZ, 'assets', 'simbolo-pulso-aberto.svg'), 'utf8').replace(/ width="120" height="120"/, ` width="${px}" height="${px}"`);
+const institucional = () => readFileSync(path.join(RAIZ, 'assets', 'rodape-institucional-compacto.svg'), 'utf8').replace(/ width="438" height="80"/, ' width="360" height="66"');
+
+const CSS = `${FONTES}
+:root{--bg:#f7f5ef;--ink:#111827;--mute:#5b6370;--line:#dcd8cc;--card:#fff;--t:#0e7c86;--a:#c4601a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:${W}px;height:${H}px;background:var(--bg);color:var(--ink);font-family:"Inter",sans-serif;font-weight:500;position:relative;overflow:hidden}
+.pad{position:absolute;inset:0;padding:110px 84px 170px;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t);margin-bottom:28px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:120px;border-top:2px solid var(--line);padding:0 84px;display:flex;align-items:center;justify-content:space-between;font-size:25px;color:var(--mute)}
+.foot .h{display:flex;align-items:center;gap:14px;font-weight:800;color:var(--ink)}
+.dots{display:flex;gap:10px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--t)}
+.res{display:inline-block;font-size:34px;font-weight:800;color:#fff;padding:14px 30px;border-radius:999px;margin-bottom:34px}
+.tt{font-size:60px;line-height:1.12;font-weight:800;letter-spacing:-.01em}
+.meta{font-size:30px;color:var(--mute);margin-top:30px;line-height:1.35}
+.pill{font-size:30px;font-weight:800;padding:8px 22px;border-radius:999px;color:#fff;white-space:nowrap}
+.pf{background:#0e5e6b}.pa{background:#6b7280}.pc{background:#c0561a}.pd{background:#d9d5c8;color:#111827!important}
+.hp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.hp div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hp b{font-size:28px;font-weight:800}.hp .pill{font-size:20px;padding:6px 12px}.hp small{font-size:18px;color:var(--mute)}
+.src{font-size:21px;color:var(--mute);margin-top:28px;line-height:1.35}
+.kv{margin-top:34px;display:flex;flex-direction:column;gap:20px}
+.kv div{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 30px}
+.kv b{display:block;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:var(--t);margin-bottom:6px;font-weight:700}
+.kv span{font-size:34px;line-height:1.25}
+.big{font-size:150px;font-weight:800;color:var(--t);line-height:1}
+.lista{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.li{display:flex;gap:20px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 24px}
+.li small{display:block;font-size:22px;color:var(--mute);font-weight:700}
+.li span.t{font-size:27px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .pill{font-size:24px;padding:6px 18px}
+`;
+const rodape = (n, total) => `<div class="foot"><div class="h">${simbolo(48)}<span>${HANDLE}</span></div><div class="dots">${Array.from({ length: total }, (_, k) => `<i class="${k + 1 === n ? 'on' : ''}"></i>`).join('')}</div></div>`;
+const pagina = (corpo) => `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${corpo}</body></html>`;
+
+// ---------- hemiciclo ----------
+const detPartido = (p) => {
+  if (!p.dividido) return { cls: POS[p.posicoes[0].posicao][1], t: POS[p.posicoes[0].posicao][0], sub: '' };
+  const resto = p.posicoes.filter((x) => !x.n_deputados);
+  if (resto.length === 1) { const outros = p.posicoes.filter((x) => x.n_deputados).map((x) => `${x.n_deputados} ${POS[x.posicao][0].toLowerCase()}`).join(', '); return { cls: POS[resto[0].posicao][1], t: POS[resto[0].posicao][0], sub: outros }; }
+  return { cls: 'pd', t: 'Dividido', sub: p.posicoes.map((x) => `${x.n_deputados || '?'} ${POS[x.posicao][0].toLowerCase()}`).join(', ') };
+};
+const nomePos = (p) => { const d = detPartido(p); return `${p.partido}: ${d.t.toLowerCase()}${d.sub ? ` (${d.sub})` : ''}`; };
+
+function hemiciclo(partidos) {
+  const cols = [];
+  for (const hp of ORDEM_PARTIDOS) {
+    const n = COMP.lugares[hp]; const p = partidos.find((x) => x.partido === hp);
+    let c = [];
+    if (!p) c = Array(n).fill('nd');
+    else if (!p.dividido) c = Array(n).fill(p.posicoes[0].posicao);
+    else {
+      for (const x of p.posicoes) if (x.n_deputados) c.push(...Array(x.n_deputados).fill(x.posicao));
+      const resto = p.posicoes.filter((x) => !x.n_deputados);
+      while (c.length < n) c.push(resto.length === 1 ? resto[0].posicao : 'nd');
+      c = c.slice(0, n);
+    }
+    cols.push(...c);
+  }
+  const total = cols.length; const cx = 456, cy = 462, linhas = 8, r0 = 190, r1 = 440; const seats = [];
+  const raios = Array.from({ length: linhas }, (_, i) => r0 + (r1 - r0) * i / (linhas - 1));
+  const soma = raios.reduce((a, b) => a + b, 0); let resto = total;
+  raios.forEach((r, i) => { const n = i === linhas - 1 ? resto : Math.round(total * r / soma); resto -= n; for (let k = 0; k < n; k++) seats.push({ th: Math.PI - Math.PI * (k + 0.5) / n, r }); });
+  seats.sort((a, b) => b.th - a.th || a.r - b.r);
+  const pontos = seats.map((s, i) => `<circle cx="${(cx + s.r * Math.cos(s.th)).toFixed(1)}" cy="${(cy - s.r * Math.sin(s.th)).toFixed(1)}" r="13" fill="${COR[cols[i]]}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="912" height="490" viewBox="0 0 912 490">${pontos}</svg>`;
+}
+
+const autoria = (i) => i.autor_tipo === 'GOVERNO' ? 'Governo' : (i.autor_tipo === 'GP' && i.gps?.length ? `Grupo parlamentar ${i.gps.join(', ')}` : '');
+
+// ---------- carrossel de uma lei ----------
+export function carrosselLei(i, { consultadoEm }) {
+  const v = i.votacao; const semEstado = semCartaoEstado(i); const N = semEstado ? 2 : 3;
+  for (const p of v.partidos) if (!(p.partido in COMP.lugares)) throw new Error(`partido sem lugares na composição: ${p.partido}`);
+  const partidos = ordenarPartidos(v.partidos, (p) => p.partido);
+  const resultado = String(v.resultado).toLowerCase();
+  const cor = resultado.startsWith('aprov') ? 'var(--t)' : resultado.startsWith('rejeit') ? 'var(--a)' : '#5b6370';
+  const aut = autoria(i);
+  const slides = [
+    `<div class="pad" style="align-items:flex-start"><div class="kicker">${esc(rotuloIni(i))}</div><div class="res" style="background:${cor}">${esc(v.resultado)} · ${esc(v.fase)}</div><div class="tt">${esc(i.titulo)}</div><div class="meta">Votação em ${esc(dataPt(v.data))}, na Assembleia da República.${aut ? `<br>Iniciativa: ${esc(aut)}.` : ''}</div></div>${rodape(1, N)}`,
+    `<div class="pad" style="justify-content:flex-start;padding-top:96px"><div class="kicker">Votação no hemiciclo</div><div style="margin-top:20px">${hemiciclo(partidos)}</div>
+       <div class="hp">${partidos.map((p) => { const d = detPartido(p); return `<div><b>${esc(p.partido)}</b><span class="pill ${d.cls}">${d.t}</span>${d.sub ? `<small>${esc(d.sub)}</small>` : ''}</div>`; }).join('')}</div>
+       <div class="src" style="margin-top:auto">${v.parse_estado === 'inferido_unanime' ? 'Votação unânime (inferida dos dados oficiais). ' : ''}Cada ponto é um lugar (230), colorido pela posição do grupo; ausências não são identificadas. Ordem dos grupos por convenção. Fonte: Assembleia da República.</div></div>${rodape(2, N)}`,
+  ];
+  if (!semEstado) slides.push(`<div class="pad" style="justify-content:flex-start;padding-top:110px"><div class="kicker">Em que ponto está</div><div class="kv">
+       <div><b>Estado</b><span>${esc(MARCOS[i.marco] || i.marco || '')}${i.decisao ? ` · ${esc(i.decisao)}` : ''}</span></div>
+       ${i.fase_atual ? `<div><b>Fase atual</b><span>${esc(i.fase_atual)}${i.data_ultima_fase ? `, ${esc(dataPt(i.data_ultima_fase))}` : ''}</span></div>` : ''}
+       ${i.comissao ? `<div><b>Comissão competente</b><span>${esc(i.comissao.nome)}</span></div>` : ''}</div>
+       <div class="src">Informação da Assembleia da República (dados abertos), obtida a ${esc(dataPt(consultadoEm))}. O Pulso Aberto não tem ligação oficial à Assembleia da República.</div><div style="margin-top:40px">${institucional()}</div></div>${rodape(3, N)}`);
+  const legenda = `${i.titulo}
+
+${rotuloIni(i)}. Resultado da ${v.fase.toLowerCase()}: ${resultado}, na Assembleia da República, em ${dataPt(v.data)}.
+
+Votação no hemiciclo e por partido no cartão 2, pela mesma ordem de sempre (convenção do Pulso Aberto, da esquerda para a direita).${semEstado ? '' : ' Estado e fase atual no cartão 3.'}${LINK_NA_BIO ? '\nMais detalhe da proposta no site: link na bio.' : ''}
+
+Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligação oficial à Assembleia da República. Se vires um erro, escreve-nos: ${CONTACTO}
+
+#assembleiadarepublica #transparencia #politica #portugal
+`;
+  const alt = [
+    `${rotuloIni(i)}. Resultado da ${v.fase.toLowerCase()} de ${dataPt(v.data)}: ${resultado}. Título: ${i.titulo}.${aut ? ` Iniciativa: ${aut}.` : ''}`,
+    `Hemiciclo de 230 lugares, da esquerda para a direita, cada ponto colorido pela posição do grupo parlamentar. Votação por partido, pela ordem do hemiciclo: ${partidos.map(nomePos).join('; ')}.`,
+    `Estado: ${MARCOS[i.marco] || i.marco || ''}${i.decisao ? `, ${i.decisao}` : ''}.${i.fase_atual ? ` Fase atual: ${i.fase_atual}${i.data_ultima_fase ? `, ${dataPt(i.data_ultima_fase)}` : ''}.` : ''}${i.comissao ? ` Comissão competente: ${i.comissao.nome}.` : ''} Fonte: Assembleia da República.`,
+  ].slice(0, N);
+  return { slides, nomes: ['01-estado', '02-hemiciclo', '03-em-que-ponto-esta'].slice(0, N), legenda, alt, slug: `${v.data}-${i.id}`, meta: { tipo: 'lei', ini_id: String(i.id), rotulo: rotuloIni(i), votacao: v.data } };
+}
+
+// ---------- resumo semanal ----------
+const eLei = (i) => ['Proposta de Lei', 'Projeto de Lei'].includes(i.tipo);
+export function carrosselResumo(semana, { consultadoEm }) {
+  const todas = semana.itens; const leis = todas.filter(eLei).sort((a, b) => a.decisao_data.localeCompare(b.decisao_data) || Number(a.numero) - Number(b.numero));
+  const outras = todas.filter((i) => !eLei(i));
+  const cont = (l) => ({ a: l.filter((i) => i.decisao === 'aprovada').length, r: l.filter((i) => i.decisao === 'rejeitada').length });
+  const cT = cont(todas), cL = cont(leis), cO = cont(outras);
+  const [, m1, d1] = semana.inicio.split('-').map(Number); const [, m2, d2] = semana.fim.split('-').map(Number);
+  const periodo = m1 === m2 ? `${d1} a ${d2} de ${MESES[m2 - 1]}` : `${diaMes(semana.inicio)} a ${diaMes(semana.fim)}`;
+  const MAX = 7; const mostradas = leis.slice(0, MAX);
+  const slides = [
+    `<div class="pad" style="align-items:flex-start"><div class="kicker">Resumo da semana · ${esc(periodo)}</div><div class="tt">O que a Assembleia da República decidiu esta semana</div>
+       <div style="margin-top:60px"><span class="big">${todas.length}</span><span style="font-size:40px;color:var(--mute);margin-left:20px">iniciativas decididas</span></div>
+       <div style="display:flex;gap:14px;margin-top:34px"><span class="pill pf" style="font-size:34px">${cT.a} aprovadas</span><span class="pill pc" style="font-size:34px">${cT.r} rejeitadas</span></div></div>${rodape(1, 3)}`,
+    `<div class="pad" style="justify-content:flex-start;padding-top:96px"><div class="kicker">Leis decididas · ${cL.a} aprovadas, ${cL.r} rejeitadas</div>
+       ${leis.length ? `<div class="lista">${mostradas.map((i) => `<div class="li"><div><small>${esc(rotuloIni(i))}</small><span class="t">${esc(i.titulo)}</span></div><span class="pill ${i.decisao === 'aprovada' ? 'pf' : 'pc'}">${i.decisao === 'aprovada' ? 'Aprovada' : 'Rejeitada'}</span></div>`).join('')}</div>` : '<div class="meta">Nesta semana não foram decididas leis.</div>'}
+       ${leis.length > MAX ? `<div class="src">E mais ${leis.length - MAX} no site.</div>` : ''}</div>${rodape(2, 3)}`,
+    `<div class="pad" style="justify-content:flex-start;padding-top:110px"><div class="kicker">Resoluções e outras iniciativas</div><div class="kv">
+       <div><b>Decididas</b><span>${outras.length} (${cO.a} aprovadas, ${cO.r} rejeitadas)</span></div></div>
+       <div class="src">Contagem de iniciativas com decisão registada na semana, com base nos dados abertos da Assembleia da República obtidos a ${esc(dataPt(consultadoEm))}. O Pulso Aberto não tem ligação oficial à Assembleia da República.</div><div style="margin-top:40px">${institucional()}</div></div>${rodape(3, 3)}`,
+  ];
+  const legenda = `Resumo da semana (${periodo}): a Assembleia da República decidiu ${todas.length} iniciativas, ${cT.a} aprovadas e ${cT.r} rejeitadas. Leis: ${cL.a} aprovadas e ${cL.r} rejeitadas. Resoluções e outras: ${cO.a} aprovadas e ${cO.r} rejeitadas.
+
+Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligação oficial à Assembleia da República. Se vires um erro, escreve-nos: ${CONTACTO}
+
+#assembleiadarepublica #transparencia #politica #portugal
+`;
+  const alt = [
+    `Resumo da semana, ${periodo}: a Assembleia da República decidiu ${todas.length} iniciativas, ${cT.a} aprovadas e ${cT.r} rejeitadas.`,
+    leis.length ? `Leis decididas: ${mostradas.map((i) => `${rotuloIni(i)}, ${i.decisao}`).join('; ')}${leis.length > MAX ? `; e mais ${leis.length - MAX} no site` : ''}.` : 'Nesta semana não foram decididas leis.',
+    `Resoluções e outras iniciativas decididas: ${outras.length}, ${cO.a} aprovadas e ${cO.r} rejeitadas. Fonte: Assembleia da República.`,
+  ];
+  return { slides, nomes: ['01-resumo', '02-leis', '03-resolucoes'], legenda, alt, slug: `${semana.fim}-resumo-semanal`, meta: { tipo: 'resumo', semana: [semana.inicio, semana.fim], total: todas.length } };
+}
+
+/** Renderiza para <pasta>/NN-*.jpg + legenda.txt + alt.json + meta.json. */
+export async function escrever(pacote, pasta) {
+  const { chromium } = await import('playwright');
+  mkdirSync(pasta, { recursive: true });
+  const browser = await chromium.launch();
+  try {
+    const page = await (await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 })).newPage();
+    for (let k = 0; k < pacote.slides.length; k++) {
+      await page.setContent(pagina(pacote.slides[k]), { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(pasta, `${pacote.nomes[k]}.jpg`), type: 'jpeg', quality: 93 });
+    }
+  } finally { await browser.close(); }
+  writeFileSync(path.join(pasta, 'legenda.txt'), pacote.legenda);
+  writeFileSync(path.join(pasta, 'alt.json'), JSON.stringify(pacote.alt, null, 2));
+  writeFileSync(path.join(pasta, 'meta.json'), JSON.stringify(pacote.meta, null, 2));
+  return pasta;
+}

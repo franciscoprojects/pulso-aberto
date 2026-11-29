@@ -1,0 +1,14 @@
+{
+  "_nota": "Lugares por grupo parlamentar na XVII Legislatura, confirmados em dados oficiais da AR a 2026-11-29. Nada estimado.",
+  "lugares": { "PSD": 89, "CH": 60, "PS": 58, "IL": 9, "L": 6, "PCP": 3, "CDS-PP": 2, "BE": 1, "PAN": 1, "JPP": 1 },
+  "total": 230,
+  "fontes": [
+    { "uso": "tabela de lugares por grupo (mesmos valores)", "url": "https://www.parlamento.pt/DeputadoGP/Paginas/GruposParlamentaresI.aspx" },
+    { "uso": "total de deputados em funções à data de 2026-11-29: 230 registos", "url": "https://www.parlamento.pt/DeputadoGP/Paginas/Deputados_ef.aspx" },
+    { "uso": "ficheiro aberto InformacaoBaseXVII_json (Deputados, GruposParlamentares); lugares calculados por data a partir de situação 'Efetivo*' e grupo vigente", "url": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx" },
+    { "uso": "substituições de deputados (31 registos, todas dentro do mesmo grupo)", "url": "https://www.parlamento.pt/DeputadoGP/Paginas/AlteracoesComposicaoPlenario.aspx" }
+  ],
+  "evolucao": "Calculado a partir do ficheiro aberto em 2025-06-03, 2025-12-31 e 2026-06-30: composição idêntica. Nenhum deputado tem mais de um grupo registado no ficheiro; a página da AR não lista deputados não inscritos para a XVII. As alterações registadas são substituições (suspensão, termo da suspensão, cessação) dentro do mesmo grupo.",
+  "limites": "Para 2026-11-29 o ficheiro fecha os períodos de grupo à data de geração (2026-11-27), pelo que o cálculo por data não serve para 'hoje'; usar a tabela da página e a contagem de 230. Não verifiquei se a tabela da página é a da XVII por leitura direta do seletor (JavaScript), mas coincide com o cálculo do ficheiro da XVII.",
+  "verificado_em": "2026-11-29"
+}

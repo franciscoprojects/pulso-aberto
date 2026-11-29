@@ -1,0 +1,51 @@
+// Seleção editorial do Instagram (Fase A). Funções puras: decidem o que publicar hoje a partir dos dados do site e do estado da conta.
+// Regra: 04-instagram/automacao-editorial.md (secção 0.1), aprovada pelo responsável em 2026-11-29.
+export const TIPOS_LEI = ['Proposta de Lei', 'Projeto de Lei'];
+export const ESTADOS_VOTACAO_OK = ['ok', 'inferido_unanime'];
+const DIA = 86400000;
+
+export const dataLisboa = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+const ms = (iso) => Date.parse(iso + 'T00:00:00Z');
+export const diasEntre = (a, b) => Math.round((ms(b) - ms(a)) / DIA);
+export const diaSemana = (iso) => (new Date(ms(iso)).getUTCDay() + 6) % 7; // 0 = segunda
+export const segundaDe = (iso) => new Date(ms(iso) - diaSemana(iso) * DIA).toISOString().slice(0, 10);
+
+export const rotuloIni = (i) => `${i.tipo} n.º ${i.numero}/XVII`;
+
+/** Lei com decisão final, votação por partido validada e sem sinais de estado incerto. */
+export function elegivelIndividual(i) {
+  const v = i.votacao;
+  if (!TIPOS_LEI.includes(i.tipo) || !v || !ESTADOS_VOTACAO_OK.includes(v.parse_estado)) return false;
+  const final = i.decisao === 'aprovada' && /final global/i.test(v.fase) && /aprov/i.test(v.resultado);
+  const rejeitada = i.decisao === 'rejeitada' && /rejeit/i.test(v.resultado);
+  return final || rejeitada;
+}
+
+/** Ciclo de veto/reapreciação ou estado que contradiz a fase: o cartão de estado não é usado. */
+export const SEM_ESTADO_IDS = ['315160', '315660', '315171'];
+export const semCartaoEstado = (i) => SEM_ESTADO_IDS.includes(String(i.id)) || /veto|reaprecia/i.test(i.fase_atual ?? '');
+
+/**
+ * @param {{itens:object[], hoje:string, postsIG:{timestamp:string, caption:string}[], publicadosIds?:Set<string>, config:object}} a
+ * @returns {{acao:'individual'|'resumo'|'nada', item?:object, semana?:object, motivo:string}}
+ */
+export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), config }) {
+  if (config.modo_eleitoral) return { acao: 'nada', motivo: 'modo eleitoral ativo' };
+  const dow = diaSemana(hoje);
+  if (dow > 4) return { acao: 'nada', motivo: 'fim de semana: só conteúdo agendado' };
+  const posts = postsIG.map((p) => ({ dia: dataLisboa(new Date(p.timestamp)), caption: p.caption ?? '' }));
+  if (posts.filter((p) => p.dia === hoje).length >= config.max_por_dia) return { acao: 'nada', motivo: 'já houve publicação hoje' };
+  const seg = segundaDe(hoje);
+  const daSemana = posts.filter((p) => p.dia >= seg);
+  if (dow === 4 && !daSemana.some((p) => /^Resumo da semana/.test(p.caption))) {
+    const decididas = itens.filter((i) => ['aprovada', 'rejeitada'].includes(i.decisao) && i.decisao_data && i.decisao_data >= seg && i.decisao_data <= hoje);
+    if (decididas.length) return { acao: 'resumo', semana: { inicio: seg, fim: hoje, itens: decididas }, motivo: `resumo semanal (${decididas.length} decisões)` };
+    return { acao: 'nada', motivo: 'sem decisões esta semana: não há resumo' };
+  }
+  if (daSemana.filter((p) => / Resultado da /.test(p.caption)).length >= config.max_leis_por_semana) return { acao: 'nada', motivo: `limite de ${config.max_leis_por_semana} leis por semana atingido` };
+  const jaFeito = (i) => publicadosIds.has(String(i.id)) || posts.some((p) => p.caption.includes(`${rotuloIni(i)}. Resultado da`));
+  const cands = itens.filter((i) => elegivelIndividual(i) && diasEntre(i.votacao.data, hoje) >= 0 && diasEntre(i.votacao.data, hoje) <= config.janela_individual_dias && !jaFeito(i))
+    .sort((a, b) => a.votacao.data.localeCompare(b.votacao.data) || String(a.id).localeCompare(String(b.id)));
+  if (!cands.length) return { acao: 'nada', motivo: 'sem leis elegíveis por publicar' };
+  return { acao: 'individual', item: cands[0], motivo: `${rotuloIni(cands[0])} (votada a ${cands[0].votacao.data}; ${cands.length} na fila)` };
+}

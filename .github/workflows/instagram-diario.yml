@@ -1,0 +1,95 @@
+name: instagram-diario
+# Ronda diária do Instagram (dias úteis): decide, gera e (se jobs/instagram/auto.json tiver "ativo": true) publica.
+# Regra editorial: 04-instagram/automacao-editorial.md (0.1). Em ensaio só gera o pacote e guarda-o como artefacto.
+on:
+  schedule:
+    - cron: "0 9 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      hoje:
+        description: "Data a simular (AAAA-MM-DD, vazio = hoje)"
+        required: false
+      publicar:
+        description: "Publicar mesmo que auto.json esteja inativo (true/false)"
+        required: false
+        default: "false"
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: instagram-diario
+  cancel-in-progress: false
+jobs:
+  ronda:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+      GH_TOKEN: ${{ github.token }}
+      SITE: https://pulso-aberto-site.pulsoaberto.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Dados da AR (circuit breaker incluído)
+        run: node --max-old-space-size=4096 jobs/ingest/build-data.mjs "$RUNNER_TEMP/dados"
+      - name: Decidir e gerar
+        id: ronda
+        run: |
+          set -eu
+          ARGS=""
+          [ -n "$HOJE" ] && ARGS="--hoje $HOJE"
+          node jobs/instagram/diario.mjs --dados "$RUNNER_TEMP/dados" --saida assets/posts $ARGS
+        env:
+          HOJE: ${{ inputs.hoje }}
+      - name: Guardar pacote (revisão)
+        if: steps.ronda.outputs.pacote != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacote-instagram
+          path: ${{ steps.ronda.outputs.pacote }}
+      - name: Decidir se publica
+        id: decidir
+        if: steps.ronda.outputs.pacote != ''
+        env:
+          PUBLICAR: ${{ inputs.publicar }}
+        run: |
+          set -eu
+          ATIVO=$(python3 -c 'import json;print(str(json.load(open("jobs/instagram/auto.json"))["ativo"]).lower())')
+          if [ "$ATIVO" = true ] || [ "$PUBLICAR" = true ]; then echo "publicar=true" >> "$GITHUB_OUTPUT"; else echo "publicar=false" >> "$GITHUB_OUTPUT"; echo "ENSAIO: auto.json inativo, não publica."; fi
+      - name: Verificar site e páginas legais no ar
+        if: steps.decidir.outputs.publicar == 'true'
+        run: |
+          set -eu
+          for p in / /sobre/ /privacidade/; do c=$(curl -sS --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE$p"); echo "$p -> $c"; [ "$c" = 200 ] || { echo "site/página legal indisponível: não publica"; exit 1; }; done
+      - name: Guardar pacote no repositório (URL público das imagens)
+        id: commit
+        if: steps.decidir.outputs.publicar == 'true'
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ steps.ronda.outputs.pacote }}"
+          git commit -m "chore(instagram): pacote ${{ steps.ronda.outputs.pacote }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Publicar carrossel (idempotente, verificado)
+        if: steps.decidir.outputs.publicar == 'true'
+        env:
+          GITHUB_SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          set -eu
+          PKG="${{ steps.ronda.outputs.pacote }}"
+          IMG=$(ls "$PKG"/*.jpg | head -1)
+          for i in 1 2 3 4 5 6; do c=$(curl -sS -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$IMG"); [ "$c" = 200 ] && break; echo "imagem ainda não disponível ($c)"; sleep 10; done
+          python3 .github/scripts/publish_carousel.py "$PKG"
+      - name: Avisar falha (issue)
+        if: failure()
+        run: |
+          set -eu
+          T="Instagram: a ronda diária falhou"
+          N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
+          B="Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Nada foi publicado, ou a publicação não foi confirmada: verificar a conta antes de repetir."
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi

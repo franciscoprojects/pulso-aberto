@@ -1,0 +1,8 @@
+{
+  "_nota": "Interruptor da publicação automática no Instagram. 'ativo': false = o workflow só gera os cartões (modo ensaio) e não publica. Alterar só depois de confirmar: site no ar com páginas legais e modo eleitoral desligado.",
+  "ativo": false,
+  "modo_eleitoral": false,
+  "max_por_dia": 1,
+  "max_leis_por_semana": 4,
+  "janela_individual_dias": 14
+}
