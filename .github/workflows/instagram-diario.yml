@@ -50,6 +50,17 @@ jobs:
         with:
           name: pacote-instagram
           path: ${{ steps.ronda.outputs.pacote }}
+      - name: Ensaio — guardar pacote na branch ensaio-instagram (revisão sem publicar)
+        if: steps.ronda.outputs.pacote != '' && github.event_name == 'workflow_dispatch' && inputs.publicar != 'true'
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan ensaio-instagram
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          git add -f "${{ steps.ronda.outputs.pacote }}"
+          git commit -qm "ensaio: ${{ steps.ronda.outputs.pacote }}"
+          git push -f origin ensaio-instagram
+          git checkout -q --force main 2>/dev/null || true
       - name: Decidir se publica
         id: decidir
         if: steps.ronda.outputs.pacote != ''
