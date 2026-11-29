@@ -1,0 +1,33 @@
+name: instagram-test-post
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+      IMG_URL: https://raw.githubusercontent.com/pulsoaberto/pulso-aberto/main/assets/test/teste.jpg
+    steps:
+      - name: Publicar post de teste
+        run: |
+          set -eu
+          B=https://graph.facebook.com/v21.0
+          C=$(curl -sS -X POST "$B/$IG_USER/media" --data-urlencode "image_url=$IMG_URL" --data-urlencode "caption=Teste técnico de publicação. Pulso Aberto em construção." --data-urlencode "access_token=$IG_TOKEN")
+          echo "container: $(echo "$C" | sed 's/access_token=[^"&]*//')"
+          CID=$(echo "$C" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("id",""))')
+          [ -n "$CID" ] || { echo "falha a criar container"; exit 1; }
+          for i in $(seq 1 20); do
+            S=$(curl -sS -G "$B/$CID" --data-urlencode "fields=status_code,status" --data-urlencode "access_token=$IG_TOKEN")
+            echo "estado: $S"
+            echo "$S" | grep -q FINISHED && break
+            echo "$S" | grep -q ERROR && exit 1
+            sleep 3
+          done
+          P=$(curl -sS -X POST "$B/$IG_USER/media_publish" --data-urlencode "creation_id=$CID" --data-urlencode "access_token=$IG_TOKEN")
+          echo "publicado: $P"
+          MID=$(echo "$P" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("id",""))')
+          [ -n "$MID" ] || exit 1
+          curl -sS -G "$B/$MID" --data-urlencode "fields=permalink,media_type" --data-urlencode "access_token=$IG_TOKEN"; echo
