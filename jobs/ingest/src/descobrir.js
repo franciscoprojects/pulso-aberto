@@ -1,0 +1,22 @@
+// Descoberta do URL do ficheiro de iniciativas da AR (nunca guardado; obtido a cada execução).
+export const UA = 'PulsoAberto-ingest/0.1 (+https://github.com/pulsoaberto/pulso-aberto)';
+const START = 'https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx';
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#38;/g, '&');
+
+export class EstruturaAlterada extends Error {}
+
+/** @param {string} leg numeral romano, ex. 'XVII' */
+export async function descobrirUrl(leg, fetchFn = fetch) {
+  const r1 = await fetchFn(START, { headers: { 'user-agent': UA } });
+  if (!r1.ok) throw new Error(`pagina inicial HTTP ${r1.status}`);
+  const h1 = await r1.text();
+  const m1 = h1.match(new RegExp(`<a[^>]+href="([^"]+)"[^>]*>\\s*(?:<[^>]+>\\s*)*${leg}\\s+Legislatura`, 'i'));
+  if (!m1) throw new EstruturaAlterada(`ligacao "${leg} Legislatura" nao encontrada`);
+  const url2 = new URL(decode(m1[1]), START).toString();
+  const r2 = await fetchFn(url2, { headers: { 'user-agent': UA } });
+  if (!r2.ok) throw new Error(`pagina legislatura HTTP ${r2.status}`);
+  const h2 = await r2.text();
+  const m2 = h2.match(new RegExp(`href="([^"]*fich=Iniciativas${leg}_json[^"]*)"`, 'i'));
+  if (!m2) throw new EstruturaAlterada(`href Iniciativas${leg}_json nao encontrado`);
+  return new URL(decode(m2[1]), url2).toString();
+}
