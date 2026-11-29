@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { estatisticas, porPeriodo, periodosDoBloco, ficheiro, contexto, LUGARES, pt, passo } from '../lib/estatisticas.js';
 import { BLOCOS_TEXTO, CONTEXTO, NAO_MEDE, COM_CONTEXTO, VERSAO_TEXTOS, nomeAutor } from '../lib/estatisticas-textos.js';
-import { fmtData } from '../lib/etiquetas.js';
+import { fmtData, consulta } from '../lib/etiquetas.js';
+import { meta } from '../lib/dados.js';
 const { bloco, periodo = 'legislatura' } = Astro.props;
 const e = periodo === 'legislatura' ? estatisticas[bloco] : porPeriodo[bloco][periodo]; const T = BLOCOS_TEXTO[bloco]; const d = e.dados ?? {};
 const opcoes = periodosDoBloco(bloco); const per = e.periodo ?? { id: 'legislatura', rotulo: 'Toda a legislatura', de: null, ate: null };
@@ -94,7 +95,7 @@ const nPart = (a) => (LUGARES[a] != null ? `${LUGARES[a]} dep.` : '');
 
     <details class="como"><summary>Como é calculado</summary><p>{T.definicao}</p><p class="pequeno mut">Cálculo aberto no <a href="https://github.com/pulsoaberto/pulso-aberto/tree/main/jobs/ingest/src/estatisticas" rel="noopener">repositório</a>; fórmulas e limites em <a href="/metodologia-estatisticas/">Como lemos os dados</a>.</p></details>
     <section class="card aviso-bloco nao-mede" aria-labelledby="h-nao-mede"><h2 id="h-nao-mede">O que isto não mede</h2><p>{NAO_MEDE}</p><p>{T.nao_mede}</p></section>
-    <p class="mut pequeno rodape-est">Fonte: Assembleia da República, dados abertos. Dados até {fmtData(e.dados_ate)}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. <a href="mailto:contacto@pulsoaberto.pt?subject=Erro%20em%20%22{encodeURIComponent(e.titulo)}%22">Reportar erro</a>. Descarregar dados: <a href={`/dados/estatisticas/${arq}.csv`}>CSV</a>, <a href={`/dados/estatisticas/${arq}.json`}>JSON</a>. Texto v{VERSAO_TEXTOS}.</p>
+    <p class="mut pequeno rodape-est">Fonte: Assembleia da República, dados abertos. Dados até {fmtData(e.dados_ate)}, consultados em {consulta(meta).texto}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. <a href="mailto:contacto@pulsoaberto.pt?subject=Erro%20em%20%22{encodeURIComponent(e.titulo)}%22">Reportar erro</a>. Descarregar dados: <a href={`/dados/estatisticas/${arq}.csv`}>CSV</a>, <a href={`/dados/estatisticas/${arq}.json`}>JSON</a>. Texto v{VERSAO_TEXTOS}.</p>
     </>}
   </article>
 </Base>

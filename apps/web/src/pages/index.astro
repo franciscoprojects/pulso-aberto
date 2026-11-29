@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import OQueVemASeguir from '../components/OQueVemASeguir.astro';
 import { meta, iniciativas as indice } from '../lib/dados.js';
-import { ESTADO_FILTRO, fmtData } from '../lib/etiquetas.js';
+import { ESTADO_FILTRO, fmtData, consulta } from '../lib/etiquetas.js';
 const partidos = meta.partidos;
 const contagem = (k) => indice.filter((x) => (x.decisao ?? 'em_curso') === k).length;
 const PLURAL = { em_curso: 'Em curso', aprovada: 'Aprovadas', rejeitada: 'Rejeitadas', retirada: 'Retiradas', prejudicada: 'Prejudicadas' };
@@ -33,7 +33,7 @@ const FRASES = [
 
   <section id="p-propostas" role="tabpanel" aria-labelledby="t-propostas" tabindex="-1">
     <h2 class="visually-hidden" id="propostas">Propostas da XVII Legislatura</h2>
-    <p class="mut pequeno">Dados até {fmtData(meta.max_data_fase)} (consultados em {fmtData(meta.consultado_em)}).</p>
+    <p class="mut pequeno">Dados até {fmtData(meta.max_data_fase)}. Consultados à Assembleia em {consulta(meta).texto}.</p>
     <form id="filtros" class="filtros" aria-label="Filtrar propostas" onsubmit="return false">
       <label>Pesquisar<input type="search" id="f-q" placeholder="Palavras do título" autocomplete="off" /></label>
       <div class="principais">
