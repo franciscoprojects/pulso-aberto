@@ -1,0 +1,23 @@
+name: instagram-insights
+# Leitura só de métricas (conta e publicações) para a revisão semanal de alcance. Não publica nada. Erros de métricas não falham o job: imprimem-se para confirmar nomes disponíveis.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+    steps:
+      - name: Métricas
+        run: |
+          B=https://graph.facebook.com/v21.0
+          g() { echo "--- $1"; curl -sS -G "$B/$2" --data-urlencode "access_token=$IG_TOKEN" "${@:3}" | python3 -m json.tool; }
+          g "conta: seguidores" "$IG_USER" --data-urlencode "fields=followers_count,media_count"
+          g "conta: alcance, visitas ao perfil, cliques (7 dias)" "$IG_USER/insights" --data-urlencode "metric=reach,profile_views,website_clicks" --data-urlencode "period=day" --data-urlencode "metric_type=total_value" --data-urlencode "since=$(date -u -d '7 days ago' +%s)" --data-urlencode "until=$(date -u +%s)"
+          g "conta: seguidores por origem" "$IG_USER/insights" --data-urlencode "metric=follows_and_unfollows" --data-urlencode "period=day" --data-urlencode "metric_type=total_value"
+          for id in $(curl -sS -G "$B/$IG_USER/media" --data-urlencode "fields=id" --data-urlencode "limit=10" --data-urlencode "access_token=$IG_TOKEN" | python3 -c 'import sys,json;print(" ".join(m["id"] for m in json.load(sys.stdin).get("data",[])))'); do
+            g "publicação $id" "$id/insights" --data-urlencode "metric=reach,saved,shares,total_interactions,likes,comments"
+          done
