@@ -37,6 +37,11 @@ for (const i of todos) for (const g of i.IniAutorGruposParlamentares ?? []) if (
 const ctx = { partidos: gps, representados: [...gps], publicarTipo: () => 1 };
 const normalizados = todos.map((raw) => ({ raw, n: normalizarIniciativa(raw, ctx) }));
 const itens = normalizados.map(({ raw, n }) => paraSite(raw, n));
+// Resumo oficial extrativo (cache gerado por resumos.mjs; nunca texto gerado por IA)
+const resumosPath = new URL('./data/resumos.json', import.meta.url);
+const resumos = existsSync(resumosPath) ? JSON.parse(readFileSync(resumosPath, 'utf8')) : {};
+for (const it of itens) { const r = resumos[it.id]; it.resumo = r?.texto ? { tipo: r.tipo, texto: r.texto, truncado: !!r.truncado } : null; }
+console.log(`resumos oficiais: ${itens.filter((i) => i.resumo).length}/${itens.length}`);
 
 const maxDataFase = itens.map((i) => i.data_ultima_fase).filter(Boolean).sort().pop() ?? null;
 const semChave = todos.filter((i) => !i.IniId || !Array.isArray(i.IniEventos)).length;

@@ -19,6 +19,14 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
     <dt>Texto oficial</dt><dd>{p.texto ? <a href={p.texto.url} rel="noopener">Abrir na Assembleia da República{p.texto.formato ? ` (${FORMATO[p.texto.formato] ?? p.texto.formato})` : ''}</a> : 'A Assembleia ainda não publicou o texto.'}</dd>
   </dl>
 
+  <details class="resumo">
+    <summary>O que a proposta determina (texto oficial)</summary>
+    {p.resumo ? <>
+      <blockquote>{p.resumo.texto}</blockquote>
+      <p class="mut pequeno">Copiado, sem alterações, {p.resumo.tipo === 'objeto' ? 'do artigo 1.º (Objeto)' : 'da parte resolutiva'} do documento oficial da Assembleia da República{p.resumo.truncado ? ' (cortado por ser longo; veja o documento completo)' : ''}. Não é um resumo nem uma interpretação do Pulso Aberto. {p.texto && <a href={p.texto.url} rel="noopener">Abrir o documento oficial</a>}. <a href="/metodologia/">Como extraímos este texto</a>.</p>
+    </> : <p class="mut">Texto oficial indisponível para esta proposta: {p.texto ? <>não conseguimos extrair com segurança o que determina. Consulte o <a href={p.texto.url} rel="noopener">documento oficial</a>.</> : 'a Assembleia ainda não publicou o texto.'}</p>}
+  </details>
+
   {v && (
     <section aria-labelledby="h-votacao">
       <h2 id="h-votacao">Votação na Assembleia</h2>
@@ -53,5 +61,7 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
   .ficha { display:grid; grid-template-columns: max-content 1fr; gap:.4rem 1.2rem; margin:1rem 0; }
   .ficha dt { color:var(--mut); } .ficha dd { margin:0; }
   @media (max-width: 34rem) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom:.4rem; } }
+  .resumo { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.6rem 1rem; margin:1rem 0; } .resumo summary { cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center; }
+  .resumo blockquote { margin:.6rem 0; padding:.2rem 0 .2rem .9rem; border-left:3px solid var(--pri); }
   .votos { list-style:none; padding:0; display:grid; gap:.3rem; } .fases { padding-left:1.2rem; }
 </style>
