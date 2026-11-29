@@ -13,6 +13,14 @@ export const CONFIG_OMISSAO = Object.freeze({
 
 const ativo = (cfg, id) => cfg.blocos?.[id]?.ativo !== false;
 
+/** Período redundante: dados iguais, ou cobre pelo menos 99 % da base da legislatura inteira. */
+const quaseIgual = (e, leg) => {
+  if (!leg || leg.oculto) return false;
+  if (JSON.stringify(e.dados) === JSON.stringify(leg.dados)) return true;
+  const a = Object.values(e.n)[0], b = Object.values(leg.n)[0];
+  return typeof a === 'number' && typeof b === 'number' && b > 0 && a / b >= 0.99;
+};
+
 /** Calcula um bloco para um período; `vazio` quando não há dados no período. */
 function envelopeDe(id, b, itens, meta, cfg, periodo) {
   const base = { schema: SCHEMA, id, titulo: b.titulo, legislatura: meta.legislatura ?? 'XVII', dados_ate: meta.dadosAte, calculado_em: meta.calculadoEm ?? new Date().toISOString(), comparativo: b.comparativo, periodo: { id: periodo.id, rotulo: periodo.rotulo, de: periodo.de, ate: periodo.ate, base: b.base } };
@@ -44,7 +52,7 @@ export function calcularEstatisticas(itens, meta, config = CONFIG_OMISSAO) {
       const { env, csv: c } = envelopeDe(id, b, itens, meta, cfg, periodo);
       const chave = periodo.id === LEGISLATURA ? id : `${id}@${periodo.id}`;
       // sem opções redundantes: se o período dá exatamente o mesmo que a legislatura inteira, não se publica
-      if (periodo.id !== LEGISLATURA && !env.oculto && JSON.stringify(env.dados) === JSON.stringify(envelopes[id]?.dados)) continue;
+      if (periodo.id !== LEGISLATURA && !env.oculto && quaseIgual(env, envelopes[id])) continue;
       envelopes[chave] = env; if (c) csv[chave] = c;
     }
   }
