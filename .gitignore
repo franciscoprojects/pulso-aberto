@@ -13,3 +13,4 @@ apps/web/public/indice.json
 apps/web/public/robots.txt
 apps/web/dist/
 apps/web/.astro/
+apps/web/public/dados/

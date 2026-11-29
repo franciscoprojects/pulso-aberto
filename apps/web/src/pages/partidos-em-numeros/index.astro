@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { estatisticas, ids, contexto } from '../../lib/estatisticas.js';
+import { BLOCOS_TEXTO, CONTEXTO, NAO_MEDE } from '../../lib/estatisticas-textos.js';
+import { fmtData } from '../../lib/etiquetas.js';
+const ORDEM = ['autoria', 'ritmo', 'decisao', 'funil', 'posicoes', 'concordancia', 'apoio', 'areas', 'areas_partido', 'tempos', 'debates'];
+const lista = ORDEM.filter((i) => estatisticas[i]).map((i) => ({ id: i, e: estatisticas[i] }));
+const dadosAte = lista[0]?.e.dados_ate;
+const eleitoral = contexto.periodo_eleitoral?.ativo;
+---
+<Base titulo="Os partidos em números" descricao="Contagens e percentagens de atos públicos da Assembleia da República por grupo parlamentar: iniciativas, votações e comissões, sem rankings.">
+  <article class="texto">
+    <h1>Os partidos em números</h1>
+    <p class="lead">O que ficou registado nos dados abertos da Assembleia da República sobre cada grupo parlamentar na XVII Legislatura: que iniciativas apresentou, como votou e a que comissões foram. Só contagens e percentagens, sempre com o total de que partem, e sem classificações.</p>
+    {dadosAte && <p class="mut">Dados até {fmtData(dadosAte)}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. Os grupos aparecem sempre pela mesma ordem, a da disposição no hemiciclo (convenção nossa, da esquerda para a direita; não é uma classificação política). <a href="/metodologia-estatisticas/">Como lemos os dados</a>.</p>}
+    {eleitoral && <p class="card aviso-bloco"><strong>Páginas comparativas ocultas durante o período eleitoral.</strong>{contexto.periodo_eleitoral.ate ? ` Voltam a ${fmtData(contexto.periodo_eleitoral.ate)}.` : ''}</p>}
+    <p class="card aviso-bloco"><strong>O que isto não mede.</strong> {NAO_MEDE}</p>
+    <p class="mut">{CONTEXTO}</p>
+    {contexto.contexto_governo && <p class="mut">Partidos que integram o Governo: {contexto.contexto_governo.partidos.join(', ')} (fonte: <a href={contexto.contexto_governo.fonte_url} rel="noopener">{contexto.contexto_governo.fonte_url}</a>, consultado em {fmtData(contexto.contexto_governo.consultado_em)}).</p>}
+    {lista.length === 0 && <p class="mut">Ainda não há dados calculados.</p>}
+    <ul class="lista-est">
+      {lista.map(({ id, e }) => <li><a href={`/partidos-em-numeros/${id}/`}>{e.titulo}</a>{e.oculto ? <span class="mut"> (oculta durante o período eleitoral)</span> : <span class="mut"> · {BLOCOS_TEXTO[id].como_ler}</span>}</li>)}
+    </ul>
+    <p class="pequeno mut">Encontrou um erro? Escreva para <a href="mailto:contacto@pulsoaberto.pt">contacto@pulsoaberto.pt</a> indicando o bloco e o valor; respondemos e corrigimos em 10 dias úteis e registamos as correções em <a href="/versao/">Versões</a>.</p>
+  </article>
+</Base>
+<style is:global>
+  .lista-est { list-style:none; padding:0; display:grid; gap:.6rem; } .lista-est li { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.7rem .9rem; } .lista-est a { font-weight:600; }
+  .lead { font-size:1.05rem; max-width:42rem; }
+</style>

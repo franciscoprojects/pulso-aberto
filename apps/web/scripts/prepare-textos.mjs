@@ -1,6 +1,6 @@
 // Copia os textos legais para src/textos, remove "Nota interna", substitui variáveis e valida.
 // Em produção (publico=true) falha se restar uma variável por preencher.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ORIGEM = process.env.TEXTOS_DIR ?? 'content/textos-fase-a';
@@ -38,5 +38,9 @@ if (falhas.length) { console.error(falhas.join('\n')); process.exit(1); }
 mkdirSync('public', { recursive: true });
 writeFileSync('public/robots.txt', cfg.publico ? `User-agent: *\nAllow: /\nSitemap: ${process.env.SITE_URL ?? 'https://pulsoaberto.pt'}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 copyFileSync('src/data/indice.json', 'public/indice.json');
+if (existsSync('src/data/estatisticas')) {
+  mkdirSync('public/dados/estatisticas', { recursive: true });
+  for (const f of readdirSync('src/data/estatisticas').filter((x) => !x.startsWith('_'))) copyFileSync(join('src/data/estatisticas', f), join('public/dados/estatisticas', f));
+}
 writeFileSync('src/data/versao.json', JSON.stringify({ ...vars, publico: !!cfg.publico }));
 console.log('textos preparados:', readdirSync(DESTINO).length, 'publico=', !!cfg.publico);
