@@ -68,6 +68,14 @@ out('\n### R8 com votações (fases que têm votação, por tipo) — candidatos
 const r8v = normas.filter((n) => n.regra === 'R8' && n.votacoes.length);
 out(`R8 com alguma votação: ${r8v.length}`);
 out(tabela(contar(r8v, (n) => `${n.ini.tipo_desc} :: ${[...new Set(n.votacoes.map((v) => v.fase + '=' + v.resultado))].sort().join(' + ')}`)).split(' | ').slice(0, 25).join('\n'));
+out('\n### Cobertura de `Comissao` nos eventos (para o filtro por comissão)');
+const evs = brutos.flatMap((i) => (i.IniEventos ?? []).map((e) => [i, e]));
+const comOk = evs.filter(([, e]) => e.Comissao && e.Comissao !== '' && e.Comissao !== 'null');
+out(`eventos com Comissao: ${comOk.length}/${evs.length}; iniciativas com alguma Comissao: ${new Set(comOk.map(([i]) => i.IniId)).size}/${brutos.length}`);
+out(`tipo do valor: ${tabela(contar(comOk, ([, e]) => typeof e.Comissao))}`);
+for (const [, e] of comOk.slice(0, 3)) out(`exemplo: ${JSON.stringify(e.Comissao).slice(0, 700)}`);
+out(`fases com Comissao (top 12): ${tabela(contar(comOk, ([, e]) => e.Fase)).split(' | ').slice(0, 12).join(' | ')}`);
+
 out('\n### Exemplos por regra');
 for (const r of ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8']) {
   const ex = normas.filter((n) => n.regra === r).slice(0, 3).map((n) => `${n.ini.ini_id} [${n.ini.tipo_desc}] ${n.ini.marco}/${n.ini.decisao ?? '-'}`);
