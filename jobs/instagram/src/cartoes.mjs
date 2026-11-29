@@ -7,7 +7,7 @@ import { rotuloIni, semCartaoEstado } from './selecao.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(AQUI, '..');
-const W = 1080, H = 1350, HANDLE = '@pulsoaberto.pt', CONTACTO = 'pulsoaberto@proton.me';
+const W = 1080, H = 1350, HANDLE = '@pulsoaberto.pt', CONTACTO = 'contacto@pulsoaberto.pt';
 export const LINK_NA_BIO = false;
 const COMP = JSON.parse(readFileSync(path.join(RAIZ, 'dados', 'composicao-ar-xvii.json'), 'utf8'));
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
