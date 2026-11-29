@@ -13,8 +13,8 @@ jobs:
         run: |
           set -u
           if [ -z "${IG_TOKEN:-}" ]; then echo "SECRET INSTAGRAM_TOKEN AUSENTE"; exit 1; fi
-          echo "Secret presente (tamanho ${#IG_TOKEN})"
-          api() { curl -sS -G "https://graph.facebook.com/v21.0/$1" --data-urlencode "access_token=$IG_TOKEN" ${2:+--data-urlencode "$2"}; echo; }
-          echo "--- me"; api me "fields=id,name"
-          echo "--- contas Instagram do portfolio"; api 1639060113780063/instagram_business_accounts "fields=id,username"
-          echo "--- owned_instagram_accounts"; api 1639060113780063/owned_instagram_accounts "fields=id,username"
+          api() { curl -sS -G "https://$1/$2" --data-urlencode "access_token=$IG_TOKEN" ${3:+--data-urlencode "$3"}; echo; }
+          echo "--- me/accounts"; api graph.facebook.com v21.0/me/accounts "fields=id,name,instagram_business_account"
+          echo "--- me/assigned_instagram_accounts"; api graph.facebook.com v21.0/me/assigned_instagram_accounts "fields=id,username"
+          echo "--- graph.instagram.com me"; api graph.instagram.com v21.0/me "fields=user_id,username"
+          echo "--- me/permissions"; api graph.facebook.com v21.0/me/permissions
