@@ -1,0 +1,496 @@
+{
+ "censoIni": {
+  "DataFimleg": {
+   "n": 2414,
+   "naoVazio": 2164
+  },
+  "DataInicioleg": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniAnexos": {
+   "n": 2414,
+   "naoVazio": 798
+  },
+  "IniAutorDeputados": {
+   "n": 2414,
+   "naoVazio": 2180
+  },
+  "IniAutorGruposParlamentares": {
+   "n": 2414,
+   "naoVazio": 2173
+  },
+  "IniAutorOutros": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniciativasEuropeias": {
+   "n": 2414,
+   "naoVazio": 0
+  },
+  "IniciativasOrigem": {
+   "n": 2414,
+   "naoVazio": 23
+  },
+  "IniciativasOriginadas": {
+   "n": 2414,
+   "naoVazio": 7
+  },
+  "IniDescTipo": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniEpigrafe": {
+   "n": 2414,
+   "naoVazio": 0
+  },
+  "IniId": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniLeg": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniLinkTexto": {
+   "n": 2414,
+   "naoVazio": 1639
+  },
+  "IniNr": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniObs": {
+   "n": 2414,
+   "naoVazio": 24
+  },
+  "IniSel": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniTextoSubst": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniTextoSubstCampo": {
+   "n": 2414,
+   "naoVazio": 181
+  },
+  "IniTipo": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "IniTitulo": {
+   "n": 2414,
+   "naoVazio": 2414
+  },
+  "Links": {
+   "n": 2414,
+   "naoVazio": 2
+  },
+  "Peticoes": {
+   "n": 2414,
+   "naoVazio": 170
+  },
+  "PropostasAlteracao": {
+   "n": 2414,
+   "naoVazio": 0
+  }
+ },
+ "amIni": {
+  "DataInicioleg": [
+   "\"2026-09-15\"",
+   "\"2026-09-15\""
+  ],
+  "IniAutorDeputados": [
+   "[{\"GP\":\"PAN\",\"idCadastro\":\"6864\",\"nome\":\"Inês de Sousa Real\"}]",
+   "[{\"GP\":\"L\",\"idCadastro\":\"7356\",\"nome\":\"Isabel Mendes Lopes\"},{\"GP\":\"L\",\"idCadastro\":\"8491\",\"nome\":\"Filipa Pinto\"},{\"GP\":\"L\",\"idCadastro\":\"8869\",\"nome\":\"Jorge Pinto\"},{\"GP\":\"L\",\"idCadastro\":\"6968\",\"nome\":\"Patrícia Gonçalves\"},{\"GP\":\"L\",\"idCadastro\":\"6932\",\"nome\":\"Paulo Muacho\"},{\"GP\":\"L\",\"idCadastro\":\"7337\",\"nome\":\"Rui Tavares\"}]"
+  ],
+  "IniAutorGruposParlamentares": [
+   "[{\"GP\":\"PAN\"}]",
+   "[{\"GP\":\"L\"}]"
+  ],
+  "IniAutorOutros": [
+   "{\"iniAutorComissao\":null,\"nome\":\"Grupos Parlamentares\",\"sigla\":\"G\"}",
+   "{\"iniAutorComissao\":null,\"nome\":\"Grupos Parlamentares\",\"sigla\":\"G\"}"
+  ],
+  "IniDescTipo": [
+   "\"Projeto de Resolução\"",
+   "\"Projeto de Resolução\""
+  ],
+  "IniId": [
+   "\"377264\"",
+   "\"377279\""
+  ],
+  "IniLeg": [
+   "\"XVII\"",
+   "\"XVII\""
+  ],
+  "IniLinkTexto": [
+   "\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e6d4e7a426c4d5441324c544d7a4d3259744e444a6b595330354e574d354c5751774d546c684d5745774d54426c4e53356b62324e34&fich=cf70e106-333f-42da-95c9-d019a1a010e5.docx&Inline=true\"",
+   "\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256684e324a6b4d5751344c5467355a6d4d744e475133596930344f5755344c5759335a6a4a6c4e545134597a597a4d5335775a47593d&fich=ea7bd1d8-89fc-4d7b-89e8-f7f2e548c631.pdf&Inline=true\""
+  ],
+  "IniNr": [
+   "\"1269\"",
+   "\"1277\""
+  ],
+  "IniSel": [
+   "\"2\"",
+   "\"2\""
+  ],
+  "IniTextoSubst": [
+   "\"NAO\"",
+   "\"NAO\""
+  ],
+  "IniTipo": [
+   "\"R\"",
+   "\"R\""
+  ],
+  "IniTitulo": [
+   "\"Pela defesa e valorização do serviço público de televisão e de uma RTP independente, acessível e comprometida com a democracia, a ciência, a sustentabilidade e os direitos fundamentais\"",
+   "\"Recomenda ao Governo o reforço dos direitos e da integração das pessoas imigrantes em Portugal \""
+  ],
+  "Peticoes": [
+   "[{\"assunto\":\"REFERENDO para as políticas migratórias\",\"dcl\":null,\"descTipo\":null,\"id\":\"34110\",\"legislatura\":\"XVI\",\"numero\":\"72\",\"sessao\":\"1\",\"tipo\":null}]",
+   "[{\"assunto\":\"Comparticipação em material/medicamentos para pessoas com Epidermólise Bolhosa\",\"dcl\":null,\"descTipo\":null,\"id\":\"23955\",\"legislatura\":\"XV\",\"numero\":\"224\",\"sessao\":\"2\",\"tipo\":null},{\"assunto\":\"Reposição da comparticipação das vacinas antialérgicas em Portugal\",\"dcl\":null,\"descTipo\":null,\"id\":\"33986\",\"legislatura\":\"XV\",\"numero\":\"256\",\"sessao\":\"2\",\"tipo\":null}]"
+  ],
+  "IniAnexos": [
+   "[{\"anexoFich\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324e6d4e7a45784f5442684c544e684e544d744e444e684e5330355a5745334c5455344e475978597a466b4e6d5a6b5a4335775a47593d&fich=cf71190a-3a53-43a5-9ea7-584f1c1d6fdd.pdf&Inline=true\",\"anexoNome\":\"A. I. G\"}]",
+   "[{\"anexoFich\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64694e7a41304e7a64694c544d775a6a51744e445a684e5330345a6a45304c5459324e54417a5a474931596a5a68596935775a47593d&fich=7b70477b-30f4-46a5-8f14-66503db5b6ab.pdf&Inline=true\",\"anexoNome\":\"A. I. G\"}]"
+  ],
+  "DataFimleg": [
+   "\"2026-09-15\"",
+   "\"2026-09-15\""
+  ],
+  "IniciativasOrigem": [
+   "[{\"assunto\":\"Altera o Código do Imposto sobre o Valor Acrescentado, alargando o âmbito de aplicação do regime de tributação aplicável aos revendedores dos combustíveis líquidos e o Decreto-Lei n.º 31/2006, de 15 de fevereiro, reforçando a rastreabilidade, a certificação e o controlo das atividades do Sistema Petrolífero Nacional\",\"dcl\":null,\"descTipo\":\"Proposta de Lei\",\"id\":\"356938\",\"legislatura\":\"XVII\",\"numero\":\"86\",\"sessao\":\"1\",\"tipo\":\"P\"}]",
+   "[{\"assunto\":\"Comissão Parlamentar de Inquérito ao INEM\",\"dcl\":null,\"descTipo\":\"Inquérito Parlamentar\",\"id\":\"315171\",\"legislatura\":\"XVII\",\"numero\":\"2\",\"sessao\":\"1\",\"tipo\":\"I\"}]"
+  ],
+  "IniTextoSubstCampo": [
+   "\"Substituição do texto a pedido do autor em 2025-12-03.\"",
+   "\"Substituição do título e do texto a pedido do autor em 2026-04-10. Substituição do título e do texto a pedido do autor em 2026-04-20.\""
+  ],
+  "IniObs": [
+   "\"Iniciativa retirada a pedido do(s) autor(es) em 2025-10-29.\"",
+   "\"Iniciativa retirada a pedido do(s) autor(es) em 2025-07-08.\""
+  ],
+  "IniciativasOriginadas": [
+   "[{\"assunto\":\"Composição da Comissão Parlamentar de Inquérito para avaliação da intervenção de Luís Neves enquanto diretor da Polícia Judiciária durante todos os seus mandatos (2018-2026) e eventual responsabilidade de membros do Governo que o nomearam e tutelaram\",\"dcl\":null,\"descTipo\":\"Projeto de Deliberação\",\"id\":\"377333\",\"legislatura\":\"XVII\",\"numero\":\"37\",\"sessao\":\"2\",\"tipo\":\"D\"}]",
+   "[{\"assunto\":\"Concessão de processo de urgência – Proposta de Lei n.º 72/XVII/1.ª (GOV)\",\"dcl\":null,\"descTipo\":\"Projeto de Deliberação\",\"id\":\"356640\",\"legislatura\":\"XVII\",\"numero\":\"27\",\"sessao\":\"1\",\"tipo\":\"D\"}]"
+  ],
+  "Links": [
+   "[{\"DataDocumento\":\"2026-06-11\",\"TipoDocumento\":null,\"TituloDocumento\":\"Contributos - Consulta Pública\",\"URL\":\"https://www.parlamento.pt/Cidadania/Paginas/08_ContributosIniciativasII.aspx?ID_Ini=910\"}]",
+   "[{\"DataDocumento\":\"2026-09-08\",\"TipoDocumento\":null,\"TituloDocumento\":\"Consulta pública\",\"URL\":\"https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377117\"}]"
+  ]
+ },
+ "censoEventos": {
+  "ActId": {
+   "n": 16947,
+   "naoVazio": 1556
+  },
+  "ActividadesConjuntas": {
+   "n": 16947,
+   "naoVazio": 0
+  },
+  "AnexosFase": {
+   "n": 16947,
+   "naoVazio": 1225
+  },
+  "CodigoFase": {
+   "n": 16947,
+   "naoVazio": 16945
+  },
+  "Comissao": {
+   "n": 16947,
+   "naoVazio": 2828
+  },
+  "DataFase": {
+   "n": 16947,
+   "naoVazio": 16947
+  },
+  "EvtId": {
+   "n": 16947,
+   "naoVazio": 16947
+  },
+  "Fase": {
+   "n": 16947,
+   "naoVazio": 16947
+  },
+  "IniciativasConjuntas": {
+   "n": 16947,
+   "naoVazio": 1398
+  },
+  "Intervencoesdebates": {
+   "n": 16947,
+   "naoVazio": 1556
+  },
+  "Links": {
+   "n": 16947,
+   "naoVazio": 0
+  },
+  "ObsFase": {
+   "n": 16947,
+   "naoVazio": 745
+  },
+  "OevId": {
+   "n": 16947,
+   "naoVazio": 16947
+  },
+  "OevTextId": {
+   "n": 16947,
+   "naoVazio": 1176
+  },
+  "PcpublicasConjuntas": {
+   "n": 16947,
+   "naoVazio": 0
+  },
+  "PeticoesConjuntas": {
+   "n": 16947,
+   "naoVazio": 168
+  },
+  "PublicacaoFase": {
+   "n": 16947,
+   "naoVazio": 3568
+  },
+  "RecursoDeputados": {
+   "n": 16947,
+   "naoVazio": 0
+  },
+  "RecursoGP": {
+   "n": 16947,
+   "naoVazio": 3
+  },
+  "TextosAprovados": {
+   "n": 16947,
+   "naoVazio": 1176
+  },
+  "Votacao": {
+   "n": 16947,
+   "naoVazio": 2250
+  }
+ },
+ "amostrasEventos": {
+  "CodigoFase": [
+   "\"10\"",
+   "\"20\""
+  ],
+  "DataFase": [
+   "\"2026-09-21\"",
+   "\"2026-09-23\""
+  ],
+  "EvtId": [
+   "\"1\"",
+   "\"2\""
+  ],
+  "Fase": [
+   "\"Entrada\"",
+   "\"Admissão\""
+  ],
+  "OevId": [
+   "\"1753028\"",
+   "\"1753380\""
+  ],
+  "ActId": [
+   "\"82659\"",
+   "\"82713\""
+  ],
+  "IniciativasConjuntas": [
+   "[{\"autor\":\"JPP\",\"dataEntrada\":null,\"descTipo\":\"Projeto de Resolução\",\"id\":\"377219\",\"leg\":\"XVII\",\"nr\":\"1247\",\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"76941\",\"obs\":null,\"pag\":[\"30-44\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30-44&org=PLC\"},{\"debateDtReu\":null,\"idAct\":null,\"i",
+   "[{\"autor\":\"BE\",\"dataEntrada\":null,\"descTipo\":\"Projeto de Resolução\",\"id\":\"377323\",\"leg\":\"XVII\",\"nr\":\"1301\",\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"76942\",\"obs\":null,\"pag\":[\"60-71\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-10-08\",\"pubLeg\":\"XVII\",\"pubNr\":\"8\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/008/2026-10-08/60?pgs=60-71&org=PLC\"},{\"debateDtReu\":null,\"idAct\":null,\"id"
+  ],
+  "Intervencoesdebates": [
+   "[{\"dataReuniaoPlenaria\":\"2026-09-25\",\"oradores\":[{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"IL\",\"idCadastro\":\"6945\",\"nome\":\"Rodrigo Saraiva\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"10:02\",\"horaTermo\":\"13:09\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/6/37\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505678\",\"idPag\":null,\"obs\":",
+   "[{\"dataReuniaoPlenaria\":\"2026-10-07\",\"oradores\":[{\"convidados\":{\"cargo\":null,\"honra\":null,\"nome\":null,\"pais\":null},\"deputadosOradores\":[{\"GP\":\"CH\",\"idCadastro\":\"7342\",\"nome\":\"Rui Paulo Sousa\"}],\"faseDebate\":null,\"faseSessao\":\"P\",\"horaInicio\":\"15:03\",\"horaTermo\":\"18:32\",\"linkVideo\":[{\"link\":\"https://av.parlamento.pt/videos/Plenary/17/2/8/66\"}],\"membrosGoverno\":{\"cargo\":null,\"governo\":null,\"nome\":null},\"publicacao\":[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":\"505707\",\"idPag\":null,\"obs\":"
+  ],
+  "PublicacaoFase": [
+   "[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"1036146\",\"obs\":null,\"pag\":[\"30-44\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/30?pgs=30-44&org=PLC\"}]",
+   "[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"1035917\",\"obs\":null,\"pag\":[\"49-50\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2026-09-26\",\"pubLeg\":\"XVII\",\"pubNr\":\"6\",\"pubSL\":\"2\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/02/006/2026-09-26/49?pgs=49-50&org=PLC\"}]"
+  ],
+  "Votacao": [
+   "[{\"ausencias\":null,\"data\":\"2026-09-25\",\"descricao\":null,\"detalhe\":\"A Favor: <I>1-PS</I>, <I> L</I>, <I> BE</I>, <I> PAN</I>, <I> JPP</I>, <I> Pedro Delgado Alves (PS)</I><BR>Contra:<I>PSD</I>, <I> CH</I>, <I> IL</I>, <I> CDS-PP</I><BR>Abstenção:<I>PS</I>, <I> PCP</I>\",\"id\":\"182922\",\"publicacao\":null,\"resultado\":\"Rejeitado\",\"reuniao\":\"6\",\"tipoReuniao\":\"RP\",\"unanime\":null}]",
+   "[{\"ausencias\":null,\"data\":\"2026-10-09\",\"descricao\":null,\"detalhe\":\"A Favor: <I>PS</I>, <I> L</I>, <I> PCP</I>, <I> BE</I>, <I> JPP</I><BR>Contra:<I>PSD</I>, <I> CH</I>, <I> CDS-PP</I><BR>Abstenção:<I>IL</I>\",\"id\":\"193046\",\"publicacao\":null,\"resultado\":\"Rejeitado\",\"reuniao\":\"10\",\"tipoReuniao\":\"RP\",\"unanime\":null}]"
+  ],
+  "Comissao": [
+   "[{\"AccId\":\"119792\",\"AguardaAgendamentoPlenario\":null,\"Audicoes\":null,\"Audiencias\":null,\"Competente\":\"S\",\"DataAgendamentoDiscussao\":null,\"DataAgendamentoPlenario\":\"0001-01-01T00:00:00\",\"DataDistribuicao\":\"2026-09-23\",\"DataDistruibuicaoSubcomissao\":null,\"DataEntrada\":null,\"DatafimApreciacaoPublica\":null,\"DatainicioApreciacaoPublica\":null,\"DataMotivoNaoParecer\":null,\"DataRelatorio\":null,\"DataRemessa\":null,\"DataReqAgendamentoPlenario\":null,\"DistribuicaoSubcomissao\":null,\"Documentos\":null,\"GpAgendame",
+   "[{\"AccId\":\"119928\",\"AguardaAgendamentoPlenario\":null,\"Audicoes\":null,\"Audiencias\":null,\"Competente\":\"S\",\"DataAgendamentoDiscussao\":null,\"DataAgendamentoPlenario\":\"0001-01-01T00:00:00\",\"DataDistribuicao\":\"2026-10-09\",\"DataDistruibuicaoSubcomissao\":null,\"DataEntrada\":null,\"DatafimApreciacaoPublica\":null,\"DatainicioApreciacaoPublica\":null,\"DataMotivoNaoParecer\":null,\"DataRelatorio\":null,\"DataRemessa\":null,\"DataReqAgendamentoPlenario\":null,\"DistribuicaoSubcomissao\":null,\"Documentos\":null,\"GpAgendame"
+  ],
+  "PeticoesConjuntas": [
+   "[{\"autor\":null,\"dataEntrada\":null,\"descTipo\":null,\"id\":\"11\",\"leg\":\"XVI\",\"nr\":\"72\",\"publicacao\":null,\"sel\":\"1\",\"tipo\":null,\"titulo\":\"REFERENDO para as políticas migratórias\"}]",
+   "[{\"autor\":null,\"dataEntrada\":null,\"descTipo\":null,\"id\":\"11\",\"leg\":\"XV\",\"nr\":\"256\",\"publicacao\":null,\"sel\":\"2\",\"tipo\":null,\"titulo\":\"Reposição da comparticipação das vacinas antialérgicas em Portugal\"},{\"autor\":null,\"dataEntrada\":null,\"descTipo\":null,\"id\":\"11\",\"leg\":\"XV\",\"nr\":\"224\",\"publicacao\":null,\"sel\":\"2\",\"tipo\":null,\"titulo\":\"Comparticipação em material/medicamentos para pessoas com Epidermólise Bolhosa\"}]"
+  ],
+  "AnexosFase": [
+   "[{\"anexoFich\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526c4d445a6b4e474a6a4c57466d4d6a4d744e4467354f4330344f4751324c5755344e324a6b4e5449334e7a686b5969356b62324e34&fich=4e06d4bc-af23-4898-88d6-e87bd52778db.docx&Inline=true\",\"anexoNome\":\"Nota de admissibilidade\"}]",
+   "[{\"anexoFich\":\"http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259784e6d466d4e4459784c574d355a5749744e474a6a4d5331695a6d52694c5445785a54646d5a6d526d4e7a686a4e7935775a47593d&fich=f16af461-c9eb-4bc1-bfdb-11e7ffdf78c7.pdf&Inline=true\",\"anexoNome\":\"Redistribuição\"}]"
+  ],
+  "ObsFase": [
+   "\"Redistribuição da iniciativa à 13ª Comissão com conexão à 1.ª, com despacho de 30-09-2026\"",
+   "\"Redistribuição da iniciativa à 9.ª Comissão, com despacho de 15-10-2926\""
+  ],
+  "OevTextId": [
+   "\"105040\"",
+   "\"105059\""
+  ],
+  "TextosAprovados": [
+   "\"105040\"",
+   "\"105059\""
+  ],
+  "RecursoGP": [
+   "[\"PS\"]",
+   "[\"L\"]"
+  ]
+ },
+ "votacaoChaves": {
+  "ausencias": 26,
+  "data": 2340,
+  "descricao": 411,
+  "detalhe": 2025,
+  "id": 2340,
+  "publicacao": 137,
+  "resultado": 2340,
+  "reuniao": 2340,
+  "tipoReuniao": 2340,
+  "unanime": 337
+ },
+ "votacaoAmostras": {
+  "data": [
+   "\"2026-09-25\"",
+   "\"2026-10-09\"",
+   "\"2026-09-24\""
+  ],
+  "detalhe": [
+   "\"A Favor: <I>1-PS</I>, <I> L</I>, <I> BE</I>, <I> PAN</I>, <I> JPP</I>, <I> Pedro Delgado Alves (PS)</I><BR>Contra:<I>PSD</I>, <I> CH</I>, <I> IL</I>, <I> CDS-PP</I><BR>Abstenção:<I>PS</I>, <I> PCP</I>\"",
+   "\"A Favor: <I>PS</I>, <I> L</I>, <I> PCP</I>, <I> BE</I>, <I> JPP</I><BR>Contra:<I>PSD</I>, <I> CH</I>, <I> CDS-PP</I><BR>Abstenção:<I>IL</I>\"",
+   "\"A Favor: <I>PS</I>, <I> L</I>, <I> PCP</I>, <I> BE</I>, <I> PAN</I>, <I> JPP</I><BR>Contra:<I>PSD</I>, <I> CDS-PP</I><BR>Abstenção:<I>CH</I>, <I> IL</I>\""
+  ],
+  "id": [
+   "\"182922\"",
+   "\"193046\"",
+   "\"182893\""
+  ],
+  "resultado": [
+   "\"Rejeitado\"",
+   "\"Rejeitado\"",
+   "\"Rejeitado\""
+  ],
+  "reuniao": [
+   "\"6\"",
+   "\"10\"",
+   "\"5\""
+  ],
+  "tipoReuniao": [
+   "\"RP\"",
+   "\"RP\"",
+   "\"RP\""
+  ],
+  "descricao": [
+   "\"Requerimento, apresentado pelo JPP a solicitar a baixa à Comissão da Reforma do Estado e Poder Local, sem votação, por 60 dias, do Projeto de Lei n.º 747/XVII/2.ª (JPP)\"",
+   "\"Artigo 4.º - Proposta de alteração do JPP - Substituição do proémio do n.º 2 do artigo 34.º da Lei n.º 62/2013, de 26 de agosto\"",
+   "\"Artigo 4.º - Proposta de alteração do JPP - Substituição da alínea a), n.º 2 do artigo 34.º da Lei n.º 62/2013, de 26 de agosto\""
+  ],
+  "unanime": [
+   "\"unanime\"",
+   "\"unanime\"",
+   "\"unanime\""
+  ],
+  "publicacao": [
+   "[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"927537\",\"obs\":null,\"pag\":[\"88-88\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2025-07-12\",\"pubLeg\":\"XVII\",\"pubNr\":\"12\",\"pubSL\":\"1\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/01/012/2025-07-12/88?pgs=88&org=PLC\"}]",
+   "[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"927538\",\"obs\":null,\"pag\":[\"88-88\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2025-07-12\",\"pubLeg\":\"XVII\",\"pubNr\":\"12\",\"pubSL\":\"1\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/01/012/2025-07-12/88?pgs=88&org=PLC\"}]",
+   "[{\"debateDtReu\":null,\"idAct\":null,\"idDeb\":null,\"idInt\":null,\"idPag\":\"927539\",\"obs\":null,\"pag\":[\"89-89\"],\"pagFinalDiarioSupl\":null,\"pubdt\":\"2025-07-12\",\"pubLeg\":\"XVII\",\"pubNr\":\"12\",\"pubSL\":\"1\",\"pubTipo\":\"DAR I série\",\"pubTp\":\"D\",\"supl\":null,\"URLDiario\":\"https://debates.parlamento.pt/catalogo/r3/dar/01/17/01/012/2025-07-12/89?pgs=89&org=PLC\"}]"
+  ],
+  "ausencias": [
+   "[\"BE\"]",
+   "[\"BE\"]",
+   "[\"JPP\"]"
+  ]
+ },
+ "fases": {
+  "Entrada": 2414,
+  "Admissão": 2342,
+  "Anúncio": 2332,
+  "Apreciação": 656,
+  "Votação na generalidade": 1260,
+  "Baixa comissão para discussão": 865,
+  "Baixa comissão especialidade": 504,
+  "Baixa comissão distribuição inicial generalidade": 927,
+  "Audição promovida pelo PAR para a ALRAA": 75,
+  "Audição promovida pelo PAR para a ALRAM": 62,
+  "Audição promovida pelo PAR para o Governo da RAA": 76,
+  "Audição promovida pelo PAR para o Governo da RAM": 77,
+  "Parecer do Governo da RAA": 62,
+  "Parecer do Governo da RAM": 63,
+  "Parecer da ALRAM": 59,
+  "Parecer da ALRAA": 73,
+  "Discussão generalidade": 649,
+  "Requerimento Baixa Comissão sem Votação (Generalidade)": 76,
+  "Nova apreciação comissão generalidade": 66,
+  "Votação final": 70,
+  "Envio à Comissão para fixação da Redação final": 464,
+  "Publicação": 470,
+  "Processo de urgência": 12,
+  "Admissão Proposta de Alteração": 23,
+  "Votação na especialidade": 76,
+  "Votação final global": 361,
+  "Requerimento": 46,
+  "Decreto (Publicação)": 144,
+  "Envio para promulgação": 143,
+  "Promulgação": 137,
+  "Referenda": 136,
+  "Envio INCM": 554,
+  "Lei (Publicação DR)": 142,
+  "Apreciação de Decreto-Lei": 11,
+  "Votação global": 19,
+  "Resolução (Publicação DAR)": 427,
+  "Envio para Ratificação / Assinatura": 15,
+  "Resolução da AR (Publicação DR)": 426,
+  "Requerimento dispensa do prazo previsto Artº 157 RAR": 10,
+  "Votação Deliberação": 318,
+  "Deliberação (Publicação DAR)": 33,
+  "Requerimento avocação plenário": 28,
+  "Requerimento dispensa redação final": 24,
+  "Publicação em Separata": 86,
+  "Retirada da iniciativa": 30,
+  "Recurso da decisão do PAR": 6,
+  "Votação do recurso da decisão do PAR": 5,
+  "Nova Baixa Comissão para Discussão": 5,
+  "Requerimento de adiamento de Votação (Generalidade)": 3,
+  "Não admissão": 5,
+  "Nova audição promovida pelo PAR para o Governo da RAM\n": 1,
+  "Nova audição promovida pelo PAR para o Governo da RAA\n": 2,
+  "Despacho admissibilidade PAR": 4,
+  "Envio INCM para preparação do autógrafo": 4,
+  "Veto (Receção)": 6,
+  "Veto (Leitura)": 6,
+  "Veto (Publicação)": 6,
+  "Admissão Proposta de Alteração decreto": 6,
+  "Reapreciação do decreto": 5,
+  "Votação novo decreto": 5,
+  "Envio à comissão para fixação de redação final (2.ª versão)": 1,
+  "Decreto (2ª versão) (Publicação)": 5,
+  "Envio para promulgação (2ª versão)": 4,
+  "Promulgação (2ª versão)": 3,
+  "Referenda (2ª versão)": 3,
+  "Envio INCM (2ª versão)": 3,
+  "Constituição de uma Comissão de Inquérito": 1,
+  "Discussão especialidade": 9,
+  "Anúncio de conclusão": 2,
+  "Confirmação do decreto": 1,
+  "Requerimento de adiamento de Votação": 3
+ },
+ "comissoes": {
+  "8447|Comissão de Assuntos Constitucionais, Direitos, Liberdades e Garantias": 509,
+  "8456|Comissão de Trabalho, Segurança Social e Inclusão": 266,
+  "8459|Comissão da Reforma do Estado e Poder Local": 86,
+  "8455|Comissão de Saúde": 309,
+  "8452|Comissão de Economia e Coesão Territorial": 97,
+  "8451|Comissão de Orçamento, Finanças e Administração Pública": 306,
+  "8448|Comissão de Negócios Estrangeiros e Comunidades Portuguesas": 173,
+  "8460|Comissão de Infraestruturas, Mobilidade e Habitação": 274,
+  "8457|Comissão de Ambiente e Energia": 118,
+  "8454|Comissão de Educação e Ciência": 225,
+  "8458|Comissão de Cultura, Comunicação, Juventude e Desporto": 139,
+  "8453|Comissão de Agricultura e Pescas": 240,
+  "8449|Comissão de Defesa Nacional": 42,
+  "8450|Comissão de Assuntos Europeus": 21,
+  "8461|Comissão de Transparência e Estatuto dos Deputados": 23
+ }
+}
