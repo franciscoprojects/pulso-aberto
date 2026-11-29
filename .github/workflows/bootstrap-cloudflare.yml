@@ -2,8 +2,6 @@ name: Bootstrap Cloudflare
 # Cria (de forma idempotente) as bases D1. R2 fica de fora: exige ativação no painel (provável cartão). Não imprime segredos.
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/bootstrap-cloudflare.yml']
 permissions:
   contents: read
 env:
