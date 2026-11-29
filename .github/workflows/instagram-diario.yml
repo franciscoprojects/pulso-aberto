@@ -13,6 +13,9 @@ on:
       hoje:
         description: "Data a simular (AAAA-MM-DD, vazio = hoje)"
         required: false
+      mes:
+        description: "Ensaio: forçar o resumo mensal deste mês (AAAA-MM); não publica a menos que publicar=true"
+        required: false
       publicar:
         description: "Publicar mesmo que auto.json esteja inativo (true/false)"
         required: false
@@ -62,10 +65,12 @@ jobs:
           set -eu
           ARGS=""
           [ -n "$HOJE" ] && ARGS="--hoje $HOJE"
+          [ -n "$MES" ] && ARGS="$ARGS --mes $MES"
           node jobs/instagram/diario.mjs --dados "$RUNNER_TEMP/dados" --saida assets/posts --hora "$HORA" $ARGS
         env:
           HOJE: ${{ inputs.hoje }}
           HORA: ${{ needs.hora.outputs.hora }}
+          MES: ${{ inputs.mes }}
       - name: Guardar pacote (revisão)
         if: steps.ronda.outputs.pacote != ''
         uses: actions/upload-artifact@v4

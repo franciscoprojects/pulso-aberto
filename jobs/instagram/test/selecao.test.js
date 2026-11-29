@@ -57,3 +57,15 @@ test('fim de semana, modo eleitoral e veto', () => {
   assert.equal(semCartaoEstado(lei(315160, '2026-11-10')), true);
   assert.equal(semCartaoEstado(lei(7, '2026-11-10', { fase_atual: 'Reapreciação após veto' })), true);
 });
+
+test('resumo mensal: dia 1 às 19h com dados fechados; adia se dados antigos; só uma vez; só desde mensal_desde', () => {
+  const c = { ...cfg, mensal_desde: '2026-11' };
+  const base = { itens: [lei(1, '2026-11-25')], postsIG: [], config: c, hora: '19' };
+  assert.equal(planear({ ...base, hoje: '2026-12-01', consultadoEm: '2026-12-01' }).acao, 'mensal');
+  assert.deepEqual(planear({ ...base, hoje: '2026-12-01', consultadoEm: '2026-12-01' }).per, { ano: 2026, mes: 11 });
+  assert.equal(planear({ ...base, hoje: '2026-12-01', consultadoEm: '2026-11-27' }).acao, 'nada'); // dados não fechados
+  assert.equal(planear({ ...base, hoje: '2026-12-02', consultadoEm: '2026-12-02' }).acao, 'mensal'); // adiado 1 dia
+  assert.notEqual(planear({ ...base, hoje: '2026-12-02', consultadoEm: '2026-12-02', postsIG: [{ timestamp: '2026-12-01T19:00:00Z', caption: 'Resumo de novembro de 2026: x' }] }).acao, 'mensal');
+  assert.notEqual(planear({ ...base, hoje: '2026-11-01', consultadoEm: '2026-11-01' }).acao, 'mensal'); // outubro: antes de mensal_desde
+  assert.equal(planear({ ...base, hoje: '2026-12-07', consultadoEm: '2026-12-07' }).acao, 'individual'); // depois de 4 dias já não
+});

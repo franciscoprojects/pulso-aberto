@@ -4,7 +4,8 @@ import { readFileSync, readdirSync, existsSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planear, dataLisboa } from './src/selecao.mjs';
-import { carrosselLei, carrosselResumo, escrever } from './src/cartoes.mjs';
+import { carrosselLei, carrosselResumo, carrosselMensal, escrever } from './src/cartoes.mjs';
+import { estatisticasMes } from './src/mensal.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -45,18 +46,19 @@ async function agendadoPronto() {
   }
   return null;
 }
-const ag = config.modo_eleitoral ? null : await agendadoPronto();
+const mesForcado = arg('mes'); // só para ensaio: gera o resumo mensal desse mês (AAAA-MM) com os dados atuais
+const plano = mesForcado ? { acao: 'mensal', per: { ano: Number(mesForcado.slice(0, 4)), mes: Number(mesForcado.slice(5)) }, motivo: `ensaio forçado do resumo mensal ${mesForcado}` } : planear({ itens, hoje, postsIG: posts, publicadosIds, config, hora, consultadoEm: (meta.consultado_em ?? '').slice(0, 10) });
+const ag = config.modo_eleitoral || plano.acao === 'mensal' ? null : await agendadoPronto(); // o mensal tem prioridade sobre agendados
 if (ag) {
   console.log(`PLANO ${hoje}: agendado — ${ag.pacote}`);
   saidaGH('acao', 'agendado'); saidaGH('motivo', `pacote agendado ${ag.pacote}`); saidaGH('pacote', ag.pacote);
   process.exit(0);
 }
-const plano = planear({ itens, hoje, postsIG: posts, publicadosIds, config, hora });
 console.log(`PLANO ${hoje}: ${plano.acao} — ${plano.motivo}`);
 saidaGH('acao', plano.acao); saidaGH('motivo', plano.motivo.replace(/\n/g, ' '));
 if (plano.acao === 'nada') { saidaGH('pacote', ''); process.exit(0); }
 const ctx = { consultadoEm: meta.consultado_em };
-const pacote = plano.acao === 'individual' ? carrosselLei(plano.item, ctx) : carrosselResumo(plano.semana, ctx);
+const pacote = plano.acao === 'individual' ? carrosselLei(plano.item, ctx) : plano.acao === 'mensal' ? carrosselMensal(estatisticasMes(itens, plano.per), ctx) : carrosselResumo(plano.semana, ctx);
 const pasta = path.join(saida, pacote.slug);
 await escrever(pacote, pasta);
 console.log('Pacote:', pasta);

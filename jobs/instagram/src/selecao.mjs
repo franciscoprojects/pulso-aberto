@@ -3,6 +3,8 @@
 export const TIPOS_LEI = ['Proposta de Lei', 'Projeto de Lei'];
 export const ESTADOS_VOTACAO_OK = ['ok', 'inferido_unanime'];
 const DIA = 86400000;
+import { mesAnterior, ultimoDia } from './mensal.mjs';
+const MESES_PT = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
 export const dataLisboa = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 const ms = (iso) => Date.parse(iso + 'T00:00:00Z');
@@ -29,12 +31,21 @@ export const semCartaoEstado = (i) => SEM_ESTADO_IDS.includes(String(i.id)) || /
  * @param {{itens:object[], hoje:string, postsIG:{timestamp:string, caption:string}[], publicadosIds?:Set<string>, config:object}} a
  * @returns {{acao:'individual'|'resumo'|'nada', item?:object, semana?:object, motivo:string}}
  */
-export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), config, hora = '19' }) {
+export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), config, hora = '19', consultadoEm = null }) {
   if (config.modo_eleitoral) return { acao: 'nada', motivo: 'modo eleitoral ativo' };
   // Dia 1 = resumo mensal às 19h; a publicação normal do dia (lei ou resumo semanal) passa para as 14h.
   const dia1 = hoje.endsWith('-01');
   if (hora === '14' && !dia1) return { acao: 'nada', motivo: 'ronda das 14h só existe no dia 1' };
-  if (hora === '19' && dia1) return { acao: 'nada', motivo: 'dia 1, 19h: vez do resumo mensal (conteúdo agendado)' };
+  if (hora === '19' && Number(hoje.slice(8)) <= 4) { // resumo mensal: dia 1 às 19h; se os dados não estiverem fechados, adia até 3 dias úteis
+    const per = mesAnterior(hoje); const chave = `${per.ano}-${String(per.mes).padStart(2, '0')}`;
+    const nome = `${MESES_PT[per.mes - 1]} de ${per.ano}`;
+    const feito = postsIG.some((p) => (p.caption ?? '').startsWith(`Resumo de ${nome}`));
+    if (chave >= (config.mensal_desde ?? '9999-99') && !feito) {
+      if (consultadoEm && consultadoEm >= ultimoDia(per)) return { acao: 'mensal', per, motivo: `resumo mensal de ${nome}` };
+      return { acao: 'nada', motivo: `resumo mensal de ${nome} adiado: dados ainda não fechados a ${ultimoDia(per)} (consultado ${consultadoEm})` };
+    }
+    if (dia1) return { acao: 'nada', motivo: 'dia 1, 19h: vez do resumo mensal (já publicado ou fora do âmbito)' };
+  }
   const dow = diaSemana(hoje); // 0 = segunda ... 5 = sábado, 6 = domingo
   const posts = postsIG.map((p) => ({ dia: dataLisboa(new Date(p.timestamp)), caption: p.caption ?? '' }));
   if (posts.filter((p) => p.dia === hoje).length >= config.max_por_dia) return { acao: 'nada', motivo: 'já houve publicação hoje' };
