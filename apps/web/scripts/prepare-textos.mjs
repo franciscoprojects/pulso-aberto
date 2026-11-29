@@ -16,14 +16,17 @@ const vars = {
 };
 mkdirSync(DESTINO, { recursive: true });
 const falhas = [];
+const pendentes = []; // textos de origem que ainda têm nota interna (pendência jurídica)
 for (const f of readdirSync(ORIGEM).filter((x) => x.endsWith('.md') && x !== 'README.md')) {
   let t = readFileSync(join(ORIGEM, f), 'utf8');
-  t = t.split('\n').filter((l) => !/^\*?Nota interna/i.test(l.trim())).join('\n');
+  if (/Nota interna/i.test(t)) pendentes.push(f);
+  t = t.split('\n').filter((l) => !/^[-*\s]*[\[*]*Nota interna/i.test(l.trim())).join('\n');
   t = t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in vars ? vars[k] : (falhas.push(`${f}: variável desconhecida ${k}`), m)));
   if (/Nota interna/i.test(t)) falhas.push(`${f}: nota interna por remover`);
   writeFileSync(join(DESTINO, f), t);
 }
 if (cfg.publico) {
+  if (pendentes.length) falhas.push(`publico=true mas há notas internas por resolver em: ${pendentes.join(', ')}`);
   if (!cfg.EMAIL_CONTACTO) falhas.push('publico=true mas EMAIL_CONTACTO vazio');
 }
 if (falhas.length) { console.error(falhas.join('\n')); process.exit(1); }
