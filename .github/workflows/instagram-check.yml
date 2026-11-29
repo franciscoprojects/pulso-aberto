@@ -1,0 +1,20 @@
+name: instagram-check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+    steps:
+      - name: Verificar token
+        run: |
+          set -u
+          if [ -z "${IG_TOKEN:-}" ]; then echo "SECRET INSTAGRAM_TOKEN AUSENTE"; exit 1; fi
+          echo "Secret presente (tamanho ${#IG_TOKEN})"
+          api() { curl -sS -G "https://graph.facebook.com/v21.0/$1" --data-urlencode "access_token=$IG_TOKEN" ${2:+--data-urlencode "$2"}; echo; }
+          echo "--- me"; api me "fields=id,name"
+          echo "--- contas Instagram do portfolio"; api 1639060113780063/instagram_business_accounts "fields=id,username"
+          echo "--- owned_instagram_accounts"; api 1639060113780063/owned_instagram_accounts "fields=id,username"
