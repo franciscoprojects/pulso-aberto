@@ -36,7 +36,7 @@ test('resolução com dois pontos: copia as alíneas até à data/local', () => 
 test('resolução sem dois pontos (entre aspas): copia o dispositivo', () => {
   const t = 'o seguinte projeto de resolução: “A Assembleia da República resolve, nos termos da alínea b) do artigo 163.º e do n.º 5 do artigo 166.º da Constituição, dar assentimento à deslocação de Sua Excelência o Presidente da República a Roma, nos dias 17 e 18 de maio.” Palácio de São Bento, 3 de junho de 2025.';
   const r = extrairResumo(t, 'Projeto de Resolução');
-  assert.equal(r.texto, 'dar assentimento à deslocação de Sua Excelência o Presidente da República a Roma, nos dias 17 e 18 de maio.');
+  assert.equal(r.texto, '[…] dar assentimento à deslocação de Sua Excelência o Presidente da República a Roma, nos dias 17 e 18 de maio.');
 });
 test('tipos que não são lei nem resolução → null; textos longos são cortados com marca […]', () => {
   assert.equal(extrairResumo(LEI, 'Apreciação Parlamentar'), null);
@@ -50,4 +50,10 @@ test('resolução que "recomenda ao Governo que:" (com rodapé de página no mei
 });
 test('o título "Recomenda ao Governo…" não é tomado pela parte resolutiva', () => {
   assert.equal(extrairResumo('Recomenda ao Governo a adoção de medidas para melhorar o acesso\nExposição de motivos: O acesso é importante.', 'Projeto de Resolução'), null);
+});
+test('rodapés de outros grupos parlamentares (morada, email, telefone) não entram no texto', () => {
+  const t = 'a Assembleia da República recomende ao Governo que:\nPalácio de São Bento, 1249-068 Lisboa | gabinete@cds.parlamento.pt | (+351) 213 917 587\nEstude formas de eliminar o ónus financeiro.\nPalácio de São Bento, 3 de junho de 2025';
+  assert.equal(extrairResumo(t, 'Projeto de Resolução').texto, 'Estude formas de eliminar o ónus financeiro.');
+  const t2 = 'resolve, nos termos do n.º 5 do artigo 166.º da Constituição, que a Comissão Permanente é composta por 46 Deputados.\nPalácio de São Bento, 3 de junho de 2025';
+  assert.equal(extrairResumo(t2, 'Projeto de Resolução').texto, '[…] que a Comissão Permanente é composta por 46 Deputados.');
 });

@@ -1,7 +1,7 @@
 {
   "site": {
-    "versao": "0.5",
-    "hash": "f94afe04eaf7f950fbd6c06a38ae8db6f1b61df50225fe6668571df9713dfaf7"
+    "versao": "0.6",
+    "hash": "ca41dd0acab775407d7649c281aaa52e51e775d134a89be548525a004b958995"
   },
   "estatisticas-textos": {
     "versao": "1.0",
@@ -12,8 +12,8 @@
     "hash": "b4cdeea14539446b512a5eaf9bfcf76648f66964cb5384161061722b8739bee6"
   },
   "metodologia-dados": {
-    "versao": "0.2",
-    "hash": "8bb583a607dbdac59223d06a18bc8bc057d5ddf11d6aa442ec617e9707f00fd1"
+    "versao": "0.3",
+    "hash": "b86d51deac2527ad9947e9a7367737e7c32c98f0c169616f56770d6079c7c3fc"
   },
   "metodologia-estatisticas": {
     "versao": "0.2",
@@ -28,8 +28,8 @@
     "hash": "7a3d3b5db33d04891d17a5c09155998f5be4d039a75de434feb49ba4c1e1cf3a"
   },
   "fontes-e-reutilizacao-de-dados": {
-    "versao": "0.2",
-    "hash": "787bbb67c4a6a064c879050182f4eb827cd6dce20bf8c1781307f0ea84019a79"
+    "versao": "0.3",
+    "hash": "66091d7947bf4f71b7b89bdb0bcc86c42280eb893a901a1ab3a997323531e663"
   },
   "enquadramento-legal": {
     "versao": "0.1",

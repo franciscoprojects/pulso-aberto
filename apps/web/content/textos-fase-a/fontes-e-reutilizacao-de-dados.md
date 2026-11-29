@@ -8,6 +8,7 @@ Segundo a página de dados abertos do Parlamento, os dados podem ser reutilizado
 - Cada página com dados oficiais indica: «Fonte: Assembleia da República, dados abertos. Consultado em {{DATA_CONSULTA_AR}}.»
 - Cada proposta tem uma ligação para o registo oficial no parlamento.pt.
 - Não alteramos o sentido da informação. Quando resumimos ou classificamos (por exemplo, o "estado" da proposta), dizemos que é uma leitura nossa e explicamos a regra em «Metodologia dos dados».
+- Os documentos oficiais das propostas (os que a Assembleia publica ligados a cada iniciativa) são lidos por um programa, que copia um trecho curto, sem alterações, para a página da proposta, com a indicação da fonte e a ligação para o documento completo. Não guardamos nem republicamos os documentos.
 - Não usamos o símbolo da Assembleia da República nem sugerimos qualquer afiliação.
 
 

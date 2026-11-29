@@ -1,12 +1,14 @@
 // Resumo oficial EXTRATIVO: copia, sem alterar o sentido nem reescrever, o trecho do documento oficial que diz
 // o que a iniciativa determina. Nunca gera texto novo. Se não encontrar, devolve null (campo "indisponível").
-export const REGRA = 1;
+export const REGRA = 2;
 const MAX = 900;
 
 const RODAPE = /Assembleia da República\s*[-–]\s*Palácio de S(?:ão|\.)\s*Bento[^@]{0,140}?@\S+(?:\s*[-–]\s*\S+)?/g;
-const limpar = (s) => s.replace(RODAPE, ' ').replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
+const RODAPE2 = /Palácio de S(?:ão|\.)\s*Bento[^@]{0,200}?(?:@|www\.)\S+(?:\s*[|-]?\s*(?:\(\+351\)\s*)?\d[\d ]{7,14}\d)?/g;
+const limpar = (s) => s.replace(RODAPE, ' ').replace(RODAPE2, ' ').replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
 /** Corta em fim de frase (ou, se não houver, na última palavra) e marca o corte. */
-function cortar(s) {
+function cortar(s0) {
+  const s = /^[a-zà-ú](?!\))/.test(s0) ? `[…] ${s0}` : s0; // começa a meio de uma frase
   if (s.length <= MAX) return { texto: s, truncado: false };
   const parte = s.slice(0, MAX); const f = Math.max(parte.lastIndexOf('. '), parte.lastIndexOf('; '), parte.lastIndexOf(': '));
   return { texto: `${(f > MAX * 0.5 ? parte.slice(0, f + 1) : parte.slice(0, parte.lastIndexOf(' ')))} […]`, truncado: true };
