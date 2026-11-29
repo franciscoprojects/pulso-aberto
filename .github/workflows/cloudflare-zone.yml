@@ -1,0 +1,47 @@
+name: cloudflare-zone
+on:
+  workflow_dispatch:
+    inputs:
+      dominio:
+        description: Domínio a criar como zona (idempotente)
+        default: pulsoaberto.pt
+permissions:
+  contents: read
+jobs:
+  zona:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DOMINIO: ${{ inputs.dominio }}
+    steps:
+      - name: Verificar token e permissões
+        run: |
+          set -eu
+          api() { curl -sS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
+          V=$(api "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/tokens/verify")
+          echo "$V" | python3 -c 'import sys,json;d=json.load(sys.stdin);print("verify:",d.get("success"),d.get("result",{}).get("status"),d.get("result",{}).get("expires_on"),d.get("errors"))'
+          TID=$(echo "$V" | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"]["id"])')
+          api "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/tokens/$TID" | python3 -c '
+          import sys,json
+          d=json.load(sys.stdin)
+          for p in d.get("result",{}).get("policies",[]):
+              print("POLITICA", p.get("effect"), sorted(x["name"] for x in p.get("permission_groups",[])))
+          print("erros:", d.get("errors"))'
+      - name: Criar/obter zona
+        run: |
+          set -eu
+          api() { curl -sS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
+          Z=$(api "https://api.cloudflare.com/client/v4/zones?name=$DOMINIO")
+          N=$(echo "$Z" | python3 -c 'import sys,json;print(len(json.load(sys.stdin).get("result",[])))')
+          if [ "$N" = "0" ]; then
+            Z=$(api -X POST "https://api.cloudflare.com/client/v4/zones" --data "{\"name\":\"$DOMINIO\",\"account\":{\"id\":\"$CF_ACCOUNT\"},\"type\":\"full\"}")
+            echo "criada"
+            Z=$(echo "$Z" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(json.dumps({"result":[d["result"]] if d.get("result") else [],"errors":d.get("errors")}))')
+          fi
+          echo "$Z" | python3 -c '
+          import sys,json
+          d=json.load(sys.stdin)
+          print("erros:", d.get("errors"))
+          for z in d.get("result",[]):
+              print("ZONA", z["name"], "estado:", z["status"], "plano:", z.get("plan",{}).get("name"), "NS:", z.get("name_servers"), "NS atuais:", z.get("original_name_servers"))'
