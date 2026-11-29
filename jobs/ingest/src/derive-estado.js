@@ -10,6 +10,8 @@ import { norm } from './texto.js';
  */
 const FASES_VOTO_UNICO = new Set(['votacao deliberacao', 'votacao final', 'votacao global']);
 
+const ePublicacaoDR = (e) => e.n.includes('publicacao dr');
+
 export function derivarEstado(ini) {
   const eventos = [...ini.eventos].sort((a, b) => (a.data ?? '').localeCompare(b.data ?? ''));
   const fases = eventos.map((e) => ({ ...e, n: norm(e.fase) }));
@@ -20,7 +22,9 @@ export function derivarEstado(ini) {
       .sort((a, b) => (a.data ?? '').localeCompare(b.data ?? ''));
   const ultima = (arr) => (arr.length ? arr[arr.length - 1] : null);
 
-  const publicada = fases.some((e) => e.n.includes('publicacao'));
+  // Só conta a publicação no Diário da República ("Lei (Publicação DR)", "Resolução da AR (Publicação DR)").
+  // "Decreto (Publicação)", "Publicação" e "(Publicação DAR)" são publicações no DAR, não entrada em vigor.
+  const publicada = fases.some(ePublicacaoDR);
   const fecho = (r, marco, decisao, voto) => ({
     marco: publicada && marco !== 'encerrada' && decisao !== null ? 'publicada' : marco,
     decisao,
@@ -68,7 +72,7 @@ export function derivarEstado(ini) {
 
 function marcoPelaUltimaFase(fases) {
   const tem = (s) => fases.some((e) => e.n.includes(s));
-  if (tem('publicacao')) return 'publicada';
+  if (fases.some(ePublicacaoDR)) return 'publicada';
   if (tem('discussao') ) return 'debate';
   if (tem('baixa comissao') || tem('comissao')) return 'em_comissao';
   if (tem('admissao') || tem('anuncio')) return 'admitida';

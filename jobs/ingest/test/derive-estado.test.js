@@ -18,8 +18,19 @@ test('R2 votação final global aprovada → votada_final', () => {
 });
 
 test('R2 + publicação → marco publicada, decisão mantém-se', () => {
-  const r = lei(ev('Votação final global', '2026-03-01', [vot('f', 'Aprovado')]), ev('Publicação', '2026-04-01'));
+  const r = lei(ev('Votação final global', '2026-03-01', [vot('f', 'Aprovado')]), ev('Lei (Publicação DR)', '2026-04-01'));
   assert.deepEqual([r.marco, r.decisao], ['publicada', 'aprovada']);
+});
+
+test('publicação no DAR (decreto, "Publicação") não é publicação em Diário da República (PL 72/XVII)', () => {
+  const r = lei(ev('Votação final global', '2026-03-01', [vot('f', 'Aprovado')]), ev('Decreto (Publicação)', '2026-03-10'),
+    ev('Publicação', '2026-03-11'), ev('Envio para promulgação', '2026-03-12'));
+  assert.deepEqual([r.marco, r.decisao], ['votada_final', 'aprovada']);
+});
+
+test('R8 sem votação: só publicação no DAR não dá "publicada"', () => {
+  const r = lei(ev('Entrada', '2026-01-01'), ev('Publicação', '2026-01-05'));
+  assert.equal(r.marco, 'entrada');
 });
 
 test('R4 generalidade rejeitada → encerrada/rejeitada', () => {
