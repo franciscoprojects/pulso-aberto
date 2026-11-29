@@ -2,6 +2,7 @@
   "nome": "Pulso Aberto",
   "assinatura": "Um projeto TOP — Transparência e Opinião Pública",
   "EMAIL_CONTACTO": "contacto@pulsoaberto.pt",
-  "publico": false,
-  "EMAIL_PRIVACIDADE": "privacidade@pulsoaberto.pt"
+  "publico": true,
+  "EMAIL_PRIVACIDADE": "privacidade@pulsoaberto.pt",
+  "WEB_ANALYTICS_TOKEN": "50f9255a0fa448bd80bad26b6f95ebe5"
 }

@@ -1,6 +1,8 @@
 ---
 import { meta, versao } from '../lib/dados.js';
 import { fmtData } from '../lib/etiquetas.js';
+import cfg from '../../site.config.json';
+const canonico = new URL(Astro.url.pathname, Astro.site ?? 'https://pulsoaberto.pt').href;
 const { titulo, descricao = 'As propostas da Assembleia da República em linguagem clara: fase, proponentes e votação por partido, com ligação ao registo oficial.' } = Astro.props;
 const completo = titulo ? `${titulo} · Pulso Aberto` : 'Pulso Aberto';
 const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privacidade/', 'Privacidade'], ['/neutralidade-e-financiamento/', 'Neutralidade e financiamento'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados'], ['/enquadramento-legal/', 'Enquadramento legal'], ['/o-que-vai-mudar/', 'O que vai mudar'], ['/contacto/', 'Contacto']];
@@ -14,6 +16,7 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   <script is:inline>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
   <meta name="description" content={descricao} />
   {!versao.publico && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonico} />
   <meta property="og:title" content={completo} />
   <meta property="og:description" content={descricao} />
   <meta property="og:type" content="website" />
@@ -75,5 +78,6 @@ const links = [['/sobre/', 'Sobre'], ['/metodologia/', 'Metodologia'], ['/privac
   b.hidden=false;mostrar();
   b.addEventListener('click',function(){var n=O[(O.indexOf(atual())+1)%3];if(n==='auto')delete R.dataset.theme;else R.dataset.theme=n;try{if(n==='auto')localStorage.removeItem('tema');else localStorage.setItem('tema',n);}catch(e){}mostrar();});})();
   </script>
+  {versao.publico && cfg.WEB_ANALYTICS_TOKEN && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfg.WEB_ANALYTICS_TOKEN })}></script>}
 </body>
 </html>

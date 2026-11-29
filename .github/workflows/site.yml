@@ -41,7 +41,7 @@ jobs:
       - name: Verificar publicação (sem cookies, páginas e índice acessíveis)
         run: |
           set -eu
-          U=https://pulso-aberto-site.pulsoaberto.workers.dev
+          U=https://pulsoaberto.pt
           for i in $(seq 1 18); do curl -sS -o /dev/null --max-time 15 "$U/" 2>/dev/null && break; echo "a aguardar TLS/propagação ($i)"; sleep 10; done
           for p in / /sobre/ /privacidade/ /versao/ /indice.json /sitemap.xml /robots.txt; do
             c=$(curl -sS --retry 3 --retry-all-errors --retry-delay 5 -o /dev/null -D /tmp/h -w '%{http_code}' "$U$p"); echo "$p -> $c set-cookie: $(grep -ci '^set-cookie' /tmp/h || true)"
@@ -50,7 +50,8 @@ jobs:
           P=$(curl -sS "$U/indice.json" | python3 -c 'import sys,json;print(json.load(sys.stdin)[0]["id"])')
           c=$(curl -sS -o /dev/null -w '%{http_code}' "$U/p/$P/"); echo "/p/$P/ -> $c"; [ "$c" = 200 ]
           echo "robots: $(curl -sS $U/robots.txt | tr '\n' ' ')"
-          curl -sS "$U/" | grep -o '<meta name="robots"[^>]*>' || echo "SEM noindex"
+          if curl -sS "$U/" | grep -q 'name="robots"'; then echo "AINDA COM noindex"; exit 1; fi
+          curl -sS "$U/" | grep -q 'cloudflareinsights' && echo "beacon presente" || echo "SEM beacon"
           for h in pulsoaberto.pt www.pulsoaberto.pt; do
             c=$(curl -sS --retry 6 --retry-all-errors --retry-delay 10 -o /dev/null -D /tmp/h2 -w '%{http_code}' "https://$h/" || echo erro); echo "domínio $h -> $c set-cookie: $(grep -ci '^set-cookie' /tmp/h2 || true)"
           done
