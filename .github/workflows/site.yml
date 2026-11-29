@@ -38,3 +38,16 @@ jobs:
       - name: Publicar
         working-directory: apps/web
         run: npx wrangler deploy
+      - name: Verificar publicação (sem cookies, páginas e índice acessíveis)
+        run: |
+          set -eu
+          U=https://pulso-aberto-site.pulsoaberto.workers.dev
+          sleep 5
+          for p in / /sobre/ /privacidade/ /versao/ /indice.json /sitemap.xml /robots.txt; do
+            c=$(curl -sS -o /dev/null -D /tmp/h -w '%{http_code}' "$U$p"); echo "$p -> $c set-cookie: $(grep -ci '^set-cookie' /tmp/h || true)"
+            [ "$c" = 200 ] || exit 1
+          done
+          P=$(curl -sS "$U/indice.json" | python3 -c 'import sys,json;print(json.load(sys.stdin)[0]["id"])')
+          c=$(curl -sS -o /dev/null -w '%{http_code}' "$U/p/$P/"); echo "/p/$P/ -> $c"; [ "$c" = 200 ]
+          echo "robots: $(curl -sS $U/robots.txt | tr '\n' ' ')"
+          curl -sS "$U/" | grep -o '<meta name="robots"[^>]*>' || echo "SEM noindex"
