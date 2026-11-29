@@ -40,7 +40,7 @@ Proposta (ver protótipo): hero com título + uma linha; carrossel de objetivos;
 Não remover o aviso global «Votações em preparação» sem a decisão jurídica já tomada; reduzi-o a uma linha. Retirar apenas a repetição na própria página inicial.
 
 ### 2.3 Carrossel de objetivos
-Cinco frases, cada uma com ligação à página que a sustenta (regra: **só entra frase que se prove numa página pública**):
+Cinco frases curtas (≤ 12 palavras, para caberem em 3 s), cada uma com página que a sustenta (regra: **só entra frase que se prove numa página pública**):
 1. «Todas as propostas da Assembleia da República, num só lugar e em linguagem clara.» (Dados/Metodologia)
 2. «Para cada proposta: em que fase está, quem a apresentou e como votou cada partido.» (página de proposta)
 3. «Cada página liga ao registo oficial. Confirme sempre na fonte.» (Fontes e reutilização)
