@@ -8,9 +8,9 @@ const fasesDe = (r) => [...r.IniEventos].sort((a, b) => (a.DataFase ?? '').local
 const cont = {}; const exemplos = {};
 for (const r of todos) {
   const n = normalizarIniciativa(r, ctx); const f = fasesDe(r);
-  if (r.IniNr === '72' && r.IniDescTipo?.startsWith('Proposta de Lei')) console.log('PL72', JSON.stringify({ id: r.IniId, tipo: r.IniDescTipo, marco: n.marco, decisao: n.decisao, regra: n.regra_estado ?? n.regra, fases: f }));
+  if (r.IniNr === '72' && r.IniDescTipo?.startsWith('Proposta de Lei')) console.log('PL72', JSON.stringify({ id: r.IniId, tipo: r.IniDescTipo, marco: n.ini.marco, decisao: n.ini.decisao, regra: n.regra_estado ?? n.regra, fases: f }));
   const ultima = f[f.length - 1] ?? '';
-  const k = `${n.marco}|${n.decisao}|ultima=${ultima}`;
+  const k = `${n.ini.marco}|${n.ini.decisao}|ultima=${ultima}`;
   cont[k] = (cont[k] ?? 0) + 1; (exemplos[k] ??= []).push(r.IniId);
 }
 for (const [k, v] of Object.entries(cont).filter(([k]) => k.startsWith('publicada')).sort((a, b) => b[1] - a[1])) console.log(v, k, exemplos[k].slice(0, 2).join(','));
