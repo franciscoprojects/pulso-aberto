@@ -34,24 +34,27 @@ const FRASES = [
   <section id="p-propostas" role="tabpanel" aria-labelledby="t-propostas" tabindex="-1">
     <h2 class="visually-hidden" id="propostas">Propostas da XVII Legislatura</h2>
     <p class="mut pequeno">Dados até {fmtData(meta.max_data_fase)}. Consultados à Assembleia em {consulta(meta).texto}.</p>
-    <form id="filtros" class="filtros" aria-label="Filtrar propostas" onsubmit="return false">
+    <form id="filtros" class="filtros" aria-label="Filtrar propostas" onsubmit="return false" data-partidos={JSON.stringify(partidos)} data-ref={meta.max_data_fase}>
       <label>Pesquisar<input type="search" id="f-q" placeholder="Palavras do título" autocomplete="off" /></label>
-      <div class="principais">
-        <label>Proponente<select id="f-autor"><option value="">Todos</option>{partidos.map((p) => <option value={p}>{p}</option>)}<option value="Governo">Governo</option><option value="outros">Outros (PAR, regiões, comissões, cidadãos)</option></select></label>
-        <label>Tipo<select id="f-tipo"><option value="">Todos</option></select></label>
+      <div class="grelha">
+        <div class="campo"><span class="rot" id="l-autor">Proponente</span><div class="multi" id="m-autor"></div></div>
+        <div class="campo"><span class="rot" id="l-tipo">Tipo</span><div class="multi" id="m-tipo"></div></div>
       </div>
       <details class="mais" id="mais-filtros"><summary>Mais filtros</summary>
-        <div class="campos">
-          <label>Comissão<select id="f-comissao"><option value="">Todas</option></select></label>
-          <fieldset class="par"><legend>Posição de um partido na votação</legend>
-            <select id="f-vpartido" aria-label="Partido"><option value="">Partido</option>{partidos.map((p) => <option value={p}>{p}</option>)}</select>
-            <select id="f-vposicao" aria-label="Posição" disabled><option value="favor">A favor</option><option value="contra">Contra</option><option value="abstencao">Abstenção</option></select>
-          </fieldset>
-          <label>Ordenar<select id="f-ordem"><option value="u">Última atualização</option><option value="e">Data de entrada</option></select></label>
+        <div class="grelha">
+          <div class="campo largo"><span class="rot" id="l-comissao">Comissão</span><div class="multi" id="m-comissao"></div></div>
+          <div class="campo"><span class="rot" id="l-partido">Partidos na votação</span><div class="multi" id="m-partido"></div></div>
+          <label class="campo">Posição na votação<select id="f-vposicao" disabled><option value="favor">A favor</option><option value="contra">Contra</option><option value="abstencao">Abstenção</option></select></label>
+          <label class="campo">Data a filtrar<select id="f-dtipo"><option value="u">Última fase</option><option value="e">Entrada</option><option value="v">Votação</option></select></label>
+          <div class="datas"><label class="campo">De<input type="date" id="f-de" /></label><label class="campo">Até<input type="date" id="f-ate" /></label></div>
+          <div class="atalhos largo" role="group" aria-label="Períodos rápidos">
+            <button type="button" data-atalho="30">Últimos 30 dias</button><button type="button" data-atalho="365">Últimos 12 meses</button><button type="button" data-atalho="ano">Este ano</button>
+          </div>
         </div>
-        <p class="pequeno mut" id="f-ajuda-voto">A posição só se aplica depois de escolher um partido.</p>
+        <p class="pequeno mut" id="f-ajuda-voto">Dentro de cada filtro, as opções somam-se (PS ou PSD); entre filtros diferentes, todas têm de se verificar. A posição só se aplica depois de escolher partidos; com vários, basta um deles ter essa posição. As datas usam os dias referidos nos dados (votação: só propostas votadas).</p>
       </details>
     </form>
+    <ul class="ativos" id="ativos" aria-label="Filtros ativos" hidden></ul>
 
     <ul class="chips" id="chips" aria-label="Estado da proposta" data-estados={JSON.stringify(estadosComCasos)}></ul>
     <details class="pequeno glossario"><summary>O que significa cada estado</summary>
@@ -68,6 +71,7 @@ const FRASES = [
       <p id="resumo" role="status" aria-live="polite" class="mut pequeno" tabindex="-1">A carregar propostas…</p>
       <div class="barra-dir">
         <button type="button" id="f-limpar" class="pequeno" hidden>Limpar filtros</button>
+        <label class="pp">Ordenar<select id="f-ordem"><option value="u">Última atualização</option><option value="e">Data de entrada</option></select></label>
         <label class="pp">Por página<select id="f-pp"><option>10</option><option>20</option><option>30</option></select></label>
       </div>
     </div>
@@ -103,20 +107,33 @@ const FRASES = [
   .tabs [role="tab"]:hover { color:var(--fg); border-color:transparent; }
   .tabs [role="tab"][aria-selected="true"] { background:var(--sel); color:var(--fg); border-color:var(--bd); border-bottom:3px solid var(--pri); }
   .tabs-js .so-sem-js { display:none; } [role="tabpanel"][hidden] { display:none; }
-  /* filtros */
-  .filtros { display:grid; gap:.6rem; } .principais { display:grid; gap:.6rem; grid-template-columns:1fr 1fr; }
-  @media (max-width: 30rem) { .principais { grid-template-columns:1fr; } }
-  .mais .campos { display:grid; gap:.6rem; grid-template-columns:1fr; padding:.2rem 0 .4rem; } @media (min-width: 40rem) { .mais .campos { grid-template-columns:repeat(3,1fr); } }
-  label, fieldset.par { display:flex; flex-direction:column; font-size:.9rem; gap:.25rem; }
-  fieldset.par { border:0; padding:0; margin:0; } fieldset.par legend { padding:0; margin-bottom:.25rem; } fieldset.par select + select { margin-top:.35rem; }
+  /* filtros: grelha de 2 colunas iguais (1 coluna em ecrã estreito); todos os campos com a mesma altura */
+  .filtros { display:grid; gap:.6rem; }
+  .grelha { display:grid; gap:.6rem; grid-template-columns:repeat(2,minmax(0,1fr)); } .mais .grelha { padding:.2rem 0 .4rem; }
+  @media (max-width: 30rem) { .grelha { grid-template-columns:1fr; } }
+  .grelha .largo { grid-column:1/-1; } .datas { display:grid; gap:.6rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  label, .campo { display:flex; flex-direction:column; font-size:.9rem; gap:.25rem; min-width:0; }
   input, select, button { font:inherit; padding:.45rem .55rem; border:1px solid var(--ctl); border-radius:6px; background:var(--card); color:var(--fg); max-width:100%; min-height:44px; }
+  input[type="date"] { min-width:0; width:100%; }
   button { cursor:pointer; } button[hidden] { display:none; }
   summary { cursor:pointer; min-height:44px; display:flex; align-items:center; color:var(--pri); }
+  .atalhos { display:flex; flex-wrap:wrap; gap:.5rem; } .atalhos button { border-radius:999px; padding:.4rem .9rem; }
+  /* multisseleção: botão + painel de caixas de seleção */
+  .multi { position:relative; }
+  .multi-btn { width:100%; display:flex; align-items:center; justify-content:space-between; gap:.5rem; text-align:left; }
+  .multi-btn .val { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .multi-btn::after { content:""; flex:none; width:.5rem; height:.5rem; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); }
+  .multi-btn[aria-expanded="true"]::after { transform:rotate(225deg); }
+  .multi-painel { position:absolute; z-index:20; left:0; right:0; top:calc(100% + 4px); max-height:18rem; overflow:auto; background:var(--card); border:1px solid var(--ctl); border-radius:8px; padding:.25rem; box-shadow:0 6px 18px rgba(0,0,0,.2); } .multi-painel[hidden] { display:none; }
+  .op { flex-direction:row; align-items:center; gap:.6rem; min-height:44px; padding:.25rem .5rem; border-radius:6px; font-size:.95rem; cursor:pointer; } .op:hover { background:var(--sel); }
+  .op input { flex:none; min-height:0; width:20px; height:20px; padding:0; accent-color:var(--pri); } .op .n { margin-left:auto; padding-left:.5rem; color:var(--mut); } .op.zero { opacity:.55; }
+  .ativos { display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; margin:.6rem 0 0; padding:0; } .ativos[hidden] { display:none; }
+  .ativos button { border-radius:999px; padding:.3rem .8rem; } .ativos button span { margin-left:.35rem; }
   .chips { display:flex; gap:.5rem; margin:.7rem 0 .2rem; padding:2px 16px; margin-left:-16px; margin-right:-16px; list-style:none; overflow-x:auto; scrollbar-width:none; }
   @media (min-width: 40rem) { .chips { flex-wrap:wrap; margin-left:0; margin-right:0; padding:0; overflow:visible; } }
   .chips button { white-space:nowrap; padding:.4rem .9rem; border-radius:999px; } .chips b { font-weight:700; }
   .chips button[aria-pressed="true"] { background:var(--sel); border-color:var(--pri); box-shadow:inset 0 0 0 1px var(--pri); font-weight:600; }
-  .barra { display:flex; align-items:flex-end; justify-content:space-between; gap:.75rem; margin:.4rem 0 .2rem; } .barra #resumo { margin:0 0 .45rem; } .barra-dir { display:flex; align-items:flex-end; gap:.75rem; }
+  .barra { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:.75rem; margin:.4rem 0 .2rem; } .barra #resumo { margin:0 0 .45rem; } .barra-dir { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:flex-end; max-width:100%; gap:.75rem; }
   label.pp { flex-direction:row; align-items:center; gap:.5rem; white-space:nowrap; } label.pp select { min-height:40px; padding:.3rem .5rem; } #f-limpar { min-height:40px; margin-bottom:0; }
   .lista { list-style:none; padding:0; margin:.5rem 0; display:grid; gap:.5rem; }
   .lista li { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.65rem .9rem; }

@@ -30,6 +30,11 @@
       "versao": "0.6",
       "data": "2026-11-29",
       "resumo": "Em cada proposta, um campo expansível «O que a proposta determina (texto oficial)» com o trecho do documento da Assembleia (artigo 1.º das leis ou parte resolutiva das resoluções), copiado sem alterações; quando não é possível, indica que está indisponível e liga ao documento."
+    },
+    {
+      "versao": "0.7",
+      "data": "2026-11-29",
+      "resumo": "Lista de propostas: filtros com seleção múltipla (proponente, tipo, comissão, partidos, estado) com botões para remover cada seleção; filtro por data (entrada, última fase ou votação) com período livre e atalhos; «Mais filtros» em grelha alinhada; ordenação junto da lista."
     }
   ],
   "textos": {
