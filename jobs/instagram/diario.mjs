@@ -27,6 +27,25 @@ const publicadosIds = new Set();
 if (existsSync(saida)) for (const d of readdirSync(saida)) { const f = path.join(saida, d, 'meta.json'); if (existsSync(f)) { const m = JSON.parse(readFileSync(f, 'utf8')); if (m.ini_id) publicadosIds.add(String(m.ini_id)); } }
 
 const posts = await postsIG();
+// Pacotes agendados (ex.: anúncio de uma secção nova): saem quando a página existir e o pacote estiver verificado, uma só vez.
+const SITE = process.env.SITE || 'https://pulsoaberto.pt';
+const agendados = existsSync(path.join(AQUI, 'agendados.json')) ? JSON.parse(readFileSync(path.join(AQUI, 'agendados.json'), 'utf8')) : [];
+async function agendadoPronto() {
+  if (posts.filter((p) => dataLisboa(new Date(p.timestamp)) === hoje).length >= config.max_por_dia) { console.log('agendado: já houve publicação hoje'); return null; }
+  for (const a of agendados) {
+    if (!a.verificado) { console.log(`agendado ${a.pacote}: aguarda verificação`); continue; }
+    const primeira = readFileSync(path.join(a.pacote, 'legenda.txt'), 'utf8').split('\n')[0].trim();
+    if (posts.some((p) => (p.caption ?? '').trim().startsWith(primeira))) continue;
+    try { const r = await fetch(SITE + a.requer, { method: 'GET' }); if (r.status === 200) return a; console.log(`agendado ${a.pacote}: ${a.requer} -> ${r.status}`); } catch (e) { console.log(`agendado: erro a verificar ${a.requer}: ${e.message}`); }
+  }
+  return null;
+}
+const ag = config.modo_eleitoral ? null : await agendadoPronto();
+if (ag) {
+  console.log(`PLANO ${hoje}: agendado — ${ag.pacote}`);
+  saidaGH('acao', 'agendado'); saidaGH('motivo', `pacote agendado ${ag.pacote}`); saidaGH('pacote', ag.pacote);
+  process.exit(0);
+}
 const plano = planear({ itens, hoje, postsIG: posts, publicadosIds, config });
 console.log(`PLANO ${hoje}: ${plano.acao} — ${plano.motivo}`);
 saidaGH('acao', plano.acao); saidaGH('motivo', plano.motivo.replace(/\n/g, ' '));
