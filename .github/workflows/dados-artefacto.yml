@@ -1,6 +1,6 @@
 name: dados-artefacto
 on: { push: { branches: [wip-estatisticas], paths: [".github/workflows/dados-artefacto.yml", "jobs/ingest/**"] } }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   d:
     runs-on: ubuntu-latest
@@ -10,5 +10,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: node --max-old-space-size=4096 jobs/ingest/build-data.mjs apps/web/src/data
-      - uses: actions/upload-artifact@v4
-        with: { name: dados, path: apps/web/src/data, retention-days: 2 }
+      - name: Publicar dados de teste num ramo (só dados públicos da AR já calculados)
+        run: |
+          set -eu
+          D=$(mktemp -d); cp -r apps/web/src/data/. "$D"/
+          cd "$D"; git init -q -b dados-teste; git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "dados de teste"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dados-teste
+# retrigger
