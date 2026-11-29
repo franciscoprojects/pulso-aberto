@@ -29,17 +29,24 @@ test('1 por dia, limite semanal e não repete', () => {
   assert.equal(planear({ itens, hoje, postsIG: feito, config: cfg }).item.id, '2');
 });
 
-test('sexta: resumo semanal, só uma vez e só com decisões', () => {
+test('sábado: resumo semanal, só uma vez e só com decisões; sexta é dia normal', () => {
   const itens = [lei(1, '2026-11-10')];
-  const sexta = '2026-11-13';
-  assert.equal(segundaDe(sexta), '2026-11-09');
-  assert.equal(planear({ itens, hoje: sexta, postsIG: [], config: cfg }).acao, 'resumo');
-  assert.equal(planear({ itens, hoje: sexta, postsIG: [{ timestamp: '2026-11-12T10:00:00Z', caption: 'Resumo da semana' }], config: cfg }).acao, 'individual');
-  assert.equal(planear({ itens: [], hoje: sexta, postsIG: [], config: cfg }).acao, 'nada');
+  const sabado = '2026-11-14';
+  assert.equal(segundaDe(sabado), '2026-11-09');
+  assert.equal(planear({ itens, hoje: sabado, postsIG: [], config: cfg }).acao, 'resumo');
+  assert.equal(planear({ itens, hoje: sabado, postsIG: [{ timestamp: '2026-11-12T18:00:00Z', caption: 'Resumo da semana' }], config: cfg }).acao, 'nada'); // fim de semana: só resumo
+  assert.equal(planear({ itens: [], hoje: sabado, postsIG: [], config: cfg }).acao, 'nada');
+  assert.equal(planear({ itens, hoje: '2026-11-13', postsIG: [], config: cfg }).acao, 'individual'); // sexta
+});
+
+test('sábado dia 1 (resumo mensal): resumo semanal passa para domingo', () => {
+  const itens = [lei(1, '2027-04-28')]; // 1 mai 2027 = sábado
+  assert.equal(planear({ itens, hoje: '2027-05-01', postsIG: [], config: cfg }).acao, 'nada');
+  assert.equal(planear({ itens, hoje: '2027-05-02', postsIG: [], config: cfg }).acao, 'resumo');
 });
 
 test('fim de semana, modo eleitoral e veto', () => {
-  assert.equal(planear({ itens: [lei(1, '2026-11-10')], hoje: '2026-11-14', postsIG: [], config: cfg }).acao, 'nada');
+  assert.equal(planear({ itens: [lei(1, '2026-11-10')], hoje: '2026-11-15', postsIG: [], config: cfg }).acao, 'nada');
   assert.equal(planear({ itens: [lei(1, '2026-11-10')], hoje: '2026-11-11', postsIG: [], config: { ...cfg, modo_eleitoral: true } }).acao, 'nada');
   assert.equal(semCartaoEstado(lei(315160, '2026-11-10')), true);
   assert.equal(semCartaoEstado(lei(7, '2026-11-10', { fase_atual: 'Reapreciação após veto' })), true);

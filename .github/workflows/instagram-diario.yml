@@ -1,9 +1,11 @@
 name: instagram-diario
-# Ronda diária do Instagram (dias úteis): decide, gera e (se jobs/instagram/auto.json tiver "ativo": true) publica.
+# Ronda diária do Instagram às 19:00 de Lisboa (todos os dias; fim de semana só resumo semanal ao sábado): decide, gera e (se jobs/instagram/auto.json tiver "ativo": true) publica.
 # Regra editorial: 04-instagram/automacao-editorial.md (0.1). Em ensaio só gera o pacote e guarda-o como artefacto.
 on:
   schedule:
-    - cron: "0 9 * * 1-5"
+    # duas horas UTC por causa da hora de verão; o job "hora" só deixa passar a execução das 19-20h de Lisboa
+    - cron: "0 18 * * *"
+    - cron: "0 19 * * *"
   workflow_dispatch:
     inputs:
       hoje:
@@ -20,7 +22,18 @@ concurrency:
   group: instagram-diario
   cancel-in-progress: false
 jobs:
+  hora:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.h.outputs.ok }}
+    steps:
+      - id: h
+        run: |
+          H=$(TZ=Europe/Lisbon date +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$H" = "19" ] || [ "$H" = "20" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
   ronda:
+    needs: hora
+    if: needs.hora.outputs.ok == 'true'
     runs-on: ubuntu-latest
     env:
       IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}

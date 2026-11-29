@@ -31,17 +31,20 @@ export const semCartaoEstado = (i) => SEM_ESTADO_IDS.includes(String(i.id)) || /
  */
 export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), config }) {
   if (config.modo_eleitoral) return { acao: 'nada', motivo: 'modo eleitoral ativo' };
-  const dow = diaSemana(hoje);
-  if (dow > 4) return { acao: 'nada', motivo: 'fim de semana: só conteúdo agendado' };
+  const dow = diaSemana(hoje); // 0 = segunda ... 5 = sábado, 6 = domingo
   const posts = postsIG.map((p) => ({ dia: dataLisboa(new Date(p.timestamp)), caption: p.caption ?? '' }));
   if (posts.filter((p) => p.dia === hoje).length >= config.max_por_dia) return { acao: 'nada', motivo: 'já houve publicação hoje' };
   const seg = segundaDe(hoje);
   const daSemana = posts.filter((p) => p.dia >= seg);
-  if (dow === 4 && !daSemana.some((p) => /^Resumo da semana/.test(p.caption))) {
+  // Resumo semanal ao sábado; se o sábado for dia 1 (reservado ao resumo mensal), passa para o domingo.
+  const sabado = new Date(ms(seg) + 5 * DIA).toISOString().slice(0, 10);
+  const diaResumo = sabado.endsWith('-01') ? 6 : 5;
+  if (dow === diaResumo && !daSemana.some((p) => /^Resumo da semana/.test(p.caption))) {
     const decididas = itens.filter((i) => ['aprovada', 'rejeitada'].includes(i.decisao) && i.decisao_data && i.decisao_data >= seg && i.decisao_data <= hoje);
     if (decididas.length) return { acao: 'resumo', semana: { inicio: seg, fim: hoje, itens: decididas }, motivo: `resumo semanal (${decididas.length} decisões)` };
     return { acao: 'nada', motivo: 'sem decisões esta semana: não há resumo' };
   }
+  if (dow > 4) return { acao: 'nada', motivo: 'fim de semana: só resumo semanal ou conteúdo agendado' };
   if (daSemana.filter((p) => / Resultado da /.test(p.caption)).length >= config.max_leis_por_semana) return { acao: 'nada', motivo: `limite de ${config.max_leis_por_semana} leis por semana atingido` };
   const jaFeito = (i) => publicadosIds.has(String(i.id)) || posts.some((p) => p.caption.includes(`${rotuloIni(i)}. Resultado da`));
   const cands = itens.filter((i) => elegivelIndividual(i) && diasEntre(i.votacao.data, hoje) >= 0 && diasEntre(i.votacao.data, hoje) <= config.janela_individual_dias && !jaFeito(i))
