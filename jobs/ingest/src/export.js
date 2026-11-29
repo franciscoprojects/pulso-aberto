@@ -1,3 +1,4 @@
+import { ordenarPartidos } from '@pulso/shared';
 // Converte a iniciativa normalizada no formato consumido pelo site estático.
 export const URL_OFICIAL = (iniId) => `https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=${encodeURIComponent(iniId)}`;
 
@@ -17,7 +18,7 @@ export function paraSite(raw, n) {
     fases: n.fases.map((f) => ({ fase: f.fase, data: f.data })),
     votacao: v ? {
       fase: v.fase, data: v.data, resultado: v.resultado, unanime: !!v.unanime, parse_estado: v.parse_estado,
-      partidos: Object.entries(por).map(([partido, ls]) => ({
+      partidos: ordenarPartidos(Object.entries(por), ([partido]) => partido).map(([partido, ls]) => ({
         partido,
         posicoes: ls.map((l) => ({ posicao: l.posicao, n_deputados: l.n_deputados, inferido: !!l.inferido })),
         dividido: ls.length > 1 || ls.some((l) => l.n_deputados != null),

@@ -1,7 +1,7 @@
 // A1 (Fase A): descarrega, normaliza e escreve os dados estáticos do site. Sem base de dados.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { LEGISLATURA_MVP } from '@pulso/shared';
+import { LEGISLATURA_MVP, ordenarPartidos } from '@pulso/shared';
 import { descobrirUrl, UA } from './src/descobrir.js';
 import { normalizarIniciativa, PARTIDOS_CONHECIDOS } from './src/normalize.js';
 import { validarAntesDePublicar } from './src/validar.js';
@@ -40,6 +40,6 @@ writeFileSync(`${SAIDA}/indice.json`, JSON.stringify(itens.map(paraIndice)));
 writeFileSync(`${SAIDA}/meta.json`, JSON.stringify({
   legislatura: leg, total: itens.length, max_data_fase: maxDataFase,
   consultado_em: new Date().toISOString().slice(0, 10), gerado_em: new Date().toISOString(),
-  sha256: createHash('sha256').update(buf).digest('hex'), partidos: [...gps],
+  sha256: createHash('sha256').update(buf).digest('hex'), partidos: ordenarPartidos([...gps]),
 }, null, 1));
 console.log(`escrito: ${itens.length} iniciativas em ${SAIDA}`);

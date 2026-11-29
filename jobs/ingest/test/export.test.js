@@ -28,3 +28,8 @@ test('paraIndice: compacto, com posições por partido', () => {
   assert.deepEqual(i.p.PSD, ['contra']);
   assert.equal(i.d, 'rejeitada');
 });
+
+import { ordenarPartidos } from '@pulso/shared';
+test('ordem standard de partidos (hemiciclo), desconhecidos no fim', () => {
+  assert.deepEqual(ordenarPartidos(['CH', 'PSD', 'XPTO', 'BE', 'PS']), ['BE', 'PS', 'PSD', 'CH', 'XPTO']);
+});

@@ -15,3 +15,14 @@ export const CONFIG_DEFAULTS = Object.freeze({
 });
 
 export const FOOTER_TEXT = 'Pulso Aberto · Um projeto TOP — Transparência e Opinião Pública';
+
+// Ordem fixa dos grupos parlamentares no hemiciclo (esquerda → direita), igual no site e no Instagram.
+// CONVENÇÃO, não fonte oficial da AR (ver 02-dados-AR/hemiciclo-xvii.json em /mnt/project-files e docs/hemiciclo-xvii.json).
+// Rever no início de cada sessão legislativa.
+export const ORDEM_PARTIDOS = Object.freeze(['BE', 'PCP', 'L', 'PAN', 'JPP', 'PS', 'PSD', 'IL', 'CDS-PP', 'CH']);
+
+/** Ordena por ORDEM_PARTIDOS; desconhecidos no fim, por ordem alfabética. `chave` extrai o nome do partido. */
+export function ordenarPartidos(lista, chave = (x) => x) {
+  const pos = (x) => { const i = ORDEM_PARTIDOS.indexOf(chave(x)); return i < 0 ? Infinity : i; };
+  return [...lista].sort((a, b) => pos(a) - pos(b) || String(chave(a)).localeCompare(String(chave(b)), 'pt'));
+}

@@ -1,0 +1,14 @@
+{
+  "_nota": "Ordem fixa de disposição dos grupos parlamentares no hemiciclo, XVII Legislatura, a usar no site e no Instagram (mesma em todo o lado). Lugares: composicao-ar-xvii.json (dados abertos da AR, confirmados a 2026-11-29).",
+  "ordem": ["BE", "PCP", "L", "PAN", "JPP", "PS", "PSD", "IL", "CDS-PP", "CH"],
+  "sentido": "da esquerda para a direita, por convenção de leitura",
+  "estatuto": "CONVENÇÃO, não fonte oficial",
+  "base": "Disposição inicial da XVII Legislatura descrita pela imprensa antes da primeira sessão (ECO, 2025-06-03): primeira fila PCP, Livre, PS, PSD, IL, CDS, Chega; BE atrás do PCP; PAN e JPP entre o PS e o Livre.",
+  "limites": [
+    "A AR não publica nos dados abertos a posição dos grupos no hemiciclo; não encontrei fonte oficial equivalente.",
+    "A posição relativa de PAN e JPP entre si não está estabelecida na fonte; foi fixada por convenção (PAN antes de JPP).",
+    "A disposição pode mudar; rever no início de cada sessão legislativa e quando houver alterações de bancadas.",
+    "A ordem não é uma classificação política: é só a disposição física, apresentada igual em todos os posts."
+  ],
+  "verificado_em": "2026-11-29"
+}

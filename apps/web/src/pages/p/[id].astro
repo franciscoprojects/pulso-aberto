@@ -25,6 +25,7 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
       <h2 id="h-votacao">Votação na Assembleia</h2>
       <p>{v.fase}, {fmtData(v.data)}: <strong>{v.resultado}</strong>{v.unanime ? ' por unanimidade' : ''}.</p>
       {v.parse_estado === 'inferido_unanime' && <p class="mut pequeno">Votação unânime: a Assembleia não publica o voto partido a partido, por isso mostramos todos a favor como inferência.</p>}
+      {v.partidos.length > 1 && <p class="mut pequeno">Partidos ordenados pela disposição no hemiciclo, da esquerda para a direita (convenção nossa, não é classificação política; ver <a href="/metodologia/">metodologia</a>).</p>}
       {v.parse_estado === 'sem_dados' && <p class="mut pequeno">A Assembleia não publicou o voto por partido.</p>}
       {grupos.length > 0 && (
         <ul class="votos">{grupos.map(([pos, l]) => <li><strong>{POSICAO[pos]}:</strong> {l.map((x) => x.n ? `${x.partido} (${x.n} deputado${x.n > 1 ? 's' : ''})` : x.partido).join(', ')}</li>)}</ul>
