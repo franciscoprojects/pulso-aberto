@@ -1,11 +1,14 @@
 name: instagram-verificar-numeros
-# Descarrega os JSON de estatísticas publicados no site e imprime-os (para conferir os números dos carrosséis). Só leitura.
+# Descarrega JSON de estatísticas publicados no site e imprime-os (conferir números dos carrosséis). Só leitura.
 on:
   workflow_dispatch:
     inputs:
-      blocos:
-        description: "Blocos separados por vírgula"
-        default: "autoria,posicoes,concordancia"
+      caminho:
+        description: "Caminho sob /dados/estatisticas/ (sem .json), ex.: mensal/2026-11"
+        default: "mensal/2026-11"
+      filtro:
+        description: "Filtro jq (vazio = tudo, truncado a 12000 caracteres)"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -13,6 +16,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for b in $(echo "${{ inputs.blocos }}" | tr ',' ' '); do
-            echo "=== $b"; curl -fsS "https://pulsoaberto.pt/dados/estatisticas/$b.json" | jq -c ".dados | (.pares // .partidos // .autores)[]"
-          done
+          curl -fsS "https://pulsoaberto.pt/dados/estatisticas/${{ inputs.caminho }}.json" > x.json
+          if [ -n "${{ inputs.filtro }}" ]; then jq -c '${{ inputs.filtro }}' x.json; else jq -c . x.json | head -c 12000; fi
