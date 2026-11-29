@@ -67,6 +67,12 @@ details.mais{margin:.2rem 0}summary{cursor:pointer;min-height:44px;display:flex;
 .principais{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
 fieldset.par{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem;font-size:.9rem}fieldset.par legend{padding:0;margin-bottom:.2rem}
 .mut{color:var(--mut)}.peq{font-size:.9rem}
+.barra{display:flex;align-items:end;justify-content:space-between;gap:.75rem;margin:.2rem 0}
+.barra #resumo{margin:0 0 .45rem}
+label.pp{flex-direction:row;align-items:center;gap:.5rem;white-space:nowrap}label.pp select{min-height:40px;padding:.3rem .5rem}
+.pag{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;margin:.9rem 0}
+.pag button{font:inherit;min-height:44px;min-width:44px;padding:.4rem .9rem;border:1px solid var(--ctl);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.pag button:disabled{opacity:.45;cursor:default}.pag .atual{padding:0 .5rem;color:var(--mut)}
 .lista{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.5rem}
 .lista li{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.65rem .9rem}
 .lista h3{font-size:1rem;margin:.15rem 0;line-height:1.35}.lista h3 a{color:var(--fg)}
@@ -111,7 +117,7 @@ footer li a{display:inline-flex;align-items:center;min-height:36px;padding:0 .3r
   <form class="filtros" onsubmit="return false" aria-label="Filtrar propostas">
    <label>Pesquisar<input type="search" id="q" placeholder="Palavras do título" autocomplete="off"></label>
    <div class="principais">
-    <label>Proponente<select><option>Todos</option><option>PS</option><option>PSD</option></select></label>
+    <label>Proponente<select id="f-autor"><option value="">Todos</option><option>BE</option><option>PCP</option><option>L</option><option>PAN</option><option>JPP</option><option>PS</option><option>PSD</option><option>IL</option><option>CDS-PP</option><option>CH</option></select></label>
     <label>Tipo<select><option>Todos</option><option>Projeto de Lei</option></select></label>
    </div>
    <details class="mais"><summary>Mais filtros</summary>
@@ -122,9 +128,12 @@ footer li a{display:inline-flex;align-items:center;min-height:36px;padding:0 .3r
     </div></details>
   </form>
   <ul class="chips" aria-label="Estado da proposta" id="chips"></ul>
-  <p class="mut peq" id="resumo" role="status" aria-live="polite"></p>
+  <div class="barra">
+   <p class="mut peq" id="resumo" role="status" aria-live="polite"></p>
+   <label class="pp">Por página<select id="pp"><option>10</option><option>20</option><option>30</option></select></label>
+  </div>
   <ol class="lista" id="lista"></ol>
-  <p><button class="btn sec" id="mais">Mostrar mais 20</button></p>
+  <nav class="pag" aria-label="Paginação" id="pag"></nav>
  </section>
 
  <section id="p-a-seguir" role="tabpanel" aria-labelledby="t-a-seguir" hidden>
@@ -161,14 +170,26 @@ function ir(k){i=(k+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.to
 function arrancar(){clearInterval(tm);if(!parado)tm=setInterval(function(){ir(i+1)},3000)}
 var car=$('#car');car.onmouseenter=function(){clearInterval(tm)};car.onmouseleave=arrancar;car.addEventListener('focusin',function(){clearInterval(tm)});car.addEventListener('focusout',arrancar);
 ir(0);arrancar();
-// lista de exemplo
-var tp=['Projeto de Lei','Projeto de Resolução','Proposta de Lei'],est=['curso','aprovada','rejeitada'],ET={curso:'Em curso',aprovada:'Aprovada',rejeitada:'Rejeitada'};
-var D=[];for(var n=0;n<60;n++)D.push({t:tp[n%3],n:200+n,e:est[(n*7)%5>2?(n%2?1:2):0],ti:'Proposta de exemplo '+(n+1)+' sobre um tema legislativo'});
-var f='',q='',vis=10;
-function cnt(k){return D.filter(function(x){return !k||x.e===k}).length}
-function chips(){var c=$('#chips');c.innerHTML='';[['','Todas'],['curso','Em curso'],['aprovada','Aprovadas'],['rejeitada','Rejeitadas']].forEach(function(p){var li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-pressed',f===p[0]);bt.innerHTML=p[1]+' <b>'+cnt(p[0])+'</b>';bt.onclick=function(){f=p[0];vis=10;pint()};li.appendChild(bt);c.appendChild(li)})}
-function pint(){chips();var L=D.filter(function(x){return(!f||x.e===f)&&(!q||x.ti.toLowerCase().indexOf(q)>=0)});var l=$('#lista');l.innerHTML='';L.slice(0,vis).forEach(function(x){var li=document.createElement('li');li.innerHTML='<span class="selo '+x.e+'">'+ET[x.e]+'</span> <span class="mut peq">'+x.t+' '+x.n+'/XVII</span><h3><a href="#">'+x.ti+'</a></h3><p class="mut peq" style="margin:0">PS, PSD · entrada 12/03/2026</p>';l.appendChild(li)});$('#resumo').textContent=Math.min(vis,L.length)+' de '+L.length+' propostas';$('#mais').hidden=vis>=L.length}
-$('#mais').onclick=function(){vis+=20;pint()};var tq;$('#q').oninput=function(e){clearTimeout(tq);tq=setTimeout(function(){q=e.target.value.toLowerCase();vis=10;pint()},200)};
+// lista de exemplo (2 414 propostas fictícias)
+var tp=['Projeto de Lei','Projeto de Resolução','Proposta de Lei'],est=['curso','aprovada','rejeitada'],ET={curso:'Em curso',aprovada:'Aprovada',rejeitada:'Rejeitada'},PART=['BE', 'PCP', 'L', 'PAN', 'JPP', 'PS', 'PSD', 'IL', 'CDS-PP', 'CH'];
+var D=[];for(var n=0;n<2414;n++){var e=(n%11<4)?'curso':(n%11<8?'aprovada':'rejeitada');D.push({t:tp[n%3],n:200+n,e:e,a:PART[(n*7)%PART.length],ti:'Proposta de exemplo '+(n+1)+' sobre um tema legislativo'})}
+var f='',q='',au='',pp=10,pg=1,TOT=D.length;
+var fmt=function(x){return x.toLocaleString('pt-PT')};
+function filtrar(ignEstado){return D.filter(function(x){return(ignEstado||!f||x.e===f)&&(!au||x.a===au)&&(!q||x.ti.toLowerCase().indexOf(q)>=0)})}
+function chips(){var c=$('#chips');c.innerHTML='';var base=filtrar(true);[['','Todas'],['curso','Em curso'],['aprovada','Aprovadas'],['rejeitada','Rejeitadas']].forEach(function(p){var n=base.filter(function(x){return !p[0]||x.e===p[0]}).length,li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-pressed',f===p[0]);bt.innerHTML=p[1]+' <b>'+fmt(n)+'</b>';bt.onclick=function(){f=p[0];pg=1;pint()};li.appendChild(bt);c.appendChild(li)})}
+function pint(foco){chips();var L=filtrar(),pags=Math.max(1,Math.ceil(L.length/pp));if(pg>pags)pg=pags;var ini=(pg-1)*pp,fim=Math.min(ini+pp,L.length);
+ var l=$('#lista');l.innerHTML='';L.slice(ini,fim).forEach(function(x){var li=document.createElement('li');li.innerHTML='<span class="selo '+x.e+'">'+ET[x.e]+'</span> <span class="mut peq">'+x.t+' '+x.n+'/XVII</span><h3><a href="#">'+x.ti+'</a></h3><p class="mut peq" style="margin:0">'+x.a+' · entrada 12/03/2026</p>';l.appendChild(li)});
+ var filtrado=L.length!==TOT;
+ $('#resumo').textContent=L.length?('A mostrar '+fmt(ini+1)+'–'+fmt(fim)+' de '+fmt(L.length)+(filtrado?' filtradas · '+fmt(TOT)+' no total':' propostas')):('Nenhuma proposta com estes filtros · '+fmt(TOT)+' no total');
+ var P=$('#pag');P.hidden=pags<2;P.innerHTML='';
+ function bt(t,alvo,dis,lab){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=dis;b.setAttribute('aria-label',lab);b.onclick=function(){pg=alvo;pint(true)};P.appendChild(b)}
+ bt('«',1,pg===1,'Primeira página');bt('‹ Anterior',pg-1,pg===1,'Página anterior');
+ var s=document.createElement('span');s.className='atual';s.textContent='Página '+fmt(pg)+' de '+fmt(pags);P.appendChild(s);
+ bt('Seguinte ›',pg+1,pg===pags,'Página seguinte');bt('»',pags,pg===pags,'Última página');
+ if(foco)$('.barra').scrollIntoView({block:'start'})}
+$('#pp').onchange=function(e){pp=+e.target.value;pg=1;pint()};
+$('#f-autor').onchange=function(e){au=e.target.value;pg=1;pint()};
+var tq;$('#q').oninput=function(e){clearTimeout(tq);tq=setTimeout(function(){q=e.target.value.toLowerCase();pg=1;pint()},200)};
 pint();
 })();
 </script>
