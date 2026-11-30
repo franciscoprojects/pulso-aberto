@@ -27,6 +27,7 @@ test('paraIndice: compacto, com posições por partido', () => {
   assert.deepEqual(i.a, ['PAN']);
   assert.deepEqual(i.p.PSD, ['contra']);
   assert.equal(i.d, 'rejeitada');
+  assert.match(i.v, /^\d{4}-\d{2}-\d{2}$/); // data da votação decisiva, para o filtro por datas
 });
 
 import { ordenarPartidos } from '@pulso/shared';

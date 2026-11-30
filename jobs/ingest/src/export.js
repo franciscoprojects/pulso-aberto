@@ -35,6 +35,6 @@ export function paraIndice(p) {
   return {
     id: p.id, t: p.tipo, n: p.numero, ti: p.titulo, m: p.marco, d: p.decisao,
     a: p.autor_tipo === 'GP' ? p.gps : [p.autor_outro ?? p.autor_tipo],
-    e: p.data_entrada, u: p.data_ultima_fase, c: p.comissao?.nome ?? null, p: pos,
+    e: p.data_entrada, u: p.data_ultima_fase, v: p.votacao?.data ?? null, c: p.comissao?.nome ?? null, p: pos,
   };
 }
