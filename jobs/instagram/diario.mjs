@@ -22,9 +22,21 @@ const saidaGH = (k, v) => { console.log(`${k}=${v}`); if (process.env.GITHUB_OUT
 async function postsIG() {
   const { IG_TOKEN: t, IG_USER: u } = process.env;
   if (!t || !u) { console.warn('AVISO: sem IG_TOKEN/IG_USER; limites e duplicados não verificados na conta'); return []; }
-  const r = await fetch(`https://graph.facebook.com/v21.0/${u}/media?fields=timestamp,caption&limit=100&access_token=${encodeURIComponent(t)}`);
-  if (!r.ok) throw new Error(`Instagram media HTTP ${r.status}`);
-  return (await r.json()).data ?? [];
+  // Até 3 tentativas com espera crescente para erros transitórios (429/5xx/rede); 4xx devolve o erro da Meta (sem token) para diagnóstico.
+  const url = `https://graph.facebook.com/v21.0/${u}/media?fields=timestamp,caption&limit=50&access_token=${encodeURIComponent(t)}`;
+  let ultimo;
+  for (let k = 1; k <= 3; k++) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return (await r.json()).data ?? [];
+      const corpo = (await r.text()).replace(t, '***').slice(0, 500);
+      ultimo = new Error(`Instagram media HTTP ${r.status}: ${corpo}`);
+      if (r.status < 500 && r.status !== 429) throw ultimo;
+    } catch (e) { ultimo = e; if (/HTTP 4(?!29)/.test(e.message)) throw e; }
+    console.warn(`media: tentativa ${k} falhou (${ultimo.message}); a repetir`);
+    await new Promise((res) => setTimeout(res, 2000 * k * k));
+  }
+  throw ultimo;
 }
 const publicadosIds = new Set();
 if (existsSync(saida)) for (const d of readdirSync(saida)) { const f = path.join(saida, d, 'meta.json'); if (existsSync(f)) { const m = JSON.parse(readFileSync(f, 'utf8')); if (m.ini_id) publicadosIds.add(String(m.ini_id)); } }

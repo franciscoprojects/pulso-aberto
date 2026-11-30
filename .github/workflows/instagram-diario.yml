@@ -3,11 +3,18 @@ name: instagram-diario
 # Regra editorial: 04-instagram/automacao-editorial.md (0.1). Em ensaio só gera o pacote e guarda-o como artefacto.
 on:
   schedule:
-    # duas horas UTC por causa da hora de verão; o job "hora" só deixa passar a execução das 19-20h de Lisboa
-    - cron: "0 13 * * *"
-    - cron: "0 14 * * *"
-    - cron: "0 18 * * *"
-    - cron: "0 19 * * *"
+    # Várias horas UTC: cobrem a hora de verão e os atrasos do agendador do GitHub (até ~1 h). O job "hora" só deixa passar
+    # Lisboa 19h-22h (publicação normal) ou 14h-17h no dia 1; repetições são seguras (idempotentes: 1 post/dia e deteção por legenda).
+    - cron: "30 13 * * *"
+    - cron: "5 14 * * *"
+    - cron: "35 14 * * *"
+    - cron: "5 15 * * *"
+    - cron: "30 18 * * *"
+    - cron: "5 19 * * *"
+    - cron: "35 19 * * *"
+    - cron: "5 20 * * *"
+    - cron: "35 20 * * *"
+    - cron: "5 21 * * *"
   workflow_dispatch:
     inputs:
       hoje:
@@ -38,8 +45,8 @@ jobs:
           H=$(TZ=Europe/Lisbon date +%H); D=$(TZ=Europe/Lisbon date +%d)
           OK=false; HORA=19
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then OK=true; [ "$H" -lt 17 ] && HORA=14
-          elif [ "$H" = "19" ] || [ "$H" = "20" ]; then OK=true
-          elif { [ "$H" = "14" ] || [ "$H" = "15" ]; } && [ "$D" = "01" ]; then OK=true; HORA=14
+          elif [ "$H" -ge 19 ] && [ "$H" -le 22 ]; then OK=true
+          elif [ "$H" -ge 14 ] && [ "$H" -le 17 ] && [ "$D" = "01" ]; then OK=true; HORA=14
           fi
           echo "ok=$OK" >> "$GITHUB_OUTPUT"; echo "hora=$HORA" >> "$GITHUB_OUTPUT"
   ronda:
@@ -61,12 +68,14 @@ jobs:
         run: node --max-old-space-size=4096 jobs/ingest/build-data.mjs "$RUNNER_TEMP/dados"
       - name: Decidir e gerar
         id: ronda
+        shell: bash
         run: |
-          set -eu
+          set -eu -o pipefail
           ARGS=""
           [ -n "$HOJE" ] && ARGS="--hoje $HOJE"
           [ -n "$MES" ] && ARGS="$ARGS --mes $MES"
-          node jobs/instagram/diario.mjs --dados "$RUNNER_TEMP/dados" --saida assets/posts --hora "$HORA" $ARGS
+          node jobs/instagram/diario.mjs --dados "$RUNNER_TEMP/dados" --saida assets/posts --hora "$HORA" $ARGS 2>&1 | tee "$RUNNER_TEMP/diario.log"
+          exit "${PIPESTATUS[0]}"
         env:
           HOJE: ${{ inputs.hoje }}
           HORA: ${{ needs.hora.outputs.hora }}
@@ -141,7 +150,9 @@ jobs:
         if: failure()
         run: |
           set -eu
+          ERRO=$(grep -a -h -m1 "^Error:" "$RUNNER_TEMP/diario.log" 2>/dev/null | cut -c1-300 || true)
           T="Instagram: a ronda diária falhou"
+          case "$ERRO" in *"API access blocked"*|*"OAuthException"*|*"token"*) T="Instagram: acesso à API bloqueado ou token inválido (precisa de ação do Francisco)";; esac
           N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
-          B="Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Nada foi publicado, ou a publicação não foi confirmada: verificar a conta antes de repetir."
+          B="Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Nada foi publicado, ou a publicação não foi confirmada: verificar a conta antes de repetir. Erro: ${ERRO:-n/d}"
           if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi
