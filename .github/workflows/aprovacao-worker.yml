@@ -67,3 +67,9 @@ jobs:
           put TELEGRAM_BOT_TOKEN "$TELEGRAM_BOT_TOKEN"; put TELEGRAM_CHAT_ID "$CHAT_ID"; put API_KEY "$API_KEY"; put WEBHOOK_SECRET "$S"
           curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" --data-urlencode "url=${{ steps.deploy.outputs.url }}/telegram" --data-urlencode "secret_token=$S" --data-urlencode 'allowed_updates=["message","callback_query"]' | jq '{ok, description}'
           echo "Worker: ${{ steps.deploy.outputs.url }}. Falta pôr este endereço em worker_url e ativo=true em jobs/aprovacao/config.json." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Foto e descrição do bot (logótipo; não bloqueia se a API recusar)
+        run: |
+          set -u
+          api() { curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/$1" "${@:2}" | jq -c '{ok, description}'; }
+          api setMyProfilePhoto -F 'photo={"type":"static","photo":"attach://foto"}' -F foto=@jobs/aprovacao/assets/bot-perfil.png || true
+          api setMyShortDescription --data-urlencode 'short_description=Pulso Aberto: avisos e validação dos posts antes de publicar.' || true
