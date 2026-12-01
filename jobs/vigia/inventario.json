@@ -1,0 +1,19 @@
+{
+  "_nota": "Inventário das tarefas planeadas. As horas esperadas NÃO se repetem aqui: lêem-se dos 'cron:' de cada workflow. Aqui fica só a descrição e a tolerância (horas de atraso admissíveis do agendador do GitHub, observado até ~2,5 h). 'crons_redundantes': vários horários que se cobrem (basta uma execução). 'alerta_proprio': o workflow já abre a sua própria issue, a vigia geral não duplica o alerta de falha. O teste de CI falha se um workflow com 'schedule' não estiver aqui.",
+  "tarefas": {
+    "ci.yml": { "descricao": "Testes (na main e em PRs; só se vigiam falhas na main)", "tolerancia_h": 4 },
+    "site.yml": { "descricao": "Reconstrói e publica o site (dados da AR)", "tolerancia_h": 4 },
+    "resumos.yml": { "descricao": "Extrai os resumos oficiais das propostas", "tolerancia_h": 4 },
+    "estatisticas-golden.yml": { "descricao": "Valida as estatísticas por partido contra os valores de referência", "tolerancia_h": 6 },
+    "instagram-token-watch.yml": { "descricao": "Verifica o token e o acesso à conta do Instagram", "tolerancia_h": 6 },
+    "instagram-diario.yml": { "descricao": "Ronda diária do Instagram (decide, gera e publica); vários crons redundantes", "tolerancia_h": 4, "crons_redundantes": true },
+    "vigia-geral.yml": { "descricao": "Esta vigia: verifica todas as tarefas planeadas e o site (de hora a hora)", "tolerancia_h": 3, "alerta_proprio": true },
+    "instagram-vigia.yml": { "descricao": "Vigia da API do Instagram e do post agendado", "tolerancia_h": 4, "alerta_proprio": true }
+  },
+  "sites": [
+    "https://pulsoaberto.pt/",
+    "https://pulsoaberto.pt/partidos-em-numeros/",
+    "https://pulsoaberto.pt/sobre/",
+    "https://pulsoaberto.pt/privacidade/"
+  ]
+}

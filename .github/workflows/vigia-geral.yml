@@ -1,0 +1,23 @@
+name: vigia-geral
+# Vigia geral (só leitura + issues): tarefas planeadas que não arrancaram ou falharam, workflows desativados e páginas do site.
+# Alerta único: issue "Vigia: ..." (o GitHub envia email ao criar e a cada problema novo; fecha-se sozinha). Ver docs/vigia-tarefas-planeadas.md.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency: { group: vigia-geral, cancel-in-progress: false }
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node jobs/vigia/vigia.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
