@@ -28,10 +28,12 @@ export function avaliar({ agora, workflows, runs, inventario, principal = 'main'
       // Crons redundantes (vários horários que se cobrem uns aos outros): basta uma execução desde a mais antiga. Caso normal: desde a mais recente.
       const esperado = new Date(inv.crons_redundantes ? Math.min(...ocorrencias) : Math.max(...ocorrencias));
       l.esperado = esperado.toISOString();
-      if (rs.length && !agendadas.some((r) => new Date(r.created_at) >= esperado)) {
+      // Só alerta se a tarefa já existia (tinha execuções) antes da hora esperada: workflows novos ou recém-corrigidos não geram falso alarme.
+      const existia = rs.some((r) => new Date(r.created_at) < esperado);
+      if (existia && !agendadas.some((r) => new Date(r.created_at) >= esperado)) {
         problemas.push({ chave: `em-falta:${w.ficheiro}`, texto: `\`${w.ficheiro}\` não arrancou: esperava-se uma execução agendada desde ${l.esperado} (tolerância ${inv.tolerancia_h ?? 4} h); a última foi ${l.ultima ?? 'nunca'}.` });
         if (l.estado === 'ok') l.estado = 'em falta';
-      } else if (!rs.length) l.estado = 'sem histórico';
+      } else if (!existia) l.estado = 'sem histórico';
     }
     const ultimaRelevante = rs.find((r) => relevante(r, principal) && r.status === 'completed' && r.conclusion !== 'cancelled' && r.conclusion !== 'skipped');
     // Só tarefas inventariadas (as manuais/pontuais antigas não geram ruído) e falhas recentes (14 dias).

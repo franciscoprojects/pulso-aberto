@@ -65,6 +65,10 @@ test('workflow não inventariado não gera falhas', () => {
   const w = [{ ficheiro: 'z.yml', crons: [], estado: 'active' }];
   assert.deepEqual(avaliar({ ...base, agora: U('2026-12-01T12:00:00Z'), workflows: w, runs: { 'z.yml': [run('2026-12-01T06:00:00Z', { conclusion: 'failure' })] } }).problemas, []);
 });
+test('workflow criado depois da hora esperada não alerta', () => {
+  const r = avaliar({ ...base, agora: U('2026-12-01T12:00:00Z'), workflows: wf(), runs: { 'a.yml': [run('2026-12-01T10:00:00Z', { event: 'workflow_dispatch' })] } });
+  assert.deepEqual(r.problemas, []);
+});
 test('sem histórico não gera falso alarme', () => {
   assert.deepEqual(avaliar({ ...base, agora: U('2026-12-01T12:00:00Z'), workflows: wf(), runs: {} }).problemas, []);
 });
