@@ -8,6 +8,13 @@ const caminho = Astro.url.pathname;
 const ativo = (h) => (h === '/' ? caminho === '/' || caminho.startsWith('/p/') : caminho.startsWith(h));
 const trilho = migalhas ?? (caminho === '/' ? null : [['Início', '/'], [titulo || '']]);
 const completo = titulo ? `${titulo} · Pulso Aberto` : 'Pulso Aberto';
+const base = (Astro.site?.href ?? 'https://pulsoaberto.pt/').replace(/\/$/, '');
+const imagem = `${base}/marca/og.png`;
+const sobe = (h) => (h?.startsWith('http') ? h : `${base}${h}`);
+const jsonld = [
+  ...(caminho === '/' ? [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pulso Aberto', url: `${base}/`, inLanguage: 'pt-PT', description: descricao }] : []),
+  ...(trilho ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trilho.map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(h ? { item: sobe(h) } : { item: canonico }) })) }] : []),
+];
 const grupos = [
   ['O projeto', [['/sobre/', 'Sobre'], ['/o-que-vai-mudar/', 'O que vai mudar'], ['/contacto/', 'Contacto']]],
   ['Dados e método', [['/partidos-em-numeros/', 'Os partidos em números'], ['/metodologia/', 'Metodologia'], ['/metodologia-estatisticas/', 'Como lemos as estatísticas'], ['/fontes-e-reutilizacao-de-dados/', 'Fontes e reutilização de dados']]],
@@ -29,6 +36,14 @@ const grupos = [
   <meta property="og:description" content={descricao} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_PT" />
+  <meta property="og:url" content={canonico} />
+  <meta property="og:site_name" content="Pulso Aberto" />
+  <meta property="og:image" content={imagem} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pulso Aberto, Transparência e Opinião Pública" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {jsonld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style is:global>
     :root { color-scheme: light dark; --bg:#f7f6f2; --fg:#1d2326; --mut:#4f5a5f; --card:#fff; --bd:#d9d6cc; --ctl:#6f777a; --sel:#e3f0f0; --pri:#0b6e75; --pri-fg:#fff; --warn:#8a4b00; --ok:#1d6b3a; --bad:#9b2c2c; }

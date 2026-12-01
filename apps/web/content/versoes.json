@@ -35,6 +35,11 @@
       "versao": "0.7",
       "data": "2026-11-29",
       "resumo": "Lista de propostas: filtros com seleção múltipla (proponente, tipo, comissão, partidos, estado) com botões para remover cada seleção; filtro por data (entrada, última fase ou votação) com período livre e atalhos; «Mais filtros» em grelha alinhada; ordenação junto da lista."
+    },
+    {
+      "versao": "0.8",
+      "data": "2026-12-01",
+      "resumo": "Pré-visualização ao partilhar ligações (imagem, título e descrição), datas de atualização no mapa do site e descrições das propostas mais informativas. Sem alterações ao conteúdo nem a textos legais."
     }
   ],
   "textos": {
