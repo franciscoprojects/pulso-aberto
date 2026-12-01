@@ -8,6 +8,7 @@
     "instagram-token-watch.yml": { "descricao": "Verifica o token e o acesso à conta do Instagram", "tolerancia_h": 6 },
     "instagram-diario.yml": { "descricao": "Ronda diária do Instagram (decide, gera e publica); vários crons redundantes", "tolerancia_h": 1.5, "crons_redundantes": true },
     "vigia-geral.yml": { "descricao": "Esta vigia: verifica todas as tarefas planeadas e o site (de 15 em 15 minutos)", "tolerancia_h": 1.5, "alerta_proprio": true },
+    "crescimento-semanal.yml": { "descricao": "Relatório semanal de crescimento (Instagram + Cloudflare Analytics), só leitura", "tolerancia_h": 8 },
     "instagram-vigia.yml": { "descricao": "Vigia da API do Instagram e do post agendado", "tolerancia_h": 4, "alerta_proprio": true }
   },
   "sites": [
