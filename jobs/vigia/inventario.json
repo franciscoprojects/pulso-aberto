@@ -8,7 +8,9 @@
     "instagram-token-watch.yml": { "descricao": "Verifica o token e o acesso à conta do Instagram", "tolerancia_h": 6 },
     "instagram-diario.yml": { "descricao": "Ronda diária do Instagram (decide, gera e publica); vários crons redundantes", "tolerancia_h": 4, "crons_redundantes": true },
     "vigia-geral.yml": { "descricao": "Esta vigia: verifica todas as tarefas planeadas e o site (de hora a hora)", "tolerancia_h": 3, "alerta_proprio": true },
-    "instagram-vigia.yml": { "descricao": "Vigia da API do Instagram e do post agendado", "tolerancia_h": 4, "alerta_proprio": true }
+    "instagram-vigia.yml": { "descricao": "Vigia da API do Instagram e do post agendado", "tolerancia_h": 4, "alerta_proprio": true },
+    "instagram-previa.yml": { "descricao": "Pré-visualização do post no Telegram ~2 h antes (sem efeito até jobs/aprovacao/config.json ter ativo=true); vários crons redundantes", "tolerancia_h": 4, "crons_redundantes": true, "alerta_proprio": true },
+    "aprovacao-comentarios.yml": { "descricao": "Passa os comentários escritos no Telegram para issues (etiqueta revisao-post)", "tolerancia_h": 4, "alerta_proprio": true }
   },
   "sites": [
     "https://pulsoaberto.pt/",

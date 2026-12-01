@@ -1,0 +1,10 @@
+name = "pulso-aberto-bot"
+main = "index.mjs"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# O id do namespace KV é preenchido pelo workflow aprovacao-worker.yml (cria-o se não existir).
+[[kv_namespaces]]
+binding = "APROVACAO"
+id = "__KV_ID__"
