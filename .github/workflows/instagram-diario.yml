@@ -139,12 +139,12 @@ jobs:
       - name: Publicar carrossel (idempotente, verificado)
         if: steps.decidir.outputs.publicar == 'true'
         env:
-          GITHUB_SHA: ${{ steps.commit.outputs.sha }}
+          IMAGE_SHA: ${{ steps.commit.outputs.sha }}
         run: |
           set -eu
           PKG="${{ steps.ronda.outputs.pacote }}"
           IMG=$(ls "$PKG"/*.jpg | head -1)
-          for i in 1 2 3 4 5 6; do c=$(curl -sS -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$IMG"); [ "$c" = 200 ] && break; echo "imagem ainda não disponível ($c)"; sleep 10; done
+          for i in $(seq 1 18); do c=$(curl -sS -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$IMAGE_SHA/$IMG"); [ "$c" = 200 ] && break; echo "imagem ainda não disponível ($c)"; sleep 10; done
           python3 .github/scripts/publish_carousel.py "$PKG"
       - name: Avisar falha (issue)
         if: failure()
