@@ -1,0 +1,49 @@
+name: automerge
+# Funde (squash) sozinho as PRs com a etiqueta "automerge" quando o CI da cabeça da PR está verde (autorizado pelo Francisco em 2026-12-01).
+# Sem etiqueta, nada acontece (ex.: alterações a texto legal esperam o merge manual do Francisco).
+# Depois de fundir dispara o workflow "site" (um merge feito com github.token não aciona o push que publica o site).
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+  pull_request:
+    types: [labeled, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+concurrency: { group: automerge, cancel-in-progress: false }
+jobs:
+  fundir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      EVENTO: ${{ github.event_name }}
+      CI_CONCLUSAO: ${{ github.event.workflow_run.conclusion }}
+      PRS_CI: ${{ join(github.event.workflow_run.pull_requests.*.number, ' ') }}
+      PR_ETIQUETA: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Fundir PRs elegíveis
+        run: |
+          set -eu
+          if [ "$EVENTO" = "workflow_run" ]; then
+            [ "$CI_CONCLUSAO" = "success" ] || { echo "CI não verde"; exit 0; }
+            PRS="$PRS_CI"
+          else
+            PRS="$PR_ETIQUETA"
+          fi
+          [ -n "$PRS" ] || { echo "Sem PR associada"; exit 0; }
+          for N in $PRS; do
+            J=$(gh api "repos/$R/pulls/$N")
+            [ "$(jq -r .state <<<"$J")" = open ] && [ "$(jq -r .draft <<<"$J")" = false ] || { echo "#$N: fechada ou rascunho"; continue; }
+            jq -e '.labels[]|select(.name=="automerge")' <<<"$J" >/dev/null || { echo "#$N: sem etiqueta automerge"; continue; }
+            [ "$(jq -r .head.repo.full_name <<<"$J")" = "$R" ] || { echo "#$N: de fork, ignorada"; continue; }
+            SHA=$(jq -r .head.sha <<<"$J")
+            OK=$(gh api "repos/$R/commits/$SHA/check-runs?per_page=100" --jq '[.check_runs[]|select(.name=="test")]|length>0 and all(.status=="completed" and .conclusion=="success")')
+            [ "$OK" = true ] || { echo "#$N: CI (test) ainda não verde em $SHA"; continue; }
+            gh api -X PUT "repos/$R/pulls/$N/merge" -f merge_method=squash -f sha="$SHA" --jq .message
+            gh workflow run site.yml --repo "$R" --ref main || echo "aviso: não consegui disparar o site"
+          done
