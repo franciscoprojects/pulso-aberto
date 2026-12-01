@@ -3,7 +3,7 @@
 Objetivo: perceber logo que algo definido não acontece (tarefa agendada que não arrancou, workflow que falhou, página do site em baixo) e ter um único sítio onde o alerta aparece.
 
 ## Como funciona
-- Workflow `vigia-geral` (`jobs/vigia/`), de hora a hora (cron `23 * * * *`, UTC). Só leitura, mais criar/fechar uma issue. Custo 0 € (repositório público).
+- Workflow `vigia-geral` (`jobs/vigia/`), de 15 em 15 minutos (cron `7,22,37,52 * * * *`, UTC; redundante porque o agendador do GitHub descarta execuções: a 01/12 faltaram execuções de hora a hora e todas as rondas do `instagram-diario` até às 15:05). Só leitura, mais criar/fechar uma issue. Custo 0 € (repositório público).
 - As horas esperadas **não são copiadas**: lêem-se dos `cron:` de cada workflow em `.github/workflows/`. Uma tarefa está **em falta** se, passada a tolerância, não existe nenhuma execução agendada desde a última hora prevista (o agendador do GitHub atrasa até ~2,5 h; por isso a tolerância é de 3–6 h).
 - Está **falhada** se a última execução relevante (agendada, ou push na `main`) terminou em falha, nos últimos 14 dias. Uma execução seguinte com sucesso limpa o alerta. Execuções de PRs/ramos e manuais não contam.
 - Alerta ainda: workflow **desativado** pelo GitHub (acontece após 60 dias sem atividade) e páginas de `inventario.json › sites` que não respondam 200 (2 tentativas).
@@ -23,9 +23,9 @@ Objetivo: perceber logo que algo definido não acontece (tarefa agendada que nã
 | `resumos.yml` | 05:15 diário | 4 h |
 | `estatisticas-golden.yml` | segundas 07:00 | 6 h |
 | `instagram-token-watch.yml` | segundas 07:17 | 6 h |
-| `instagram-diario.yml` | 10 crons redundantes, 13:30–21:05 (basta um) | 4 h |
+| `instagram-diario.yml` | 10 crons redundantes, 13:30–21:05 (conta o mais cedo, 13:30; basta uma execução por dia) | 1,5 h |
 | `instagram-vigia.yml` | 12:15, 20:40, 21:40 (issue própria) | 4 h |
-| `vigia-geral.yml` | de hora a hora, minuto 23 | 3 h |
+| `vigia-geral.yml` | minutos 7, 22, 37, 52 de cada hora | 1,5 h |
 | `ci.yml` | push na main e PRs (só se vigiam falhas na main) | n/a |
 
 ## Limites conhecidos

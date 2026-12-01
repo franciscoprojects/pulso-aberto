@@ -17,6 +17,10 @@ test('cron: de hora a hora', () => {
   assert.equal(ultimaOcorrencia('23 * * * *', U('2026-12-01T10:30:00Z')).toISOString(), '2026-12-01T10:23:00.000Z');
   assert.equal(ultimaOcorrencia('23 * * * *', U('2026-12-01T10:10:00Z')).toISOString(), '2026-12-01T09:23:00.000Z');
 });
+test('cron: lista de minutos', () => {
+  assert.equal(ultimaOcorrencia('7,22,37,52 * * * *', U('2026-12-01T10:30:00Z')).toISOString(), '2026-12-01T10:22:00.000Z');
+  assert.equal(ultimaOcorrencia('7,22,37,52 * * * *', U('2026-12-01T10:05:00Z')).toISOString(), '2026-12-01T09:52:00.000Z');
+});
 test('cron: formas não suportadas lançam erro', () => {
   for (const c of ['*/5 * * * *', '0 7 * * 1-5', '0 7 1 * *', 'lixo']) assert.throws(() => lerCron(c));
 });
@@ -60,6 +64,13 @@ test('crons redundantes: basta uma execução; sem nenhuma alerta', () => {
   assert.deepEqual(ok.problemas, []);
   const mau = avaliar({ ...base, agora: U('2026-12-01T12:00:00Z'), workflows: w, runs: { 'c.yml': [run('2026-11-29T20:30:00Z')] } });
   assert.deepEqual(mau.problemas.map((p) => p.chave), ['em-falta:c.yml']);
+});
+test('crons redundantes: nenhuma ronda hoje depois do 1.º cron + tolerância alerta (caso 01/12)', () => {
+  const w = [{ ficheiro: 'c.yml', crons: ['30 13 * * *', '5 14 * * *', '5 21 * * *'], estado: 'active' }];
+  const rs = [run('2026-11-30T19:58:00Z')];
+  const iv = { tarefas: { 'c.yml': { crons_redundantes: true, tolerancia_h: 1.5 } } };
+  assert.deepEqual(avaliar({ ...base, inventario: iv, agora: U('2026-12-01T15:12:00Z'), workflows: w, runs: { 'c.yml': rs } }).problemas.map((p) => p.chave), ['em-falta:c.yml']);
+  assert.deepEqual(avaliar({ ...base, inventario: iv, agora: U('2026-12-01T13:50:00Z'), workflows: w, runs: { 'c.yml': rs } }).problemas, []);
 });
 test('workflow não inventariado não gera falhas', () => {
   const w = [{ ficheiro: 'z.yml', crons: [], estado: 'active' }];

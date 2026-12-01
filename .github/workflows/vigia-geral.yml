@@ -1,9 +1,9 @@
 name: vigia-geral
-# Vigia geral (só leitura + issues): tarefas planeadas que não arrancaram ou falharam, workflows desativados e páginas do site.
+# Vigia geral, de 15 em 15 minutos (redundante: o agendador do GitHub descarta execuções) (só leitura + issues): tarefas planeadas que não arrancaram ou falharam, workflows desativados e páginas do site.
 # Alerta único: issue "Vigia: ..." (o GitHub envia email ao criar e a cada problema novo; fecha-se sozinha). Ver docs/vigia-tarefas-planeadas.md.
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 permissions:
   contents: read

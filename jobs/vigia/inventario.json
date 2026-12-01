@@ -6,8 +6,8 @@
     "resumos.yml": { "descricao": "Extrai os resumos oficiais das propostas", "tolerancia_h": 4 },
     "estatisticas-golden.yml": { "descricao": "Valida as estatísticas por partido contra os valores de referência", "tolerancia_h": 6 },
     "instagram-token-watch.yml": { "descricao": "Verifica o token e o acesso à conta do Instagram", "tolerancia_h": 6 },
-    "instagram-diario.yml": { "descricao": "Ronda diária do Instagram (decide, gera e publica); vários crons redundantes", "tolerancia_h": 4, "crons_redundantes": true },
-    "vigia-geral.yml": { "descricao": "Esta vigia: verifica todas as tarefas planeadas e o site (de hora a hora)", "tolerancia_h": 3, "alerta_proprio": true },
+    "instagram-diario.yml": { "descricao": "Ronda diária do Instagram (decide, gera e publica); vários crons redundantes", "tolerancia_h": 1.5, "crons_redundantes": true },
+    "vigia-geral.yml": { "descricao": "Esta vigia: verifica todas as tarefas planeadas e o site (de 15 em 15 minutos)", "tolerancia_h": 1.5, "alerta_proprio": true },
     "instagram-vigia.yml": { "descricao": "Vigia da API do Instagram e do post agendado", "tolerancia_h": 4, "alerta_proprio": true }
   },
   "sites": [
