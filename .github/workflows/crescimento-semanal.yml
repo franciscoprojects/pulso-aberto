@@ -1,0 +1,35 @@
+name: crescimento-semanal
+# Relatório semanal de crescimento (Instagram + Cloudflare Web Analytics), só leitura. Resultado no resumo da execução e num comentário da issue fixa "Crescimento: relatório semanal". Não faz commits.
+on:
+  schedule:
+    - cron: "41 8 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: crescimento-semanal, cancel-in-progress: false }
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      RELATORIO_SAIDA: ${{ runner.temp }}/relatorio.md
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Gerar relatório
+        run: node jobs/crescimento/relatorio.mjs
+      - name: Comentar na issue fixa
+        run: |
+          set -eu
+          T="Crescimento: relatório semanal"
+          N=$(gh api -X GET "repos/$GITHUB_REPOSITORY/issues" -f state=open -f per_page=100 --jq "[.[]|select(.title==\"$T\")][0].number // empty")
+          if [ -z "$N" ]; then
+            N=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$T" -f body="Um comentário por semana, gerado por \`crescimento-semanal\`. Métricas ligadas aos limiares da Fase B (4 semanas seguidas: ≥ 500 contas de alcance por publicação, ≥ 500 seguidores, ≥ 1000 visitantes/mês). Plano: 09-crescimento/plano-crescimento-organico.md." --jq .number)
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F body=@"$RELATORIO_SAIDA" --jq .html_url
