@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planear, dataLisboa } from './src/selecao.mjs';
 import { carrosselLei, carrosselResumo, carrosselMensal, escrever } from './src/cartoes.mjs';
-import { estatisticasDeSite, N_MIN_BLOCO } from './src/mensal.mjs';
+import { estatisticasDeSite, decididasDoMes, N_MIN_BLOCO } from './src/mensal.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -67,6 +67,7 @@ if (plano.acao === 'mensal') { // números do mês vêm do JSON publicado pelo s
   if (!r.ok) plano = { acao: 'nada', motivo: `mensal ${chave}: JSON do site HTTP ${r.status}; adiado` };
   else {
     estMensal = estatisticasDeSite(await r.json(), plano.per);
+    estMensal.lista = decididasDoMes(itens, plano.per, estMensal.dadosAte);
     if (estMensal.mesIncompleto || (estMensal.votacoes < N_MIN_BLOCO && !estMensal.entradas.total)) plano = { acao: 'nada', motivo: `mensal ${chave}: não publica (mes_incompleto=${estMensal.mesIncompleto}, votações=${estMensal.votacoes}, entradas=${estMensal.entradas.total}); volta a tentar nos dias seguintes (até dia 4)` };
     else if (estMensal.votacoes < N_MIN_BLOCO) console.log(`mensal ${chave}: poucas votações (${estMensal.votacoes} < ${N_MIN_BLOCO}); versão reduzida (decisões e entradas)`);
   }

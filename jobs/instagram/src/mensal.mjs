@@ -49,3 +49,10 @@ export function estatisticasDeSite(j, per) {
   const entradas = { total: j.blocos?.decisao?.n?.iniciativas ?? 0, autores: aut.map((a) => ({ autor: a.autor, n: a.n })) };
   return { ...per, inicio: primeiroDia(per), fim: ultimoDia(per), dadosAte: j.dados_ate ?? ultimoDia(per), decisoes, totalDecisoes, votacoes: j.blocos?.posicoes?.dados?.n_votacoes_principais ?? 0, porPartido, coincidencia, entradas, mesIncompleto: !!j.mes_incompleto };
 }
+
+/** Iniciativas com decisão final no mês (até à data dos dados), para listar no resumo mensal. */
+export function decididasDoMes(itens, per, dadosAte) {
+  const inicio = primeiroDia(per), fim = dadosAte && dadosAte < ultimoDia(per) ? dadosAte : ultimoDia(per);
+  return itens.filter((i) => ['aprovada', 'rejeitada'].includes(i.decisao) && i.decisao_data >= inicio && i.decisao_data <= fim)
+    .sort((a, b) => a.decisao_data.localeCompare(b.decisao_data) || Number(a.numero) - Number(b.numero));
+}
