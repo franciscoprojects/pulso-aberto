@@ -192,8 +192,8 @@ Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligaç�
 }
 
 // ---------- resumo mensal de estatísticas (série Explica, escuro) ----------
-const SITE_NOTA = (t) => `<div style="font-size:27px;line-height:1.35;color:var(--ink);margin-top:26px;border-left:4px solid var(--t);padding-left:20px">${t}</div>`;
-const NOTA_SITE = 'Quer saber mais? No site pulsoaberto.pt encontra todas as propostas e o que é discutido, aprovado ou rejeitado, com o detalhe de cada uma.';
+const SITE_NOTA = (t) => `<div style="font-size:24px;line-height:1.3;color:var(--muted,var(--ink));margin-top:22px;opacity:.85">${t}</div>`;
+const NOTA_SITE = 'Todas as propostas, em detalhe, em pulsoaberto.pt';
 const MENSAL_CSS = `<style>.li .t b{font-weight:800}.row{display:flex;align-items:center;gap:16px;margin-top:14px}.row b{width:110px;font-size:28px;font-weight:800}.stack{display:flex;height:44px;flex:1;border-radius:8px;overflow:hidden}.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800}.seat{font-size:22px;color:var(--mute);margin-left:auto;white-space:nowrap}
 table.m{border-collapse:separate;border-spacing:4px;margin-top:20px}table.m td,table.m th{width:80px;height:62px;text-align:center;font-size:25px;border-radius:8px}table.m th{font-weight:800;font-size:19px;background:none}table.m td.d{background:var(--card)}.leg{display:flex;gap:20px;font-size:24px;margin-top:6px}.leg span::before{content:"";display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:8px;vertical-align:-2px}.l1::before{background:#1b8c99}.l2::before{background:#6b7280}.l3::before{background:#c8622a}</style>`;
 export function carrosselMensal(est, { consultadoEm, tema = 'escuro' }) {
