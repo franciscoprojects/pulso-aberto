@@ -1,0 +1,100 @@
+name: instagram-previa
+# Pré-visualização do post no Telegram ~2 h antes da hora de publicação (14h só no dia 1, como a ronda; 19h todos os dias).
+# Gera o mesmo pacote que a ronda (diario.mjs não publica) e envia-o uma só vez (idempotente por slug). Sem efeito com jobs/aprovacao/config.json "ativo": false.
+on:
+  schedule:
+    # UTC; o passo "hora" só deixa passar Lisboa 12h-13h (para as 14h, só no dia 1) e 17h-18h (para as 19h). Repetições são seguras.
+    - cron: "5 11 * * *"
+    - cron: "35 11 * * *"
+    - cron: "5 12 * * *"
+    - cron: "35 12 * * *"
+    - cron: "5 16 * * *"
+    - cron: "35 16 * * *"
+    - cron: "5 17 * * *"
+    - cron: "35 17 * * *"
+  workflow_dispatch:
+    inputs:
+      hora:
+        description: "Hora de publicação a pré-visualizar (14 ou 19)"
+        required: true
+        default: "19"
+      hoje:
+        description: "Data a simular (AAAA-MM-DD, vazio = hoje)"
+        required: false
+      reenviar:
+        description: "true = enviar nova prévia de um post em espera (depois de resolver um comentário)"
+        required: false
+        default: "false"
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: instagram-previa
+  cancel-in-progress: false
+jobs:
+  hora:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.h.outputs.ok }}
+      hora: ${{ steps.h.outputs.hora }}
+    steps:
+      - id: h
+        run: |
+          H=$(TZ=Europe/Lisbon date +%H); D=$(TZ=Europe/Lisbon date +%d); H=$((10#$H))
+          OK=false; HORA=19
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then OK=true; HORA="${{ inputs.hora }}"
+          elif [ "$H" -ge 17 ] && [ "$H" -le 18 ]; then OK=true
+          elif [ "$H" -ge 12 ] && [ "$H" -le 13 ] && [ "$D" = "01" ]; then OK=true; HORA=14
+          fi
+          echo "ok=$OK" >> "$GITHUB_OUTPUT"; echo "hora=$HORA" >> "$GITHUB_OUTPUT"
+  previa:
+    needs: hora
+    if: needs.hora.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+      GH_TOKEN: ${{ github.token }}
+      SITE: https://pulsoaberto.pt
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aprovação ativa?
+        id: cfg
+        run: echo "ativo=$(python3 -c 'import json;print(str(json.load(open("jobs/aprovacao/config.json"))["ativo"]).lower())')" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.ativo == 'true'
+        with: { node-version: 22, cache: npm }
+      - if: steps.cfg.outputs.ativo == 'true'
+        run: npm ci --no-audit --no-fund
+      - if: steps.cfg.outputs.ativo == 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Dados da AR
+        if: steps.cfg.outputs.ativo == 'true'
+        run: node --max-old-space-size=4096 jobs/ingest/build-data.mjs "$RUNNER_TEMP/dados"
+      - name: Gerar o pacote (não publica)
+        id: ronda
+        if: steps.cfg.outputs.ativo == 'true'
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          ARGS=""; [ -n "$HOJE" ] && ARGS="--hoje $HOJE"
+          node jobs/instagram/diario.mjs --dados "$RUNNER_TEMP/dados" --saida assets/posts --hora "$HORA" $ARGS 2>&1 | tee "$RUNNER_TEMP/diario.log"
+          exit "${PIPESTATUS[0]}"
+        env:
+          HOJE: ${{ inputs.hoje }}
+          HORA: ${{ needs.hora.outputs.hora }}
+      - name: Enviar a pré-visualização para o Telegram
+        if: steps.cfg.outputs.ativo == 'true' && steps.ronda.outputs.pacote != ''
+        env:
+          REENVIAR: ${{ inputs.reenviar }}
+        run: node jobs/aprovacao/previa.mjs "${{ steps.ronda.outputs.pacote }}" "${{ needs.hora.outputs.hora }}"
+      - name: Avisar falha (issue)
+        if: failure()
+        run: |
+          set -eu
+          T="Instagram: a pré-visualização por Telegram falhou"
+          N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
+          B="Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. A prévia pode não ter chegado ao Telegram; sem resposta, o post publica 1 h depois da hora prevista."
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi

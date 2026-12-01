@@ -125,9 +125,15 @@ jobs:
               echo "publicar=true" >> "$GITHUB_OUTPUT"
             fi
           else echo "publicar=false" >> "$GITHUB_OUTPUT"; echo "ENSAIO: auto.json inativo, não publica."; fi
+      - name: Aprovação prévia (Telegram; sem efeito enquanto jobs/aprovacao/config.json tiver ativo=false)
+        id: aprov
+        if: steps.decidir.outputs.publicar == 'true'
+        env:
+          APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+        run: node jobs/aprovacao/gate.mjs "${{ steps.ronda.outputs.pacote }}"
       - name: Guardar pacote no repositório (URL público das imagens)
         id: commit
-        if: steps.decidir.outputs.publicar == 'true'
+        if: steps.decidir.outputs.publicar == 'true' && steps.aprov.outputs.permitir == 'true'
         run: |
           set -eu
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -137,7 +143,7 @@ jobs:
           git push origin HEAD:main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Publicar carrossel (idempotente, verificado)
-        if: steps.decidir.outputs.publicar == 'true'
+        if: steps.decidir.outputs.publicar == 'true' && steps.aprov.outputs.permitir == 'true'
         env:
           GITHUB_SHA: ${{ steps.commit.outputs.sha }}
         run: |
@@ -146,6 +152,11 @@ jobs:
           IMG=$(ls "$PKG"/*.jpg | head -1)
           for i in 1 2 3 4 5 6; do c=$(curl -sS -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$IMG"); [ "$c" = 200 ] && break; echo "imagem ainda não disponível ($c)"; sleep 10; done
           python3 .github/scripts/publish_carousel.py "$PKG"
+      - name: Marcar como publicado (aprovação)
+        if: steps.decidir.outputs.publicar == 'true' && steps.aprov.outputs.permitir == 'true'
+        env:
+          APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+        run: node jobs/aprovacao/gate.mjs "${{ steps.ronda.outputs.pacote }}" --publicado
       - name: Avisar falha (issue)
         if: failure()
         run: |

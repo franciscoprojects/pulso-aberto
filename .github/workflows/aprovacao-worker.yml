@@ -1,0 +1,75 @@
+name: aprovacao-worker
+# Publica o Worker do bot do Telegram (pulsoaberto_bot) na Cloudflare e liga o webhook. Idempotente. Não imprime segredos.
+# Segredos necessários no repositório: TELEGRAM_BOT_TOKEN (do @BotFather), APROVACAO_API_KEY (texto aleatório longo), CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# O chat autorizado é descoberto uma única vez: o Francisco envia /start ao bot antes de correr este workflow (tem de haver um só chat).
+on:
+  workflow_dispatch:
+    inputs:
+      chat_id:
+        description: "Opcional: id do chat (nas repetições, quando o webhook já está ligado e o /start já foi consumido)"
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: aprovacao-worker
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Verificar segredos
+        run: |
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TELEGRAM_BOT_TOKEN; do [ -n "${!v}" ] || { echo "::error::falta o segredo $v"; exit 1; }; done
+      - name: Descobrir o chat do Francisco (só um chat é aceite)
+        run: |
+          set -eu
+          if [ -n "${{ inputs.chat_id }}" ]; then echo "CHAT_ID=${{ inputs.chat_id }}" >> "$GITHUB_ENV"; exit 0; fi
+          curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getUpdates" -o "$RUNNER_TEMP/u.json"
+          N=$(jq '[.result[]? | (.message.chat // .callback_query.message.chat) | select(.type=="private") | .id] | unique | length' "$RUNNER_TEMP/u.json" 2>/dev/null || echo 0)
+          if [ "$N" = 1 ]; then
+            echo "CHAT_ID=$(jq -r '[.result[] | (.message.chat // .callback_query.message.chat) | select(.type=="private") | .id] | unique | .[0]' "$RUNNER_TEMP/u.json")" >> "$GITHUB_ENV"
+            echo "Chat descoberto: $(jq -r '[.result[] | .message.chat | select(.type=="private")] | .[0].first_name' "$RUNNER_TEMP/u.json") (confirma que és tu)"
+          else echo "::error::Esperava exatamente 1 chat privado com o bot (encontrei $N). Envia /start ao bot e repete (se o webhook já estiver ligado, desliga-o com deleteWebhook primeiro)."; exit 1; fi
+      - name: Namespace KV (cria se não existir)
+        run: |
+          set -eu
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces"
+          ID=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API?per_page=100" | jq -r '.result[]? | select(.title=="pulso-aprovacao") | .id' | head -1)
+          if [ -z "$ID" ]; then ID=$(curl -sS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'content-type: application/json' -d '{"title":"pulso-aprovacao"}' "$API" | jq -r '.result.id'); fi
+          [ -n "$ID" ] && [ "$ID" != null ] || { echo "::error::não consegui criar/obter o KV"; exit 1; }
+          sed -i "s/__KV_ID__/$ID/" jobs/aprovacao/worker/wrangler.toml
+      - name: Publicar o Worker
+        id: deploy
+        working-directory: jobs/aprovacao/worker
+        run: |
+          set -eu
+          npx --yes wrangler@4 deploy 2>&1 | tee "$RUNNER_TEMP/deploy.log"
+          URL=$(grep -Eo 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
+          [ -n "$URL" ] || { echo "::error::não encontrei o URL do Worker"; exit 1; }
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+      - name: Segredos do Worker e webhook do Telegram
+        env:
+          API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+        working-directory: jobs/aprovacao/worker
+        run: |
+          set -eu
+          [ -n "$API_KEY" ] || { echo "::error::Falta o segredo APROVACAO_API_KEY (texto aleatório longo)."; exit 1; }
+          put() { printf '%s' "$2" | npx --yes wrangler@4 secret put "$1" >/dev/null; }
+          S=$(openssl rand -hex 24)   # secret_token do webhook: regenerado a cada execução, gravado no Worker e no Telegram
+          put TELEGRAM_BOT_TOKEN "$TELEGRAM_BOT_TOKEN"; put TELEGRAM_CHAT_ID "$CHAT_ID"; put API_KEY "$API_KEY"; put WEBHOOK_SECRET "$S"
+          curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" --data-urlencode "url=${{ steps.deploy.outputs.url }}/telegram" --data-urlencode "secret_token=$S" --data-urlencode 'allowed_updates=["message","callback_query"]' | jq '{ok, description}'
+          echo "Worker: ${{ steps.deploy.outputs.url }}. Falta pôr este endereço em worker_url e ativo=true em jobs/aprovacao/config.json." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Foto e descrição do bot (logótipo; não bloqueia se a API recusar)
+        run: |
+          set -u
+          api() { curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/$1" "${@:2}" | jq -c '{ok, description}'; }
+          api setMyProfilePhoto -F 'photo={"type":"static","photo":"attach://foto"}' -F foto=@jobs/aprovacao/assets/bot-perfil.png || true
+          api setMyShortDescription --data-urlencode 'short_description=Pulso Aberto: avisos e validação dos posts antes de publicar.' || true

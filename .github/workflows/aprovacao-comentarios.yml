@@ -1,0 +1,26 @@
+name: aprovacao-comentarios
+# De hora a hora: passa os comentários escritos no Telegram para issues (etiqueta revisao-post). O post comentado fica em espera.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  comentarios:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node jobs/aprovacao/comentarios.mjs
+      - name: Avisar falha (issue)
+        if: failure()
+        run: |
+          set -eu
+          T="Aprovação por Telegram: falhou a leitura de comentários"
+          N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
+          B="Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Os comentários do Telegram podem não ter chegado ao projeto."
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi
