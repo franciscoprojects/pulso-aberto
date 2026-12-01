@@ -1,0 +1,39 @@
+name: instagram-vigia
+# Vigia diária (read-only): a API do Instagram responde? o post agendado para hoje saiu? Se não, abre uma issue (o GitHub envia email).
+on:
+  schedule:
+    - cron: "15 12 * * *"
+    - cron: "40 21 * * *"
+    - cron: "40 20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Vigiar
+        id: v
+        run: |
+          set +e
+          node jobs/instagram/vigia.mjs 2>&1 | tee "$RUNNER_TEMP/vigia.log"
+          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Abrir/atualizar issue se houver problema
+        if: steps.v.outputs.rc != '0'
+        run: |
+          set -eu
+          T="Instagram: vigia detetou um problema (precisa de ação do Francisco)"
+          B="$(grep -a PROBLEMA "$RUNNER_TEMP/vigia.log" | cut -c1-400)
+Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi
+          exit 1
