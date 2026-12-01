@@ -1,4 +1,4 @@
-import { ultimaOcorrencia } from './cron.mjs';
+import { ultimaOcorrencia, minutoDoDia } from './cron.mjs';
 
 const FALHAS = new Set(['failure', 'timed_out', 'startup_failure']);
 const H = 3600e3;
@@ -24,9 +24,10 @@ export function avaliar({ agora, workflows, runs, inventario, principal = 'main'
     }
     if (w.crons.length) {
       const limite = new Date(agora.getTime() - (inv.tolerancia_h ?? 4) * H);
-      const ocorrencias = w.crons.map((c) => ultimaOcorrencia(c, limite).getTime());
-      // Crons redundantes (vários horários que se cobrem uns aos outros): basta uma execução desde a mais antiga. Caso normal: desde a mais recente.
-      const esperado = new Date(inv.crons_redundantes ? Math.min(...ocorrencias) : Math.max(...ocorrencias));
+      // Crons redundantes (vários horários que se cobrem): conta o cron mais cedo do dia; basta uma execução desde então. Caso normal: o mais recente.
+      const esperado = inv.crons_redundantes
+        ? ultimaOcorrencia([...w.crons].sort((x, y) => minutoDoDia(x) - minutoDoDia(y))[0], limite)
+        : new Date(Math.max(...w.crons.map((c) => ultimaOcorrencia(c, limite).getTime())));
       l.esperado = esperado.toISOString();
       // Só alerta se a tarefa já existia (tinha execuções) antes da hora esperada: workflows novos ou recém-corrigidos não geram falso alarme.
       const existia = rs.some((r) => new Date(r.created_at) < esperado);

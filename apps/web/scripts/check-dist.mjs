@@ -22,5 +22,11 @@ for (const f of ['index.html', 'sobre/index.html', 'versao/index.html']) exige(f
 for (const [chave, slug] of Object.entries(MAPA)) { const u = reg.textos[chave].at(-1); exige(`${slug}/index.html`, `<strong>Versão ${u.versao}</strong> · atualizada em ${fmt(u.data)}`, `versão do texto ${chave}`); }
 for (const f of ['index.html', 'sobre/index.html', 'privacidade/index.html', 'partidos-em-numeros/index.html']) { if (!/consultados em \d{2}\/\d{2}\/\d{4} às \d{2}:\d{2} \(hora de Lisboa\)/.test(ler(f))) falhas.push(`${f}: falta a hora da consulta (dd/mm/aaaa às HH:MM, hora de Lisboa) no rodapé`); }
 if (/Versão [0-9.]+ · \d{4}-\d{2}-\d{2}/.test(ler('fontes-e-reutilizacao-de-dados/index.html'))) falhas.push('fontes: data em formato ISO na página');
+for (const f of ['index.html', 'sobre/index.html', 'partidos-em-numeros/index.html']) {
+  exige(f, 'property="og:image"', 'og:image (pré-visualização de partilha)');
+  exige(f, 'name="twitter:card"', 'twitter:card');
+  exige(f, 'rel="canonical"', 'canonical');
+}
+exige('sitemap.xml', '<lastmod>', 'lastmod no sitemap');
 if (falhas.length) { console.error('check-dist FALHOU:\n- ' + falhas.join('\n- ')); process.exit(1); }
 console.log('check-dist ok');
