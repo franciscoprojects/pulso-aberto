@@ -192,14 +192,17 @@ Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligaç�
 }
 
 // ---------- resumo mensal de estatísticas (série Explica, escuro) ----------
-const MENSAL_CSS = `<style>.row{display:flex;align-items:center;gap:16px;margin-top:14px}.row b{width:110px;font-size:28px;font-weight:800}.stack{display:flex;height:44px;flex:1;border-radius:8px;overflow:hidden}.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800}.seat{font-size:22px;color:var(--mute);margin-left:auto;white-space:nowrap}
+const SITE_NOTA = (t) => `<div style="font-size:24px;line-height:1.3;color:var(--muted,var(--ink));margin-top:22px;opacity:.85">${t}</div>`;
+const NOTA_SITE = 'Todas as propostas, em detalhe, em pulsoaberto.pt';
+const MENSAL_CSS = `<style>.li .t b{font-weight:800}.row{display:flex;align-items:center;gap:16px;margin-top:14px}.row b{width:110px;font-size:28px;font-weight:800}.stack{display:flex;height:44px;flex:1;border-radius:8px;overflow:hidden}.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800}.seat{font-size:22px;color:var(--mute);margin-left:auto;white-space:nowrap}
 table.m{border-collapse:separate;border-spacing:4px;margin-top:20px}table.m td,table.m th{width:80px;height:62px;text-align:center;font-size:25px;border-radius:8px}table.m th{font-weight:800;font-size:19px;background:none}table.m td.d{background:var(--card)}.leg{display:flex;gap:20px;font-size:24px;margin-top:6px}.leg span::before{content:"";display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:8px;vertical-align:-2px}.l1::before{background:#1b8c99}.l2::before{background:#6b7280}.l3::before{background:#c8622a}</style>`;
 export function carrosselMensal(est, { consultadoEm, tema = 'escuro' }) {
-  TEMA = tema; const ORD = ORDEM_PARTIDOS;
+  TEMA = tema; const ORD = ORDEM_PARTIDOS; const lista = est.lista ?? [];
   const nomeMes = `${MESES[est.mes - 1]} de ${est.ano}`;
   const mostrar = est.votacoes >= N_MIN_BLOCO;
-  const nCards = mostrar ? 5 : 3;
-  const dadosAte = dataPt(est.fim);
+  const entr = est.entradas?.total ? est.entradas : null; const comEntradas = !mostrar && !!entr;
+  const nCards = mostrar ? 5 : (comEntradas ? 4 : 3);
+  const dadosAte = dataPt(est.dadosAte && est.dadosAte < est.fim ? est.dadosAte : est.fim);
   const src = `Dados até ${esc(dadosAte)}, obtidos a ${esc(dataPt(consultadoEm))}. Fonte: Assembleia da República (dados abertos).`;
   const slides = [
     `<div class="pad" style="align-items:flex-start">${etiqueta('explica', `Resumo do mês · ${nomeMes}`)}<div class="tt">O que a Assembleia da República decidiu em ${esc(MESES[est.mes - 1])}</div>
@@ -207,7 +210,9 @@ export function carrosselMensal(est, { consultadoEm, tema = 'escuro' }) {
       <div class="meta">${est.votacoes} ${est.votacoes === 1 ? 'votação final' : 'votações finais'} com voto por partido registado. ${src}</div></div>${rodape(1, nCards)}`,
     `<div class="pad" style="justify-content:flex-start;padding-top:96px"><div class="kicker">Decisões do mês, por tipo</div>
       <div class="lista">${est.decisoes.map((d) => `<div class="li"><div><span class="t">${esc(d.tipo)}</span></div><div style="display:flex;gap:10px"><span class="pill pf">${ap(d.aprovadas)}</span><span class="pill pc">${rj(d.rejeitadas)}</span></div></div>`).join('')}</div>
-      <div class="src" style="margin-top:auto">Iniciativas com decisão registada entre ${esc(dataPt(est.inicio))} e ${esc(dataPt(est.fim))}. ${src}</div></div>${rodape(2, nCards)}`,
+      ${lista.length ? `<div class="kicker" style="margin-top:34px;margin-bottom:0">Quais foram</div><div class="lista" style="margin-top:14px">${lista.slice(0, 5).map((i) => `<div class="li"><div><small>${esc(rotuloIni(i))}${autoria(i) ? ` · ${esc(autoria(i))}` : ''}</small><span class="t">${esc(i.titulo)}</span></div><span class="pill ${i.decisao === 'aprovada' ? 'pf' : 'pc'}">${i.decisao === 'aprovada' ? 'Aprovada' : 'Rejeitada'}</span></div>`).join('')}</div>${lista.length > 5 ? `<div class="src" style="margin-top:12px">E mais ${lista.length - 5} no site.</div>` : ''}` : ''}
+      ${SITE_NOTA(NOTA_SITE)}
+      <div class="src" style="margin-top:auto">Iniciativas com decisão final registada entre ${esc(dataPt(est.inicio))} e ${esc(dadosAte)} (data até à qual a Assembleia da República tinha dados publicados). ${src}</div></div>${rodape(2, nCards)}`,
   ];
   const nomes = ['01-capa', '02-decisoes'];
   if (mostrar) {
@@ -224,26 +229,37 @@ export function carrosselMensal(est, { consultadoEm, tema = 'escuro' }) {
       <div class="src" style="margin-top:auto">Percentagem das votações finais do mês em que os dois grupos tiveram a mesma posição. "–" = menos de ${N_MIN_PAR} votações em comum. Mostra coincidência, não aliança nem influência. ${src}</div></div>${rodape(4, nCards)}`);
     nomes.push('04-coincidencia');
   }
+  if (comEntradas) {
+    const mapa = Object.fromEntries(entr.autores.map((a) => [a.autor, a.n])); const lug = COMP.lugares;
+    const maxN = Math.max(...ORD.map((g) => mapa[g] ?? 0), 1);
+    const outros = entr.autores.filter((a) => !ORD.includes(a.autor)).reduce((s, a) => s + a.n, 0);
+    slides.push(`${MENSAL_CSS}<style>.bar{height:44px;background:var(--t);border-radius:8px}.val{font-size:28px;font-weight:700}</style><div class="pad" style="justify-content:flex-start;padding-top:96px"><div class="kicker">O que entrou</div><div class="tt" style="font-size:52px">${entr.total} iniciativas entregues em ${esc(MESES[est.mes - 1])}</div>
+      <div style="margin-top:12px">${ORD.map((g) => `<div class="row"><b>${g}</b><div class="bar" style="width:${Math.round((mapa[g] ?? 0) / maxN * 520)}px"></div><span class="val">${mapa[g] ?? 0}</span><span class="seat">${lug[g]} ${lug[g] === 1 ? 'lugar' : 'lugares'}</span></div>`).join('')}</div>
+      ${SITE_NOTA(NOTA_SITE)}
+      <div class="src" style="margin-top:auto">Iniciativas dos grupos parlamentares (projetos de lei, resolução e outros), também em coautoria; ${outros} de outros autores (Governo, parlamentares sem grupo e outros) ficam de fora desta contagem. Os grupos têm tamanhos muito diferentes, por isso os lugares estão ao lado. ${src}</div></div>${rodape(3, nCards)}`);
+    nomes.push('03-o-que-entrou');
+  }
   slides.push(`<div class="pad" style="justify-content:flex-start;padding-top:110px"><div class="kicker">Para ler com cuidado</div><div class="kv">
       <div><b>Não mede</b><span>A qualidade ou o impacto das propostas, o trabalho fora do plenário, a negociação entre partidos ou o tamanho de cada grupo.</span></div>
       <div><b>Um mês é pouco</b><span>Poucas votações podem dar resultados que mudam muito de mês para mês. Série completa no site.</span></div></div>
       <div class="src">Mesmos critérios para todos os partidos, mesma ordem, sem rankings. O Pulso Aberto não tem ligação oficial à Assembleia da República. ${src}</div><div style="margin-top:36px">${institucional()}</div></div>${rodape(nCards, nCards)}`);
-  nomes.push(mostrar ? '05-leitura' : '03-leitura');
+  nomes.push(mostrar ? '05-leitura' : (comEntradas ? '04-leitura' : '03-leitura'));
   const legenda = `Resumo de ${nomeMes}: a Assembleia da República decidiu ${iniN(est.totalDecisoes)}, com ${est.votacoes} ${est.votacoes === 1 ? 'votação final' : 'votações finais'} com voto por partido registado.
-${mostrar ? '\nNos cartões: decisões por tipo, como votou cada grupo e quando coincidiram, sempre pela mesma ordem do hemiciclo (convenção do Pulso Aberto) e sem rankings.' : '\nEste mês houve poucas votações finais para comparar partidos com rigor, por isso mostramos só as decisões.'}${LINK_NA_BIO ? '\nTabelas e como são calculadas: link na bio.' : ''}
+${mostrar ? '\nNos cartões: decisões por tipo, como votou cada grupo e quando coincidiram, sempre pela mesma ordem do hemiciclo (convenção do Pulso Aberto) e sem rankings.' : `\nEste mês houve poucas votações finais para comparar partidos com rigor, por isso mostramos as decisões${comEntradas ? ` e o que entrou (${entr.total} iniciativas, por grupo parlamentar, pela ordem do hemiciclo e sem rankings)` : ''}.`}${LINK_NA_BIO ? '\nTabelas e como são calculadas: link na bio.' : ''}
 
 Dados até ${dadosAte}. Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligação oficial à Assembleia da República. Se vires um erro, escreve-nos: ${CONTACTO}
 
 #assembleiadarepublica #transparencia #politica #portugal
 `;
   const alt = [
-    `Resumo de ${nomeMes}: a Assembleia da República decidiu ${iniN(est.totalDecisoes)}; ${est.votacoes} votações finais com voto por partido.`,
+    `Resumo de ${nomeMes}: a Assembleia da República decidiu ${iniN(est.totalDecisoes)}; ${est.votacoes} ${est.votacoes === 1 ? 'votação final' : 'votações finais'} com voto por partido.`,
     `Decisões do mês por tipo: ${est.decisoes.map((d) => `${d.tipo}, ${ap(d.aprovadas)} e ${rj(d.rejeitadas)}`).join('; ')}.`,
   ];
   if (mostrar) {
     alt.push(`Posição de cada grupo, pela ordem do hemiciclo, nas votações finais do mês: ${ORD.map((g) => { const c = est.porPartido[g]; return c.n ? `${g}: ${Math.round(c.favor / c.n * 100)}% a favor, ${Math.round(c.abstencao / c.n * 100)}% abstenção, ${Math.round(c.contra / c.n * 100)}% contra (${c.n} votações)` : `${g}: sem votações com posição única`; }).join('; ')}.`);
     alt.push('Tabela de coincidência de voto entre os dez grupos parlamentares no mês, em percentagem; células com menos de 10 votações em comum aparecem como traço.');
   }
+  if (comEntradas) alt.push(`Iniciativas entregues no mês por grupo parlamentar, pela ordem do hemiciclo: ${ORD.map((g) => `${g} ${(entr.autores.find((a) => a.autor === g)?.n) ?? 0}`).join(', ')}. Total de iniciativas entregues: ${entr.total}.`);
   alt.push('O que estes números não medem; um mês é uma amostra pequena. Fonte: Assembleia da República.');
   return { slides, nomes, legenda, alt, slug: `${est.fim}-resumo-mensal`, tema, meta: { tipo: 'mensal', serie: 'explica', tema, mes: `${est.ano}-${String(est.mes).padStart(2, '0')}`, total: est.totalDecisoes, votacoes: est.votacoes } };
 }

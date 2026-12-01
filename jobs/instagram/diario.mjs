@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planear, dataLisboa } from './src/selecao.mjs';
 import { carrosselLei, carrosselResumo, carrosselMensal, escrever } from './src/cartoes.mjs';
-import { estatisticasDeSite, N_MIN_BLOCO } from './src/mensal.mjs';
+import { estatisticasDeSite, decididasDoMes, N_MIN_BLOCO } from './src/mensal.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -47,7 +47,6 @@ const posts = await postsIG();
 const SITE = process.env.SITE || 'https://pulsoaberto.pt';
 const agendados = existsSync(path.join(AQUI, 'agendados.json')) ? JSON.parse(readFileSync(path.join(AQUI, 'agendados.json'), 'utf8')) : [];
 async function agendadoPronto() {
-  if (hora === '14') { console.log('agendado: só às 19h'); return null; }
   const limite = config.max_por_dia + (hoje.endsWith('-01') ? 1 : 0); // dia 1: lei/resumo às 14h + mensal às 19h
   if (posts.filter((p) => dataLisboa(new Date(p.timestamp)) === hoje).length >= limite) { console.log('agendado: limite diário atingido'); return null; }
   for (const a of agendados) {
@@ -60,8 +59,21 @@ async function agendadoPronto() {
   return null;
 }
 const mesForcado = arg('mes'); // só para ensaio: gera o resumo mensal desse mês (AAAA-MM) com os dados atuais
-const plano = mesForcado ? { acao: 'mensal', per: { ano: Number(mesForcado.slice(0, 4)), mes: Number(mesForcado.slice(5)) }, motivo: `ensaio forçado do resumo mensal ${mesForcado}` } : planear({ itens, hoje, postsIG: posts, publicadosIds, config, hora, consultadoEm: (meta.consultado_em ?? '').slice(0, 10) });
-const ag = config.modo_eleitoral || plano.acao === 'mensal' ? null : await agendadoPronto(); // o mensal tem prioridade sobre agendados
+let plano = mesForcado ? { acao: 'mensal', per: { ano: Number(mesForcado.slice(0, 4)), mes: Number(mesForcado.slice(5)) }, motivo: `ensaio forçado do resumo mensal ${mesForcado}` } : planear({ itens, hoje, postsIG: posts, publicadosIds, config, hora, consultadoEm: (meta.consultado_em ?? '').slice(0, 10) });
+let estMensal = null;
+if (plano.acao === 'mensal') { // números do mês vêm do JSON publicado pelo site (mesmo cálculo das páginas)
+  const chave = `${plano.per.ano}-${String(plano.per.mes).padStart(2, '0')}`;
+  const r = await fetch(`${SITE}/dados/estatisticas/mensal/${chave}.json`);
+  if (!r.ok) plano = { acao: 'nada', motivo: `mensal ${chave}: JSON do site HTTP ${r.status}; adiado` };
+  else {
+    estMensal = estatisticasDeSite(await r.json(), plano.per);
+    estMensal.lista = decididasDoMes(itens, plano.per, estMensal.dadosAte);
+    if (estMensal.mesIncompleto || (estMensal.votacoes < N_MIN_BLOCO && !estMensal.entradas.total)) plano = { acao: 'nada', motivo: `mensal ${chave}: não publica (mes_incompleto=${estMensal.mesIncompleto}, votações=${estMensal.votacoes}, entradas=${estMensal.entradas.total}); volta a tentar nos dias seguintes (até dia 4)` };
+    else if (estMensal.votacoes < N_MIN_BLOCO) console.log(`mensal ${chave}: poucas votações (${estMensal.votacoes} < ${N_MIN_BLOCO}); versão reduzida (decisões e entradas)`);
+  }
+}
+// Pacotes agendados só correm se não houver resumo mensal a publicar (se o mensal foi recusado, o agendado pode sair).
+const ag = config.modo_eleitoral || plano.acao === 'mensal' ? null : await agendadoPronto();
 if (ag) {
   console.log(`PLANO ${hoje}: agendado — ${ag.pacote}`);
   saidaGH('acao', 'agendado'); saidaGH('motivo', `pacote agendado ${ag.pacote}`); saidaGH('pacote', ag.pacote);
@@ -69,17 +81,6 @@ if (ag) {
 }
 console.log(`PLANO ${hoje}: ${plano.acao} — ${plano.motivo}`);
 saidaGH('acao', plano.acao); saidaGH('motivo', plano.motivo.replace(/\n/g, ' '));
-let estMensal = null;
-if (plano.acao === 'mensal') { // números do mês vêm do JSON publicado pelo site (mesmo cálculo das páginas)
-  const chave = `${plano.per.ano}-${String(plano.per.mes).padStart(2, '0')}`;
-  const r = await fetch(`${SITE}/dados/estatisticas/mensal/${chave}.json`);
-  if (!r.ok) { console.log(`mensal ${chave}: JSON do site HTTP ${r.status}; adiado`); saidaGH('acao', 'nada'); saidaGH('pacote', ''); process.exit(0); }
-  estMensal = estatisticasDeSite(await r.json(), plano.per);
-  if (estMensal.mesIncompleto || estMensal.votacoes < N_MIN_BLOCO) {
-    console.log(`mensal ${chave}: não publica (mes_incompleto=${estMensal.mesIncompleto}, votações=${estMensal.votacoes}, mínimo ${N_MIN_BLOCO}); volta a tentar nos dias seguintes (até dia 4)`);
-    saidaGH('acao', 'nada'); saidaGH('pacote', ''); process.exit(0);
-  }
-}
 if (plano.acao === 'nada') { saidaGH('pacote', ''); process.exit(0); }
 const ctx = { consultadoEm: meta.consultado_em };
 const pacote = plano.acao === 'individual' ? carrosselLei(plano.item, ctx) : plano.acao === 'mensal' ? carrosselMensal(estMensal, ctx) : carrosselResumo(plano.semana, ctx);

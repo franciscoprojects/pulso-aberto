@@ -69,3 +69,14 @@ test('resumo mensal a partir do JSON do site: com e sem n mínimo', async () => 
   const pequeno = carrosselMensal(estatisticasDeSite(mk(3), { ano: 2026, mes: 12 }), { consultadoEm: '2027-01-01' });
   assert.equal(pequeno.slides.length, 3); assert.equal(pequeno.alt.length, 3);
 });
+
+test('resumo mensal reduzido (poucas votações): decisões + entradas, com a data real dos dados', async () => {
+  const { estatisticasDeSite } = await import('../src/mensal.mjs');
+  const { carrosselMensal } = await import('../src/cartoes.mjs');
+  const j = { mes_incompleto: false, dados_ate: '2026-11-27', decisoes_no_mes: { por_tipo: { lei: { aprovada: 1, rejeitada: 0 } } },
+    blocos: { decisao: { n: { iniciativas: 55 }, dados: { autores: [{ autor: 'PCP', n: 4 }, { autor: 'GOVERNO', n: 3 }] } }, posicoes: { dados: { n_votacoes_principais: 1, partidos: [] } }, concordancia: { dados: { pares: [] } } } };
+  const p = carrosselMensal(estatisticasDeSite(j, { ano: 2026, mes: 11 }), { consultadoEm: '2026-12-01' });
+  assert.equal(p.slides.length, 4); assert.deepEqual(p.nomes, ['01-capa', '02-decisoes', '03-o-que-entrou', '04-leitura']);
+  assert.match(p.legenda, /Dados até 27 de novembro de 2026/); assert.match(p.legenda, /55 iniciativas/); assert.equal(p.alt.length, 4);
+  assert.doesNotMatch(p.alt[0], /1 votações/);
+});
