@@ -33,6 +33,9 @@ jobs:
           set -eu
           if [ -n "${{ inputs.chat_id }}" ]; then echo "CHAT_ID=${{ inputs.chat_id }}" >> "$GITHUB_ENV"; exit 0; fi
           curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getUpdates" -o "$RUNNER_TEMP/u.json"
+          echo "getMe: $(curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getMe" | jq -c '{ok, description, username: .result.username}')"
+          echo "getUpdates: $(jq -c '{ok, description, n: (.result | length?)}' "$RUNNER_TEMP/u.json" 2>&1)"
+          echo "webhook: $(curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getWebhookInfo" | jq -c '{url: .result.url, pendentes: .result.pending_update_count}')"
           N=$(jq '[.result[]? | (.message.chat // .callback_query.message.chat) | select(.type=="private") | .id] | unique | length' "$RUNNER_TEMP/u.json" 2>/dev/null || echo 0)
           if [ "$N" = 1 ]; then
             echo "CHAT_ID=$(jq -r '[.result[] | (.message.chat // .callback_query.message.chat) | select(.type=="private") | .id] | unique | .[0]' "$RUNNER_TEMP/u.json")" >> "$GITHUB_ENV"
