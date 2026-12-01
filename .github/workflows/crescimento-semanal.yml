@@ -16,7 +16,7 @@ jobs:
       IG_USER: "17841463798129940"
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      RELATORIO_SAIDA: ${{ runner.temp }}/relatorio.md
+      RELATORIO_SAIDA: /tmp/relatorio.md
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
