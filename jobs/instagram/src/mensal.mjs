@@ -45,5 +45,7 @@ export function estatisticasDeSite(j, per) {
   for (const x of j.blocos?.posicoes?.dados?.partidos ?? []) if (x.partido in porPartido) porPartido[x.partido] = { favor: x.contagens.favor, abstencao: x.contagens.abstencao, contra: x.contagens.contra, n: x.n };
   const coincidencia = {};
   for (const x of j.blocos?.concordancia?.dados?.pares ?? []) { coincidencia[`${x.a}|${x.b}`] = { n: x.n, pct: Math.round(x.coincide) }; coincidencia[`${x.b}|${x.a}`] = coincidencia[`${x.a}|${x.b}`]; }
-  return { ...per, inicio: primeiroDia(per), fim: ultimoDia(per), decisoes, totalDecisoes, votacoes: j.blocos?.posicoes?.dados?.n_votacoes_principais ?? 0, porPartido, coincidencia, mesIncompleto: !!j.mes_incompleto };
+  const aut = j.blocos?.decisao?.dados?.autores ?? [];
+  const entradas = { total: j.blocos?.decisao?.n?.iniciativas ?? 0, autores: aut.map((a) => ({ autor: a.autor, n: a.n })) };
+  return { ...per, inicio: primeiroDia(per), fim: ultimoDia(per), dadosAte: j.dados_ate ?? ultimoDia(per), decisoes, totalDecisoes, votacoes: j.blocos?.posicoes?.dados?.n_votacoes_principais ?? 0, porPartido, coincidencia, entradas, mesIncompleto: !!j.mes_incompleto };
 }

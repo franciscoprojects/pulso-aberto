@@ -46,6 +46,7 @@ export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), confi
     }
     if (dia1) return { acao: 'nada', motivo: 'dia 1, 19h: vez do resumo mensal (já publicado ou fora do âmbito)' };
   }
+  if (config.sem_normais_ate && hoje <= config.sem_normais_ate) return { acao: 'nada', motivo: `publicações normais suspensas até ${config.sem_normais_ate} (lançamentos agendados e resumo mensal têm prioridade)` };
   const dow = diaSemana(hoje); // 0 = segunda ... 5 = sábado, 6 = domingo
   const posts = postsIG.map((p) => ({ dia: dataLisboa(new Date(p.timestamp)), caption: p.caption ?? '' }));
   if (posts.filter((p) => p.dia === hoje).length >= config.max_por_dia) return { acao: 'nada', motivo: 'já houve publicação hoje' };

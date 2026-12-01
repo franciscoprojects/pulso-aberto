@@ -47,7 +47,6 @@ const posts = await postsIG();
 const SITE = process.env.SITE || 'https://pulsoaberto.pt';
 const agendados = existsSync(path.join(AQUI, 'agendados.json')) ? JSON.parse(readFileSync(path.join(AQUI, 'agendados.json'), 'utf8')) : [];
 async function agendadoPronto() {
-  if (hora === '14') { console.log('agendado: só às 19h'); return null; }
   const limite = config.max_por_dia + (hoje.endsWith('-01') ? 1 : 0); // dia 1: lei/resumo às 14h + mensal às 19h
   if (posts.filter((p) => dataLisboa(new Date(p.timestamp)) === hoje).length >= limite) { console.log('agendado: limite diário atingido'); return null; }
   for (const a of agendados) {
@@ -68,7 +67,8 @@ if (plano.acao === 'mensal') { // números do mês vêm do JSON publicado pelo s
   if (!r.ok) plano = { acao: 'nada', motivo: `mensal ${chave}: JSON do site HTTP ${r.status}; adiado` };
   else {
     estMensal = estatisticasDeSite(await r.json(), plano.per);
-    if (estMensal.mesIncompleto || estMensal.votacoes < N_MIN_BLOCO) plano = { acao: 'nada', motivo: `mensal ${chave}: não publica (mes_incompleto=${estMensal.mesIncompleto}, votações=${estMensal.votacoes}, mínimo ${N_MIN_BLOCO}); volta a tentar nos dias seguintes (até dia 4)` };
+    if (estMensal.mesIncompleto || (estMensal.votacoes < N_MIN_BLOCO && !estMensal.entradas.total)) plano = { acao: 'nada', motivo: `mensal ${chave}: não publica (mes_incompleto=${estMensal.mesIncompleto}, votações=${estMensal.votacoes}, entradas=${estMensal.entradas.total}); volta a tentar nos dias seguintes (até dia 4)` };
+    else if (estMensal.votacoes < N_MIN_BLOCO) console.log(`mensal ${chave}: poucas votações (${estMensal.votacoes} < ${N_MIN_BLOCO}); versão reduzida (decisões e entradas)`);
   }
 }
 // Pacotes agendados só correm se não houver resumo mensal a publicar (se o mensal foi recusado, o agendado pode sair).
