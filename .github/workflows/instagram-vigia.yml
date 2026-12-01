@@ -32,8 +32,8 @@ jobs:
         run: |
           set -eu
           T="Instagram: vigia detetou um problema (precisa de ação do Francisco)"
-          B="$(grep -a PROBLEMA "$RUNNER_TEMP/vigia.log" | cut -c1-400)
-Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          PROB=$(grep -a PROBLEMA "$RUNNER_TEMP/vigia.log" | cut -c1-400 || true)
+          B="${PROB} | Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
           if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi
           exit 1
