@@ -21,6 +21,9 @@ on:
       hoje:
         description: "Data a simular (AAAA-MM-DD, vazio = hoje)"
         required: false
+      pacote_teste:
+        description: "Teste do canal: pasta de um pacote existente (ex.: assets/posts/2026-11-30-resumo-mensal). Envia a prévia com nome de teste e não gera nada"
+        required: false
       reenviar:
         description: "true = enviar nova prévia de um post em espera (depois de resolver um comentário)"
         required: false
@@ -64,18 +67,18 @@ jobs:
         id: cfg
         run: echo "ativo=$(python3 -c 'import json;print(str(json.load(open("jobs/aprovacao/config.json"))["ativo"]).lower())')" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
-        if: steps.cfg.outputs.ativo == 'true'
+        if: steps.cfg.outputs.ativo == 'true' && inputs.pacote_teste == ''
         with: { node-version: 22, cache: npm }
-      - if: steps.cfg.outputs.ativo == 'true'
+      - if: steps.cfg.outputs.ativo == 'true' && inputs.pacote_teste == ''
         run: npm ci --no-audit --no-fund
-      - if: steps.cfg.outputs.ativo == 'true'
+      - if: steps.cfg.outputs.ativo == 'true' && inputs.pacote_teste == ''
         run: npx playwright install --with-deps chromium
       - name: Dados da AR
-        if: steps.cfg.outputs.ativo == 'true'
+        if: steps.cfg.outputs.ativo == 'true' && inputs.pacote_teste == ''
         run: node --max-old-space-size=4096 jobs/ingest/build-data.mjs "$RUNNER_TEMP/dados"
       - name: Gerar o pacote (não publica)
         id: ronda
-        if: steps.cfg.outputs.ativo == 'true'
+        if: steps.cfg.outputs.ativo == 'true' && inputs.pacote_teste == ''
         shell: bash
         run: |
           set -eu -o pipefail
@@ -86,10 +89,17 @@ jobs:
           HOJE: ${{ inputs.hoje }}
           HORA: ${{ needs.hora.outputs.hora }}
       - name: Enviar a pré-visualização para o Telegram
-        if: steps.cfg.outputs.ativo == 'true' && steps.ronda.outputs.pacote != ''
+        if: steps.cfg.outputs.ativo == 'true' && inputs.pacote_teste == '' && steps.ronda.outputs.pacote != ''
         env:
           REENVIAR: ${{ inputs.reenviar }}
         run: node jobs/aprovacao/previa.mjs "${{ steps.ronda.outputs.pacote }}" "${{ needs.hora.outputs.hora }}"
+      - name: Teste do canal (prévia de um pacote existente, com nome de teste)
+        if: steps.cfg.outputs.ativo == 'true' && inputs.pacote_teste != ''
+        run: |
+          set -eu
+          T="$RUNNER_TEMP/$(date -u +%Y-%m-%d)-teste-$(date -u +%H%M)"
+          cp -r "${{ inputs.pacote_teste }}" "$T"
+          node jobs/aprovacao/previa.mjs "$T" "${{ needs.hora.outputs.hora }}"
       - name: Avisar falha (issue)
         if: failure()
         run: |
