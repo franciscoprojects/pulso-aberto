@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Instalar wrangler (global, fora do workspace npm)
+        run: npm install -g wrangler@4 --no-audit --no-fund
       - name: Verificar segredos
         run: |
           for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TELEGRAM_BOT_TOKEN; do [ -n "${!v}" ] || { echo "::error::falta o segredo $v"; exit 1; }; done
@@ -51,21 +53,19 @@ jobs:
           sed -i "s/__KV_ID__/$ID/" jobs/aprovacao/worker/wrangler.toml
       - name: Publicar o Worker
         id: deploy
-        working-directory: jobs/aprovacao/worker
         run: |
           set -eu
-          npx --yes wrangler@4 deploy 2>&1 | tee "$RUNNER_TEMP/deploy.log"
+          wrangler deploy --config jobs/aprovacao/worker/wrangler.toml 2>&1 | tee "$RUNNER_TEMP/deploy.log"
           URL=$(grep -Eo 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
           [ -n "$URL" ] || { echo "::error::não encontrei o URL do Worker"; exit 1; }
           echo "url=$URL" >> "$GITHUB_OUTPUT"
       - name: Segredos do Worker e webhook do Telegram
         env:
           API_KEY: ${{ secrets.APROVACAO_API_KEY }}
-        working-directory: jobs/aprovacao/worker
         run: |
           set -eu
           [ -n "$API_KEY" ] || { echo "::error::Falta o segredo APROVACAO_API_KEY (texto aleatório longo)."; exit 1; }
-          put() { printf '%s' "$2" | npx --yes wrangler@4 secret put "$1" >/dev/null; }
+          put() { printf '%s' "$2" | wrangler secret put "$1" --config jobs/aprovacao/worker/wrangler.toml >/dev/null; }
           S=$(openssl rand -hex 24)   # secret_token do webhook: regenerado a cada execução, gravado no Worker e no Telegram
           put TELEGRAM_BOT_TOKEN "$TELEGRAM_BOT_TOKEN"; put TELEGRAM_CHAT_ID "$CHAT_ID"; put API_KEY "$API_KEY"; put WEBHOOK_SECRET "$S"
           curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setWebhook" --data-urlencode "url=${{ steps.deploy.outputs.url }}/telegram" --data-urlencode "secret_token=$S" --data-urlencode 'allowed_updates=["message","callback_query"]' | jq '{ok, description}'
