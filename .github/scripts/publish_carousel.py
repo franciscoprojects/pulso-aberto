@@ -7,7 +7,7 @@ B = "https://graph.facebook.com/v21.0"
 TOKEN = os.environ["IG_TOKEN"]
 USER = os.environ["IG_USER"]
 PKG = sys.argv[1]
-RAW = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ.get('GITHUB_SHA', 'main')}/{PKG}"
+RAW = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ.get('IMAGE_SHA') or os.environ.get('GITHUB_SHA', 'main')}/{PKG}"
 
 def call(method, path, params=None):
     p = dict(params or {}); p["access_token"] = TOKEN
