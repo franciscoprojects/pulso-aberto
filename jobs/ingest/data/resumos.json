@@ -13506,6 +13506,18 @@
   "nulo": true,
   "regra": 2
  },
+ "377212": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32557a5a546734597a59324c5441324f574d744e44426b4e53316959574e6a4c57526a597a4e6c5a4745344f4441354f53356b62324e34&fich=e3e88c66-069c-40d5-bacc-dcc3eda88099.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "377213": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67304d474d354e6a67304c575931596d55744e4749324e5330354f544d7a4c5463304e7a497a5a6a4d33596a426b4d79356b62324e34&fich=840c9684-f5be-4b65-9933-74723f37b0d3.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] o Governo: 1. Promova a inclusão, no âmbito da renegociação da concessão da Autoestrada A1 com a concessionária Brisa-Auto Estradas de Portugal S.A, ou através do instrumento jurídico que considere mais adequado, da obrigação de construção de um novo nó de acesso da A1 ao IC2 na zona de Meirinhas (concelho de Pombal) – Barracão (concelho de Leiria); 2. Determine à Infraestruturas de Portugal, I. P., em articulação com os municípios de Pombal e Leiria e com as demais entidades competentes, a realização ou atualização dos estudos técnicos necessários à concretização desta infraestrutura, definindo a sua localização, viabilidade e modelo de execução.",
+  "truncado": false,
+  "regra": 2
+ },
  "377214": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3252695a5451775a6d466d4c5755314f574d744e47566b4e5330354d6d457a4c5463775a44677a5a6a45775a474a695a53356b62324e34&fich=dbe40faf-e59c-4ed5-92a3-70d83f10dbbe.docx&Inline=true",
   "nulo": true,
@@ -15048,6 +15060,32 @@
   "tipo": "objeto",
   "texto": "A presente lei procede à terceira alteração à Lei n.º 17/2023, de 14 de abril, alterada pelas Leis n.os 60-A/2023, de 31 de outubro, e 81/2023, de 28 de dezembro, repondo em vigor a isenção temporária de Imposto sobre o Valor Acrescentado (IVA) aplicável a um conjunto de bens alimentares essenciais, concretizando o disposto na Lei do Orçamento do Estado para 2027.",
   "truncado": false,
+  "regra": 2
+ },
+ "377455": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646c5a5463774e545a694c5755324e5441744e44417759793168596a426d4c5459354d7a526c4e3255334e4451335a69356b62324e34&fich=7ee7056b-e650-400c-ab0f-6934e7e7447f.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] instituir o dia 12 de dezembro como Dia Nacional do Poder Local.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377456": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55784d574e6b4d6a6c6c4c57526a4f5451744e4745785a693168596a6b794c54457a5957466d4f544d32597a5a6a4e43356b62324e34&fich=511cd29e-dc94-4a1f-ab92-13aaf936c6c4.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "3 A presente lei altera a Lei n.º 40/2006, de 25 de agosto, que estabelece as precedências do Protocolo do Estado Português, incluindo o Presidente da Associação Nacional de Assembleias Municipais na respetiva lista de precedências.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377457": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466d5a4441774d6d466a4c546c6b596a4d744e44426b4f5331694d4467334c5449325a6a63304f5751345954566b5a53356b62324e34&fich=1fd002ac-9db3-40d9-b087-26f749d8a5de.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "1. Proíba a importação e a comercialização, em Portugal, de bens e serviços provenientes dos colonatos israelitas no território palestiniano ocupado; 2. Interdite a entrada em território nacional aos colonos envolvidos em ataques contra palestinianos, aos dirigentes das organizações que os promovem ou financiam e aos governantes e responsáveis israelitas que os incitam ou lhes garantem impunidade; 3. Proíba a exportação, a importação e o trânsito de armas, munições e bens de dupla utilização com destino a Israel ou dele provenientes, incluindo por portos, aeroportos e espaço aéreo nacionais e em navios e aeronaves de bandeira portuguesa; 4. […]",
+  "truncado": true,
+  "regra": 2
+ },
+ "377458": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a46694f4449314e6a63354c5467774d4463744e444d324e6930354e4463344c54466d5a6a4268597a6b774e4451345979356b62324e34&fich=1b825679-8007-4366-9478-1ff0ac90448c.docx&Inline=true",
+  "nulo": true,
   "regra": 2
  }
 }
