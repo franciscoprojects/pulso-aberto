@@ -6,7 +6,7 @@ Decidido pelo Francisco (2026-12-01): pré-visualização ~2 h antes (12h só no
 - `src/estado.mjs`: lógica pura (hora de Lisboa, leitura de "3/12 21:30", `decidir`). Testes em `test/`.
 - `previa.mjs`: workflow `instagram-previa` (gera o mesmo pacote que a ronda e envia-o uma só vez por post).
 - `gate.mjs`: passo da ronda `instagram-diario` antes de publicar. **Falha fechada**: se o Worker não responder, não publica (o post pode ter sido cancelado) e abre issue; as repetições da ronda tentam de novo até às 22h.
-- `comentarios.mjs`: workflow `aprovacao-comentarios` (de hora a hora) cria issues `revisao-post`. O post comentado fica em espera sem tolerância. Depois de resolver: executar `instagram-previa` com `reenviar=true`.
+- `comentarios.mjs`: workflow `aprovacao-comentarios` (de hora a hora) cria issues `revisao-post`. O post comentado fica em espera sem tolerância e o bloqueio é **persistente**: OK ou Adiar dados depois não o levantam (regressão de 2026-12-02), só uma nova prévia (`reenviar=true`) ou Cancelar. Depois de resolver: executar `instagram-previa` com `reenviar=true`.
 - `config.json`: `ativo=false` até o bot existir (nada muda na ronda). Ativação: segredos `TELEGRAM_BOT_TOKEN` e `APROVACAO_API_KEY`, correr `aprovacao-worker`, copiar o URL para `worker_url` e pôr `ativo=true`.
 
 ## Limites conhecidos

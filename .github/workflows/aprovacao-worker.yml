@@ -3,6 +3,9 @@ name: aprovacao-worker
 # Segredos necessários no repositório: TELEGRAM_BOT_TOKEN (do @BotFather), APROVACAO_API_KEY (texto aleatório longo), CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 # O chat autorizado é descoberto uma única vez: o Francisco envia /start ao bot antes de correr este workflow (tem de haver um só chat).
 on:
+  push:
+    branches: [main]
+    paths: ['jobs/aprovacao/worker/**', 'jobs/aprovacao/src/estado.mjs']
   workflow_dispatch:
     inputs:
       chat_id:
@@ -34,6 +37,9 @@ jobs:
         run: |
           set -eu
           if [ -n "${{ inputs.chat_id }}" ]; then echo "CHAT_ID=${{ inputs.chat_id }}" >> "$GITHUB_ENV"; exit 0; fi
+          # Redeploy: reutiliza o chat já guardado no Worker (as mensagens antigas do Telegram caducam em 24 h)
+          W=$(python3 -c 'import json;print(json.load(open("jobs/aprovacao/config.json"))["worker_url"])')
+          if [ -n "$W" ]; then C=$(curl -sS -m 20 -H "authorization: Bearer ${{ secrets.APROVACAO_API_KEY }}" "$W/api/chat" | jq -r '.chat // empty' 2>/dev/null || true); [ -n "$C" ] && { echo "CHAT_ID=$C" >> "$GITHUB_ENV"; echo "Chat reutilizado do Worker"; exit 0; }; fi
           curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getUpdates" -o "$RUNNER_TEMP/u.json"
           echo "getMe: $(curl -sS "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getMe" | jq -c '{ok, description, username: .result.username}')"
           echo "getUpdates: $(jq -c '{ok, description, n: (.result | length?)}' "$RUNNER_TEMP/u.json" 2>&1)"

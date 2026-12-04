@@ -25,6 +25,7 @@ export async function aoCallback(env, cq, agora = new Date()) {
   if (!rec) return responder('Este post já não está registado.');
   if (rec.estado === 'publicado') return responder('Já foi publicado.');
   const marcar = (txt) => msg && tg(env, 'editMessageReplyMarkup', { chat_id: chat, message_id: msg, reply_markup: { inline_keyboard: [[{ text: txt, callback_data: `x:${id}` }]] } });
+  if (rec.bloqueio && (acao === 'ok' || acao === 'adiar')) return responder('Tem um comentário por resolver: o post fica em espera até ser corrigido e reenviado. Podes cancelar ou comentar de novo.');
   if (ESTADOS[acao]) {
     const [estado, txt] = ESTADOS[acao];
     await put(env.APROVACAO, `rec:${id}`, { ...rec, estado, decidido_em: agora.toISOString() });
@@ -46,6 +47,7 @@ export async function aoTexto(env, m, agora = new Date()) {
   if (!espera) return resp('Usa os botões por baixo da pré-visualização (OK, Cancelar, Adiar, Comentar).');
   const rec = await get(env.APROVACAO, `rec:${espera.id}`);
   if (!rec || rec.estado === 'publicado') { await env.APROVACAO.delete('espera'); return resp('Esse post já não pode ser alterado.'); }
+  if (espera.tipo === 'adiar' && rec.bloqueio) { await env.APROVACAO.delete('espera'); return resp('Tem um comentário por resolver: o post fica em espera até ser corrigido e reenviado.'); }
   if (espera.tipo === 'adiar') {
     const r = lerAdiamento(texto, agora);
     if (!r.ok) return resp(`${r.erro} Tenta outra vez.`);
@@ -55,7 +57,7 @@ export async function aoTexto(env, m, agora = new Date()) {
   }
   if (!texto) return resp('Comentário vazio. Escreve outra vez.');
   const coms = [...(rec.comentarios ?? []), { texto: texto.slice(0, 2000), em: agora.toISOString(), processado: false }];
-  await put(env.APROVACAO, `rec:${espera.id}`, { ...rec, estado: 'comentado', comentarios: coms, decidido_em: agora.toISOString() });
+  await put(env.APROVACAO, `rec:${espera.id}`, { ...rec, estado: 'comentado', bloqueio: true, comentarios: coms, decidido_em: agora.toISOString() });
   await env.APROVACAO.delete('espera');
   return resp('💬 Comentário guardado. O post fica em espera até a correção estar resolvida; envio nova pré-visualização depois.');
 }
@@ -74,7 +76,7 @@ async function api(env, req, url) {
   }
   if (url.pathname === '/api/reabrir' && req.method === 'POST') { // depois de resolver um comentário: volta a pendente para nova prévia
     const ex = id && await get(env.APROVACAO, `rec:${id}`); if (!ex) return json({ erro: 'não existe' }, 404);
-    await put(env.APROVACAO, `rec:${id}`, { ...ex, estado: 'pendente', hora_prevista: corpo.hora_prevista ?? ex.hora_prevista, adiado_para: undefined });
+    await put(env.APROVACAO, `rec:${id}`, { ...ex, estado: 'pendente', bloqueio: false, hora_prevista: corpo.hora_prevista ?? ex.hora_prevista, adiado_para: undefined });
     return json({ id, estado: 'pendente' });
   }
   if (url.pathname === '/api/chat' && req.method === 'GET') return json({ chat: String(env.TELEGRAM_CHAT_ID) });
