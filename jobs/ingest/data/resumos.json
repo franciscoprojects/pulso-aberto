@@ -1302,6 +1302,11 @@
   "motivo": "formato",
   "regra": 2
  },
+ "315237": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a694d44426d4d44686b4c5459344e5759744e444e6c4e793169597a466c4c546b345a5759774f5441325a6a45344d43356b62324e34&fich=2b00f08d-685f-43e7-bc1e-98ef0906f180.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "315238": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255324e7a63354d5446684c5459304e3255744e4749354d6930354e7a55314c5749774d6d5532596a566d4f47566b4e79356b62324e34&fich=e677911a-647e-4b92-9755-b02e6b5f8ed7.docx&Inline=true",
   "nulo": true,
@@ -2357,6 +2362,13 @@
   "truncado": false,
   "regra": 2
  },
+ "315408": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344e5455794d6a59354c5745304f544d744e44686c596931684e5745354c5449794e54526c4e4749344e7a566b4d79356b62324e34&fich=78552269-a493-48eb-a5a9-2254e4b875d3.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei procede à alteração do Código do Direito de Autor e dos Direitos Conexos, aprovado pelo Decreto-Lei n.º 63/85, de 14 de março. 2 ASSEMBLEIA LEGISLATIVA DA REGIÃO AUTÓNOMA DOS AÇORES Gabinete da Presidência",
+  "truncado": false,
+  "regra": 2
+ },
  "315409": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686a4d6d4e6c4e574a694c544d304d6d55744e47466a4d4331684d544d344c546b77596a45324e6a417a4e5749334e69356b62324e34&fich=8c2ce5bb-342e-4ac0-a138-90b166035b76.docx&Inline=true",
   "tipo": "objeto",
@@ -2380,6 +2392,13 @@
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526a4d5745355957526a4c544d354e3259744e475a695a6931694d544d7a4c5441354e5445794d475a684e5759775953356b62324e34&fich=4c1a9adc-397f-4fbf-b133-095120fa5f0a.docx&Inline=true",
   "nulo": true,
   "motivo": "formato",
+  "regra": 2
+ },
+ "315413": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3252685a544d7a4f545a6a4c5455354e546b744e4755794e693034596a4e6d4c5751784d6a4a6c5a544d7a5a6a497a5953356b62324e34&fich=dae3396c-5959-4e26-8b3f-d122ee33f23a.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "4 PARTIDO COMUNISTA PORTUGUÊS Grupo Parlamentar 1 - Atualize os parâmetros e linhas orientadoras da Educação Sexual para responder aos desafios do presente e necessidades dos estudantes, de acordo com as recomendações da OMS, da Associação do Planeamento Familiar e da investigação produzida nesta matéria, visando, entre outros, os seguintes objetivos: a) Contribuir para uma sociedade mais tolerante e aberta à diversidade sexual; b) Capacitar para escolhas informadas e responsáveis em relação a si e aos outros; c) Conhecer o corpo humano, o seu desenvolvimento e funções; d) Ser capaz de expressar sentimentos e necessidades, viver de forma gratificante e desenvolver a sua autoidentidade; e) Ter informação adequada sobre os aspetos físicos, emocionais, sociais e culturais da sexualidade, sobre contraceção, prevenção das infeções sexualmente transmissíveis e ainda sobre coerção sexual; […]",
+  "truncado": true,
   "regra": 2
  },
  "315414": {
@@ -2590,10 +2609,22 @@
   "truncado": true,
   "regra": 2
  },
+ "315446": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566a5a6a4d774e6a6b774c545a685a5445744e4745784d4330344f4752694c5755324d475534595467304e6d526a595335775a47593d&fich=ecf30690-6ae1-4a10-88db-e60e8a846dca.pdf&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "315447": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466d4e7a4669595755354c5451324e5755744e444268597931694d575a6b4c546b334e4463784d544a6c4d4756694e43356b62324e34&fich=1f71bae9-465e-40ac-b1fd-9747112e0eb4.docx&Inline=true",
   "tipo": "objeto",
   "texto": "A presente lei altera a Lei n.º 27/2006, de 3 de julho, que aprova a Lei de Bases da Proteção Civil e o Decreto-Lei n.º 45/2019, de 1 de Abril, que aprova a orgânica da Autoridade Nacional de Emergência e Proteção Civil, procedendo à inclusão de medidas especiais que permitam a criação de Equipas Municipais de Socorro Animal e reconhecendo os Médicos Veterinários Municipais como agentes de proteção civil.",
+  "truncado": false,
+  "regra": 2
+ },
+ "315448": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6c4e4755314f4751784c5451334f544d744e4745774e5330344d6d45344c5749795a6a4d334d5468684e324a6d4d53356b62324e34&fich=9e4e58d1-4793-4a05-82a8-b2f3718a7bf1.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] recomendar ao Governo que promova um novo acelerador do desenvolvimento das carreiras, assegurando, 2 desde logo, a redução do número de pontos necessários para uma alteração posicionamento remuneratório, de oito para seis pontos, nos mesmos termos em que foi reposto o tempo de serviço dos professores, garantindo equidade entre trabalhadores da Administração Pública.",
   "truncado": false,
   "regra": 2
  },
@@ -2630,6 +2661,11 @@
   "truncado": false,
   "regra": 2
  },
+ "315454": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63794e6a6c695a545a6b4c57597a4e6d55744e4463355a5331694f47526d4c5446684f574e684d7a41785a6d59354d69356b62324e34&fich=7269be6d-f36e-479e-b8df-1a9ca301ff92.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "315455": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d325a574d774e44557a4c5749354d3255744e444d774e5330354d3245344c5755774e475a6b4e5751784d7a68684d69356b62324e34&fich=c6ec0453-b93e-4305-93a8-e04fd5d138a2.docx&Inline=true",
   "tipo": "objeto",
@@ -2661,6 +2697,13 @@
  "315459": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a497a597a4e6b4e6a67314c546b794d5467744e444e6b4f533169597a566b4c5759785a6a497a4f474d7a4d47557a4d7935775a47593d&fich=23c3d685-9218-43d9-bc5d-f1f238c30e33.pdf&Inline=true",
   "nulo": true,
+  "regra": 2
+ },
+ "315460": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b79595755304f4467774c546b314e5455744e44526c595330355a5463794c5441784d3256684d574e694f54417a5979356b62324e34&fich=92ae4880-9555-44ea-9e72-013ea1cb903c.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "1. Condene o uso de símbolos associados à agressão russa contra a Ucrânia — como a fita de São Jorge e as letras “Z” e “V” — enquanto elementos de propaganda de guerra ou de intimidação política; 2. Promova campanhas de sensibilização junto da opinião pública sobre o significado atual desses símbolos e sobre os riscos da sua utilização acrítica no espaço público, tendo em conta o sofrimento das vítimas do conflito; 3. Reforce os mecanismos de apoio institucional à comunidade ucraniana residente em Portugal, escutando as suas preocupações e assegurando que casos de provocação, intimidação ou discurso de ódio são acompanhados pelas auto",
+  "truncado": false,
   "regra": 2
  },
  "315461": {
@@ -2731,8 +2774,20 @@
   "truncado": true,
   "regra": 2
  },
+ "315471": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324669595749325a6a4a684c5441794d4459744e4751334d533168595749784c5445344d446c685a6d5578596a6b304f53356b62324e34&fich=abab6f2a-0206-4d71-aab1-1809afe1b949.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "1. Em articulação com o Instituto da Conservação da Natureza e das Florestas, organizações não governamentais de ambiente e outras entidades relevantes, Implemente programas de colocação de pontos de alimentação e abeberamento para a fauna selvagem afetada, particularmente nas áreas onde o habitat foi destruído pelos incêndios, garantindo que os animais tenham acesso a água e alimento até que os ecossistemas se possam regenerar; 2. Garanta o devido reforço financeiro aos centros de recuperação de animais selvagens e associações de proteção animal, assegurando apoio financeiro para a alimentação e prestação de cuidados médico-veterinários dos mesmos; 3. Desenvolva, em articulação com a academia e organizações não governamentais, a criação de uma estratégia para a recuperação da biodiversidade nas zonas afetadas pelos incêndios. Asse",
+  "truncado": false,
+  "regra": 2
+ },
  "315472": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41324d7a526c4d5459784c5445324d6a4d744e4451314d6931694d6a51784c546c684d7a64694d574977596a526b5a53356b62324e34&fich=0634e161-1623-4452-b241-9a37b1b0b4de.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "315473": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6333597a4d7a4e544d314c546c6a4f4455744e44497a5a5331694f4467784c546b794d44413459544e6a5a6a4a685a69356b62324e34&fich=77c33535-9c85-423e-b881-92008a3cf2af.docx&Inline=true",
   "nulo": true,
   "regra": 2
  },
@@ -3000,11 +3055,26 @@
   "nulo": true,
   "regra": 2
  },
+ "315520": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686c4d5452685a474e684c5459354f546b744e444e6d596930344d4467334c574a6d5a474d335a546c6d593246694e43356b62324e34&fich=8e14adca-6999-43fb-8087-bfdc7e9fcab4.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "315521": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a6d4f574d31595751344c5449794e3251744e4449344f5330354e6a55794c574d335a546b784e6a6c694e5456684e79356b62324e34&fich=ff9c5ad8-227d-4289-9652-c7e9169b55a7.docx&Inline=true",
   "tipo": "objeto",
   "texto": "A presente lei visa alterar os critérios de atribuição de prestações do subsistema de solidariedade e de protecção familiar a cidadãos estrangeiros residentes em Portugal, provenientes de Estados Terceiros que não tenham celebrado um acordo de livre circulação de pessoas com a União Europeia.",
   "truncado": false,
+  "regra": 2
+ },
+ "315522": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259774d7a4131595749304c54566a4e6a49744e4463774d5331694d3251324c5755784f574a6d59324668597a6b334e79356b62324e34&fich=f0305ab4-5c62-4701-b3d6-e19bfcaac977.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "315523": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249314e6a64694d574d774c5463305a4455744e474e6d4d4330354e6d4e6b4c544e6a4f446c6d4d444e6b4f574d305953356b62324e34&fich=b567b1c0-74d5-4cf0-96cd-3c89f03d9c4a.docx&Inline=true",
+  "nulo": true,
   "regra": 2
  },
  "315524": {
@@ -3157,6 +3227,11 @@
   "tipo": "objeto",
   "texto": "O presente diploma altera as regras de suspensão provisória do processo relativamente a processos por crime de violência doméstica, garantindo mais direitos à vítima.",
   "truncado": false,
+  "regra": 2
+ },
+ "315548": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646b4e44426d5a6a4e6d4c5446694d7a63744e4745354d6930344f574a684c544135595467325a6d45785a6a55794d43356b62324e34&fich=7d40ff3f-1b37-4a92-89ba-09a86fa1f520.docx&Inline=true",
+  "nulo": true,
   "regra": 2
  },
  "315549": {
@@ -5595,6 +5670,13 @@
   "truncado": true,
   "regra": 2
  },
+ "325923": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45335a4463794f4459354c545531596d51744e4749305a6930354e6a4e6a4c575a694f5463774d4751324e6a6c695a43356b62324e34&fich=17d72869-55bd-4b4f-963c-fb9700d669bd.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "1) No respeito pelas relações diplomáticas com a República Popular da China e pela Carta das Nações Unidas, encontre as soluções mais adequadas para as relações económicas e culturais com o território de Taiwan e para o reconhecimento e proteção dos direitos dos cidadãos e das cidadãs oriundos deste território que se encontrem em Portugal ou constituam família com portugueses; 2) Defenda, em todos os fóruns e organizações internacionais, o estrito cumprimento da Carta das Nações Unidas e a resolução pacífica dos conflitos, rejeitando lógicas de confrontação ou de escalada de tensão, privilegiando o diálogo como via fundamental para garantir a estabilidade regional e a paz.",
+  "truncado": false,
+  "regra": 2
+ },
  "335923": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324530596a67314e47526d4c544d32595759744e4459795a4330344d5468694c5756684d44646c4e6a63774d6a677a5979356b62324e34&fich=a4b854df-36af-462d-818b-ea07e670283c.docx&Inline=true",
   "tipo": "resolutiva",
@@ -6344,6 +6426,16 @@
   "truncado": true,
   "regra": 2
  },
+ "346042": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a637a4d3245795a5455774c5759344f4445744e4451304e5330354e6a45354c5456685954646a596a417a4f574d314d79356b62324e34&fich=733a2e50-f881-4445-9619-5aa7cb039c53.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "346043": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a694e6a67345a47557a4c5751305a5759744e44466859693169597a55324c5451314e6d4e6c4d3251344f5755784d53356b62324e34&fich=fb688de3-d4ef-41ab-bc56-456ce3d89e11.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "346044": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a566d59544178596a55324c546377597a6b744e474a6d5a4331685a5452684c5441784f574d354e6a4d774e474d344d43356b62324e34&fich=5fa01b56-70c9-4bfd-ae4a-019c96304c80.docx&Inline=true",
   "nulo": true,
@@ -6678,6 +6770,11 @@
  },
  "356096": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a417a5a5459334d474a694c5745334f444d744e4451775a4330344e545a6a4c5463324e4746694d7a59344e4745784e79356b62324e34&fich=03e670bb-a783-440d-856c-764ab3684a17.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "356097": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a637a4f4449784d4446684c5751355a6a41744e4445315a4331695a6a67314c54686d4e324e6b4d324e6c4e4751324f53356b62324e34&fich=7382101a-d9f0-415d-bf85-8f7cd3ce4d69.docx&Inline=true",
   "nulo": true,
   "regra": 2
  },
@@ -7030,6 +7127,16 @@
   "nulo": true,
   "regra": 2
  },
+ "356153": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d784d6d45795a47597a4c5459354d546b744e47466b5a5331695a54557a4c5441345a47466d597a59334d6a566b5a43356b62324e34&fich=c12a2df3-6919-4ade-be53-08dafc6725dd.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "356154": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526d4e47566a4d324a694c5755304d4467744e474d794e7931695a5456694c544a6a4f4755345a544269595756694e69356b62324e34&fich=4f4ec3bb-e408-4c27-be5b-2c8e8e0baeb6.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "356155": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b593259794f4745794c5468684e7a63744e474d3259793169593259794c5449784d5449314f574534595445324e53356b62324e34&fich=4dcf28a2-8a77-4c6c-bcf2-211259a8a165.docx&Inline=true",
   "nulo": true,
@@ -7248,6 +7355,11 @@
   "motivo": "formato",
   "regra": 2
  },
+ "356190": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466b4e5756694e4455774c574d325a4449744e444e6c4f5330355a5449354c5449355a44597a5a44646d4d6d49774d69356b62324e34&fich=1d5eb450-c6d2-43e9-9e29-29d63d7f2b02.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "356191": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325933593251334e6a45774c54453059544d744e4751354d7930355a446b794c54526c5932517a4e474d345a6d45774d79356b62324e34&fich=f7cd7610-14a3-4d93-9d92-4ecd34c8fa03.docx&Inline=true",
   "nulo": true,
@@ -7277,6 +7389,13 @@
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49354d6a51324d5467774c546c6a5a574d744e4449774f4330354e7a59354c54566b4e54557a596a41774d4455314e53356b62324e34&fich=29246180-9cec-4208-9769-5d553b000555.docx&Inline=true",
   "tipo": "objeto",
   "texto": "A presente lei cria a agência Recuperar Portugal, I. P.",
+  "truncado": false,
+  "regra": 2
+ },
+ "356196": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59314d7a4e6a4d6a466d4c544e6c5a5751744e444d774f4330355a57517a4c54637a5a445a6d4e5451334f54457a4f43356b62324e34&fich=6533c21f-3eed-4308-9ed3-73d6f5479138.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "Assegure que a concessionária BRISA assume a totalidade dos encargos financeiros relativos à reconstrução e reparação do troço da Autoestrada A1 ao quilómetro 191, na zona dos Casais, em Coimbra, excluindo qualquer forma de financiamento, comparticipação ou compensação pública.",
   "truncado": false,
   "regra": 2
  },
@@ -7373,11 +7492,23 @@
   "truncado": false,
   "regra": 2
  },
+ "356211": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63314e5452684d47517a4c5467324e5455744e475132595330354e3245774c575934597a41344e474e694e6a49325a53356b62324e34&fich=7554a0d3-8655-4d6a-97a0-f8c084cb626e.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "356212": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686a5a6d566c596a4d314c544d794d7a55744e4452694d7931694d7a6b304c5468685a6a45784d6d5130596a67345953356b62324e34&fich=8cfeeb35-3235-44b3-b394-8af112d4b88a.docx&Inline=true",
   "tipo": "objeto",
   "texto": "A presente lei define os objetivos, as prioridades e orientações da política criminal para o biénio de 2025-2027, em cumprimento da Lei n.º 17/2006, de 23 de maio, que aprova a LeiQuadro da Política Criminal. CAPÍTULO II Objetivos da política criminal",
   "truncado": false,
+  "regra": 2
+ },
+ "356213": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d345a4441335a4445334c546b304f5455744e446377597931694e544a6c4c54497a4e4755314d6d5a6b4f5749304e43356b62324e34&fich=38d07d17-9495-470c-b52e-234e52fd9b44.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] acompanhamento e resposta a eventos extremos. 2 - A Comissão Eventual sobre preparação, acompanhamento e resposta a eventos extremos que se pretende constituir destina-se a: a) Avaliar a preparação e prontidão das estruturas do Estado — a nível nacional, regional e local — antes, durante e após a passagem do comboio de depressões de janeiro e fevereiro de 2026; b) Analisar o funcionamento dos sistemas de alerta precoce, de comunicação de emergência e de coordenação entre entidades com responsabilidades em matéria de proteção civil; c) Identificar lacunas nos planos de contingência, redundância e de continuidade de serviços essenciais, incluindo energia, água, comunicações, saúde e transportes; d) Avaliar a capacidade de resposta diferenciada em territórios de baixa densidade populacional, áreas urbanas de alta vulnerabilidade social e áreas rurais; […]",
+  "truncado": true,
   "regra": 2
  },
  "356214": {
@@ -7527,6 +7658,13 @@
   "tipo": "resolutiva",
   "texto": "1. Inicie o processo de revisão da Lei n.º 45/2018, de 10 de agosto, assegurando um procedimento de consulta pública e a realização de audições às entidades públicas relevantes, às representativas do setor e às associações de consumidores. associações 2. Apresente à Assembleia da República um relatório atualizado sobre o estado do setor e a aplicação do regime jurídico da atividade TVDE, incluindo indicadores, desde a entrada em vigor da Lei n.º 45/2018, de 10 de agosto, relativos à dimensão e evolução do mercado, fiscalização e atividade contraordenacional, sinistralidade e segurança, reclamações e grau de cumprimento das obrigações legais pelos intervenientes do setor. 3. […]",
   "truncado": true,
+  "regra": 2
+ },
+ "356238": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6c4d7a4d35596a68684c5756684d7a63744e445130596930344e7a41794c5467355a5755344d5459784e7a566c4f43356b62324e34&fich=be339b8a-ea37-444b-8702-89ee816175e8.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] recomendar ao Governo que promova o alargamento dos locais para a realização da Prova Nacional de Acesso à formação especializada em medicina, garantindo que: a) Sejam considerados como centros de aplicação todos os distritos onde existam escolas médicas em funcionamento, desde que com capacidade técnica e logística adequada; b) A distribuição regional dos centros de exame seja feita de forma equitativa, tendo em consideração a acessibilidade geográfica dos candidatos.",
+  "truncado": false,
   "regra": 2
  },
  "356239": {
@@ -14708,10 +14846,10 @@
   "regra": 2
  },
  "377400": {
-  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b334e6a55314d7a55774c5468695a6a59744e444d78595330354e5463354c544e694e7a55354d6a497a5a444d335979356b62324e34&fich=97655350-8bf6-431a-9579-3b759223d37c.docx&Inline=true",
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6a4e4451785957566c4c5751344e4459744e4459794f533168595455784c5449794e6a63354d575a6c4e5464695953356b62324e34&fich=6c441aee-d846-4629-aa51-226791fe57ba.docx&Inline=true",
   "tipo": "resolutiva",
-  "texto": "1. Apresente à Assembleia da República, até 30 de junho de 2027, um estudo comparativo e um plano de harmonização das carreiras e remunerações dos bombeiros profissionais abrangidos pelo n.º 1 do artigo 3.º do Decreto-Lei n.º 106/2002, de 13 de abril, na sua redação atual. 2. Proponha, com base no estudo, as medidas necessárias à equiparação remuneratória de funções de conteúdo e responsabilidade equivalentes, salvaguardando as diferenças justificadas, as remunerações e os direitos adquiridos. Na preparação do plano, observe os procedimentos de negociação coletiva com as organizações sindicais e ouça as entidades empregadoras, as associações representativas dos municípios e das entidades intermunicipais e os órgãos de governo próprio das Regiões Autónomas. 3. Defina o calendário de execução do plano, quantifique os encargos e indique como se repartem entre as entidades responsáveis. […]",
-  "truncado": true,
+  "texto": "1. Altere o Decreto-Lei n.º 86/2019, de 2 de julho, de modo a permitir, a título excecional e transitório, o ingresso na carreira de bombeiro sapador dos assistentes operacionais e dos assistentes técnicos da administração local que, à data da entrada em vigor do novo regime, exerçam funções próprias de bombeiro municipal ou de bombeiro sapador, ASSEMBLEIA DA REPÚBLICA mediante certificação dessas funções pela Autoridade Nacional de Emergência e Proteção Civil. 2. Fixe em 24 meses, a contar da entrada em vigor do novo regime, o prazo para a realização dos procedimentos de integração. 3. Admita a dispensa excecional de requisitos de ingresso, designadamente do limite de idade, salvaguardando a aptidão e a qualificação necessárias ao exercício das funções.",
+  "truncado": false,
   "regra": 2
  },
  "377401": {
@@ -15086,6 +15224,27 @@
  "377458": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a46694f4449314e6a63354c5467774d4463744e444d324e6930354e4463344c54466d5a6a4268597a6b774e4451345979356b62324e34&fich=1b825679-8007-4366-9478-1ff0ac90448c.docx&Inline=true",
   "nulo": true,
+  "regra": 2
+ },
+ "377459": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55344f5441334d54637a4c54637a5a574d744e44553459793169596d4e6a4c5755775a474d33595445794e4463774e43356b62324e34&fich=58907173-73ec-458c-bbcc-e0dc7a124704.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] recomendar ao Governo que continue a investir no reforço dos direitos dos cuidadores informais, consolidando as medidas já aprovadas e avaliando os seus resultados, em particular a experiência-piloto da Bolsa de Cuidadores, com vista à sua avaliação, no fim do projeto, e eventual alargamento territorial.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377460": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4178596d597a59544e6c4c546c684d6d49744e4467314f4330344e574e6b4c5463345a4441344d6a59314e6a466c4e43356b62324e34&fich=01bf3a3e-9a2b-4858-85cd-78d0826561e4.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] suspender a contagem do prazo de funcionamento da Comissão Parlamentar de Inquérito relativa às decisões, contratações e responsabilidades na conceção e execução da classificação digital dos exames nacionais de 2025/2026, entre os dias 3 de dezembro de 2026 e 5 de janeiro de 2027, inclusive.»",
+  "truncado": false,
+  "regra": 2
+ },
+ "377461": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b355957597a59544e684c5455304e4451744e44526a4d5331684d3249354c546c684d7a68684e446b354d5759354d69356b62324e34&fich=99af3a3a-5444-44c1-a3b9-9a38a4991f92.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] aprovar a Estratégia Nacional de Adaptação às Alterações Climáticas 2030 (ENAAC 2030), enquanto instrumento orientador da política nacional de adaptação às alterações climáticas, constante do anexo à presente resolução, da qual faz parte integrante.»",
+  "truncado": false,
   "regra": 2
  }
 }
