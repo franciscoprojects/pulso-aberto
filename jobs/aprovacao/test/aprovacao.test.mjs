@@ -38,6 +38,10 @@ test('decidir: regras de publicação', () => {
   assert.equal(decidir(R({ estado: 'pendente' }), U('2026-12-01T20:00:00Z')).acao, 'publicar');
   assert.equal(decidir(R({ estado: 'adiado', adiado_para: '2026-12-03T21:30:00.000Z' }), U('2026-12-01T20:30:00Z')).acao, 'esperar');
   assert.equal(decidir(R({ estado: 'adiado', adiado_para: '2026-12-03T21:30:00.000Z' }), U('2026-12-03T21:30:00Z')).acao, 'publicar');
+  // regressão 2026-12-02: comentário seguido de Adiar não pode deixar publicar
+  assert.equal(decidir(R({ estado: 'adiado', bloqueio: true, adiado_para: '2026-12-02T22:00:00.000Z' }), U('2026-12-02T22:30:00Z')).acao, 'esperar');
+  assert.equal(decidir(R({ estado: 'ok', bloqueio: true }), U('2026-12-02T22:30:00Z')).acao, 'esperar');
+  assert.equal(decidir(R({ estado: 'cancelado', bloqueio: true }), U('2026-12-02T22:30:00Z')).acao, 'cancelar');
   assert.equal(decidir(R({ estado: 'inventado' }), U('2026-12-01T20:30:00Z')).acao, 'esperar');
 });
 test('idCurto é estável e cabe em callback_data', () => {
@@ -89,4 +93,19 @@ test('Webhook: segredo errado e chat estranho são recusados/ignorados', async (
   assert.equal(chamadas.length, 0); // nada enviado a chats não autorizados
   assert.equal((await post('seg', 42)).status, 200);
   assert.ok(chamadas.length > 0 && chamadas.every((c) => !JSON.stringify(c).includes('"TOKEN"')));
+});
+
+test('Comentário é sticky: OK e Adiar depois do comentário não levantam o bloqueio; reabrir sim', async () => {
+  const env = amb(), slug = '2026-12-02-sticky', id = idCurto(slug);
+  await api(env, 'POST', '/api/registar', { slug, hora_prevista: '2026-12-02T19:00:00.000Z' });
+  const cb = (acao) => aoCallback(env, { id: 'c', data: `${acao}:${id}`, message: { chat: { id: 42 }, message_id: 7 } });
+  const est = async () => (await (await api(env, 'GET', `/api/estado?slug=${slug}`)).json());
+  await cb('comentar'); await aoTexto(env, { chat: { id: 42 }, text: 'moldura a cobrir o rodapé' });
+  await cb('ok'); assert.equal((await est()).estado, 'comentado');
+  await cb('adiar'); await aoTexto(env, { chat: { id: 42 }, text: 'hoje 22:00' }, U('2026-12-02T20:00:00Z'));
+  const e = await est(); assert.equal(e.estado, 'comentado'); assert.equal(e.bloqueio, true);
+  assert.equal(decidir(e, U('2026-12-02T23:00:00Z')).acao, 'esperar');
+  await api(env, 'POST', '/api/reabrir', { slug });
+  const r = await est(); assert.deepEqual([r.estado, r.bloqueio], ['pendente', false]);
+  await cb('cancel'); assert.equal((await est()).estado, 'cancelado'); // cancelar vale sempre
 });

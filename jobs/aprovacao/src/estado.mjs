@@ -54,6 +54,9 @@ export function lerAdiamento(texto, agora = new Date()) {
 export function decidir(rec, agora = new Date(), toleranciaMin = 60) {
   if (!rec) return { acao: 'publicar', motivo: 'sem registo de pré-visualização (canal indisponível ou não enviada)', aviso: true };
   const t = agora.getTime();
+  // Um comentário por resolver bloqueia sempre a publicação, seja qual for o estado (OK ou Adiar dados depois não o anulam).
+  // Só /api/reabrir (nova prévia depois da correção) levanta o bloqueio; Cancelar continua a valer.
+  if (rec.bloqueio && rec.estado !== 'cancelado' && rec.estado !== 'publicado') return { acao: 'esperar', motivo: 'em espera: tem comentário por resolver' };
   switch (rec.estado) {
     case 'cancelado': return { acao: 'cancelar', motivo: 'cancelado por ti no Telegram' };
     case 'comentado': return { acao: 'esperar', motivo: 'em espera: tem comentário por resolver' };
