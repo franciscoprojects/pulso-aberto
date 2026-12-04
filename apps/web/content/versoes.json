@@ -40,6 +40,11 @@
       "versao": "0.8",
       "data": "2026-12-01",
       "resumo": "Pré-visualização ao partilhar ligações (imagem, título e descrição), datas de atualização no mapa do site e descrições das propostas mais informativas. Sem alterações ao conteúdo nem a textos legais."
+    },
+    {
+      "versao": "0.9",
+      "data": "2026-12-04",
+      "resumo": "A ligação «Cálculo aberto» das estatísticas aponta para o novo endereço do repositório (franciscoprojects/pulso-aberto)."
     }
   ],
   "textos": {
