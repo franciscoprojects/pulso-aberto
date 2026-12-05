@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { planear, dataLisboa } from './src/selecao.mjs';
+import { planear, dataLisboa, agendadoJaPublicado, postsDeAgendadosHoje } from './src/selecao.mjs';
 import { carrosselLei, carrosselResumo, carrosselMensal, escrever } from './src/cartoes.mjs';
 import { estatisticasDeSite, decididasDoMes, N_MIN_BLOCO } from './src/mensal.mjs';
 
@@ -46,20 +46,24 @@ const posts = await postsIG();
 // Pacotes agendados (ex.: anúncio de uma secção nova): saem quando a página existir e o pacote estiver verificado, uma só vez.
 const SITE = process.env.SITE || 'https://pulsoaberto.pt';
 const agendados = existsSync(path.join(AQUI, 'agendados.json')) ? JSON.parse(readFileSync(path.join(AQUI, 'agendados.json'), 'utf8')) : [];
+const primeiraLinha = (a) => readFileSync(path.join(a.pacote, 'legenda.txt'), 'utf8').split('\n')[0].trim();
 async function agendadoPronto() {
   const limite = config.max_por_dia + (hoje.endsWith('-01') ? 1 : 0); // dia 1: lei/resumo às 14h + mensal às 19h
   if (posts.filter((p) => dataLisboa(new Date(p.timestamp)) === hoje).length >= limite) { console.log('agendado: limite diário atingido'); return null; }
   for (const a of agendados) {
     if (a.nao_antes_de && hoje < a.nao_antes_de) { console.log(`agendado ${a.pacote}: só a partir de ${a.nao_antes_de}`); continue; }
     if (!a.verificado) { console.log(`agendado ${a.pacote}: aguarda verificação`); continue; }
-    const primeira = readFileSync(path.join(a.pacote, 'legenda.txt'), 'utf8').split('\n')[0].trim();
-    if (posts.some((p) => (p.caption ?? '').trim().startsWith(primeira))) continue;
+    if ((a.hora ?? '19') !== String(hora)) { console.log(`agendado ${a.pacote}: é para as ${a.hora ?? '19'}h (ronda das ${hora}h)`); continue; }
+    if (agendadoJaPublicado(a, posts, primeiraLinha(a))) continue;
     try { const r = await fetch(SITE + a.requer, { method: 'GET' }); if (r.status === 200) return a; console.log(`agendado ${a.pacote}: ${a.requer} -> ${r.status}`); } catch (e) { console.log(`agendado: erro a verificar ${a.requer}: ${e.message}`); }
   }
   return null;
 }
 const mesForcado = arg('mes'); // só para ensaio: gera o resumo mensal desse mês (AAAA-MM) com os dados atuais
-let plano = mesForcado ? { acao: 'mensal', per: { ano: Number(mesForcado.slice(0, 4)), mes: Number(mesForcado.slice(5)) }, motivo: `ensaio forçado do resumo mensal ${mesForcado}` } : planear({ itens, hoje, postsIG: posts, publicadosIds, config, hora, consultadoEm: (meta.consultado_em ?? '').slice(0, 10) });
+// Posts agendados já publicados hoje (ex.: destaque às 14h) não contam para o limite diário das publicações normais (resumo semanal às 19h).
+const nAgendadosHoje = postsDeAgendadosHoje(agendados.filter((a) => a.verificado).map((a) => ({ ...a, primeira: primeiraLinha(a) })), posts, hoje);
+const configPlano = { ...config, max_por_dia: config.max_por_dia + nAgendadosHoje };
+let plano = mesForcado ? { acao: 'mensal', per: { ano: Number(mesForcado.slice(0, 4)), mes: Number(mesForcado.slice(5)) }, motivo: `ensaio forçado do resumo mensal ${mesForcado}` } : planear({ itens, hoje, postsIG: posts, publicadosIds, config: configPlano, hora, consultadoEm: (meta.consultado_em ?? '').slice(0, 10) });
 let estMensal = null;
 if (plano.acao === 'mensal') { // números do mês vêm do JSON publicado pelo site (mesmo cálculo das páginas)
   const chave = `${plano.per.ano}-${String(plano.per.mes).padStart(2, '0')}`;

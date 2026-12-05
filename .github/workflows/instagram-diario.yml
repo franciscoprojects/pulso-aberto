@@ -1,10 +1,10 @@
 name: instagram-diario
-# Ronda diária do Instagram às 19:00 de Lisboa (+14:00 só no dia 1). Fim de semana: só resumo semanal ao sábado: decide, gera e (se jobs/instagram/auto.json tiver "ativo": true) publica.
+# Ronda diária do Instagram às 19:00 de Lisboa (+14:00 no dia 1 e nos dias com um pacote agendado com "hora": "14" em jobs/instagram/agendados.json). Fim de semana: só resumo semanal ao sábado: decide, gera e (se jobs/instagram/auto.json tiver "ativo": true) publica.
 # Regra editorial: 04-instagram/automacao-editorial.md (0.1). Em ensaio só gera o pacote e guarda-o como artefacto.
 on:
   schedule:
     # Várias horas UTC: cobrem a hora de verão e os atrasos do agendador do GitHub (até ~1 h). O job "hora" só deixa passar
-    # Lisboa 19h-22h (publicação normal) ou 14h-17h no dia 1; repetições são seguras (idempotentes: 1 post/dia e deteção por legenda).
+    # Lisboa 19h-22h (publicação normal) ou 14h-17h no dia 1 ou com agendado das 14h; repetições são seguras (idempotentes: 1 post/dia e deteção por legenda).
     - cron: "30 13 * * *"
     - cron: "5 14 * * *"
     - cron: "35 14 * * *"
@@ -40,13 +40,15 @@ jobs:
       ok: ${{ steps.h.outputs.ok }}
       hora: ${{ steps.h.outputs.hora }}
     steps:
+      - uses: actions/checkout@v4
       - id: h
         run: |
-          H=$(TZ=Europe/Lisbon date +%H); D=$(TZ=Europe/Lisbon date +%d)
+          H=$(TZ=Europe/Lisbon date +%H); D=$(TZ=Europe/Lisbon date +%d); H=$((10#$H))
+          AG14=$(python3 -c 'import json,sys;h=sys.argv[1];print("1" if any(a.get("verificado") and a.get("hora")=="14" and a.get("nao_antes_de")==h for a in json.load(open("jobs/instagram/agendados.json"))) else "0")' "$(TZ=Europe/Lisbon date +%F)")
           OK=false; HORA=19
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then OK=true; [ "$H" -lt 17 ] && HORA=14
           elif [ "$H" -ge 19 ] && [ "$H" -le 22 ]; then OK=true
-          elif [ "$H" -ge 14 ] && [ "$H" -le 17 ] && [ "$D" = "01" ]; then OK=true; HORA=14
+          elif [ "$H" -ge 14 ] && [ "$H" -le 17 ] && { [ "$D" = "01" ] || [ "$AG14" = "1" ]; }; then OK=true; HORA=14
           fi
           echo "ok=$OK" >> "$GITHUB_OUTPUT"; echo "hora=$HORA" >> "$GITHUB_OUTPUT"
   ronda:

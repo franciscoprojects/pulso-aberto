@@ -67,3 +67,13 @@ export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), confi
   if (!cands.length) return { acao: 'nada', motivo: 'sem leis elegíveis por publicar' };
   return { acao: 'individual', item: cands[0], motivo: `${rotuloIni(cands[0])} (votada a ${cands[0].votacao.data}; ${cands.length} na fila)` };
 }
+
+/** Já publicado? Compara a 1.ª linha da legenda com os posts da conta; com 'nao_antes_de' só contam posts desse dia em diante (permite republicar uma versão corrigida com a mesma legenda). */
+export function agendadoJaPublicado(a, postsIG, primeira) {
+  return postsIG.some((p) => (p.caption ?? '').trim().startsWith(primeira) && (!a.nao_antes_de || dataLisboa(new Date(p.timestamp)) >= a.nao_antes_de));
+}
+
+/** Quantos posts de pacotes agendados (com 'primeira' = 1.ª linha da legenda) saíram hoje: não consomem o limite diário das publicações normais. */
+export function postsDeAgendadosHoje(agendados, postsIG, hoje) {
+  return postsIG.filter((p) => dataLisboa(new Date(p.timestamp)) === hoje && agendados.some((a) => agendadoJaPublicado(a, [p], a.primeira))).length;
+}

@@ -69,3 +69,14 @@ test('resumo mensal: dia 1 às 19h com dados fechados; adia se dados antigos; s�
   assert.notEqual(planear({ ...base, hoje: '2026-11-01', consultadoEm: '2026-11-01' }).acao, 'mensal'); // outubro: antes de mensal_desde
   assert.equal(planear({ ...base, hoje: '2026-12-07', consultadoEm: '2026-12-07' }).acao, 'individual'); // depois de 4 dias já não
 });
+
+import { agendadoJaPublicado, postsDeAgendadosHoje, dataLisboa } from '../src/selecao.mjs';
+test('agendado: post antigo com a mesma 1.ª linha, anterior a nao_antes_de, não conta como publicado', () => {
+  const a = { nao_antes_de: '2026-12-05', primeira: 'Orçamento do Estado para 2027' };
+  const antigo = { timestamp: '2026-12-02T18:00:00+0000', caption: 'Orçamento do Estado para 2027\n\nDestaque' };
+  const novo = { timestamp: '2026-12-05T14:01:00+0000', caption: 'Orçamento do Estado para 2027\n\nDestaque' };
+  assert.equal(agendadoJaPublicado(a, [antigo], a.primeira), false);
+  assert.equal(agendadoJaPublicado(a, [antigo, novo], a.primeira), true);
+  assert.equal(postsDeAgendadosHoje([a], [antigo, novo], '2026-12-05'), 1);
+  assert.equal(postsDeAgendadosHoje([a], [antigo], '2026-12-05'), 0);
+});
