@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { iniciativas, meta } from '../../lib/dados.js';
+import { agruparPorComissao } from '../../lib/comissoes.js';
+import { rotuloEstado, chaveEstado, fmtData, consulta } from '../../lib/etiquetas.js';
+export function getStaticPaths() { return [...agruparPorComissao(iniciativas).values()].map((g) => ({ params: { id: g.id }, props: { g } })); }
+const { g } = Astro.props;
+---
+<Base migalhas={[['Propostas', '/'], ['Comissões', '/comissoes/'], [g.nome]]} titulo={`Propostas na ${g.nome}`.slice(0, 110)} descricao={`${g.itens.length} ${g.itens.length === 1 ? 'proposta atribuída' : 'propostas atribuídas'} pela Assembleia da República a: ${g.nome}. Estado e votação, com ligação ao registo oficial.`.slice(0, 158)}>
+  <article class="texto">
+    <h1>{g.nome}</h1>
+    <p class="mut">{g.itens.length} {g.itens.length === 1 ? 'proposta atribuída' : 'propostas atribuídas'} a esta comissão pela Assembleia da República, da atividade mais recente para a mais antiga. Dados consultados em {consulta(meta).texto}.</p>
+    <ul>{g.itens.map((p) => <li><a href={`/p/${p.id}/`}>{p.tipo} {p.numero} · {p.titulo}</a> <span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{rotuloEstado(p.marco, p.decisao)}</span> <span class="mut">({fmtData(p.data_ultima_fase)})</span></li>)}</ul>
+    <p><a href="/comissoes/">Todas as comissões</a></p>
+  </article>
+</Base>

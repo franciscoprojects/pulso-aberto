@@ -1,9 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { iniciativas, meta } from '../../lib/dados.js';
+import { agruparPorComissao, outrasDaComissao } from '../../lib/comissoes.js';
 import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, consulta, POSICAO, FORMATO } from '../../lib/etiquetas.js';
 export function getStaticPaths() { return iniciativas.map((p) => ({ params: { id: p.id }, props: { p } })); }
 const { p } = Astro.props;
+const grupoCom = p.comissao?.id ? agruparPorComissao(iniciativas).get(p.comissao.id) : null;
+const outras = outrasDaComissao(grupoCom, p.id);
 const estado = rotuloEstado(p.marco, p.decisao);
 const v = p.votacao;
 const base = `${p.tipo} ${p.numero ?? ''}. ${estado}. Proponentes: ${rotuloProponentes(p)}.`.replace(/\s+/g, ' ');
@@ -53,6 +56,14 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
     <h2 id="h-fases">Percurso</h2>
     <ol class="fases">{p.fases.map((f) => <li><span class="mut">{fmtData(f.data)}</span> · {f.fase}</li>)}</ol>
   </section>
+
+  {grupoCom && outras.length > 0 && (
+    <section aria-labelledby="h-comissao">
+      <h2 id="h-comissao">Outras propostas desta comissão</h2>
+      <ul>{outras.map((x) => <li><a href={`/p/${x.id}/`}>{x.tipo} {x.numero} · {x.titulo}</a></li>)}</ul>
+      <p><a href={`/comissoes/${grupoCom.id}/`}>Ver as {grupoCom.itens.length} propostas de {grupoCom.nome}</a></p>
+    </section>
+  )}
 
   <p class="card">
     <strong>Registo oficial:</strong> <a href={p.url_oficial} rel="noopener">ver esta proposta no site da Assembleia da República</a>.<br />
