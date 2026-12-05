@@ -1,9 +1,9 @@
 name: instagram-previa
-# Pré-visualização do post no Telegram ~2 h antes da hora de publicação (14h só no dia 1, como a ronda; 19h todos os dias).
+# Pré-visualização do post no Telegram ~2 h antes da hora de publicação (14h no dia 1 e com agendado das 14h, como a ronda; 19h todos os dias).
 # Gera o mesmo pacote que a ronda (diario.mjs não publica) e envia-o uma só vez (idempotente por slug). Sem efeito com jobs/aprovacao/config.json "ativo": false.
 on:
   schedule:
-    # UTC; o passo "hora" só deixa passar Lisboa 12h-13h (para as 14h, só no dia 1) e 17h-18h (para as 19h). Repetições são seguras.
+    # UTC; o passo "hora" só deixa passar Lisboa 12h-13h (para as 14h, no dia 1 ou com agendado das 14h) e 17h-18h (para as 19h). Repetições são seguras.
     - cron: "5 11 * * *"
     - cron: "35 11 * * *"
     - cron: "5 12 * * *"
@@ -41,13 +41,15 @@ jobs:
       ok: ${{ steps.h.outputs.ok }}
       hora: ${{ steps.h.outputs.hora }}
     steps:
+      - uses: actions/checkout@v4
       - id: h
         run: |
           H=$(TZ=Europe/Lisbon date +%H); D=$(TZ=Europe/Lisbon date +%d); H=$((10#$H))
+          AG14=$(python3 -c 'import json,sys;h=sys.argv[1];print("1" if any(a.get("verificado") and a.get("hora")=="14" and a.get("nao_antes_de")==h for a in json.load(open("jobs/instagram/agendados.json"))) else "0")' "$(TZ=Europe/Lisbon date +%F)")
           OK=false; HORA=19
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then OK=true; HORA="${{ inputs.hora }}"
           elif [ "$H" -ge 17 ] && [ "$H" -le 18 ]; then OK=true
-          elif [ "$H" -ge 12 ] && [ "$H" -le 13 ] && [ "$D" = "01" ]; then OK=true; HORA=14
+          elif [ "$H" -ge 12 ] && [ "$H" -le 13 ] && { [ "$D" = "01" ] || [ "$AG14" = "1" ]; }; then OK=true; HORA=14
           fi
           echo "ok=$OK" >> "$GITHUB_OUTPUT"; echo "hora=$HORA" >> "$GITHUB_OUTPUT"
   previa:

@@ -36,7 +36,7 @@ body{width:${W}px;height:${H}px;background:var(--bg);color:var(--ink);font-famil
 .foot{position:absolute;left:0;right:0;bottom:0;height:120px;border-top:2px solid var(--line);padding:0 84px;display:flex;align-items:center;justify-content:space-between;font-size:25px;color:var(--mute)}
 .foot .h{display:flex;align-items:center;gap:14px;font-weight:800;color:var(--ink)}
 .tag{display:inline-flex;align-items:center;gap:16px;border:2px solid var(--t);color:var(--t);border-radius:14px;padding:10px 22px 10px 16px;font-size:26px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:30px}
-.moldura{position:absolute;inset:34px;border:3px solid var(--t);border-radius:18px;pointer-events:none}.moldura:after{content:"";position:absolute;inset:10px;border:1.5px solid var(--t);border-radius:10px}
+.moldura{position:absolute;top:36px;left:36px;right:36px;bottom:156px;border:3px solid var(--t);border-radius:18px;pointer-events:none}.moldura:after{content:"";position:absolute;inset:9px;border:1.5px solid var(--t);border-radius:10px}
 .dest-nome{font-size:84px;line-height:1.02;font-weight:800;letter-spacing:-.01em;color:var(--t);text-transform:uppercase;margin-bottom:34px}
 .dots{display:flex;gap:10px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--t)}
 .res{display:inline-block;font-size:34px;font-weight:800;color:#fff;padding:14px 30px;border-radius:999px;margin-bottom:34px}

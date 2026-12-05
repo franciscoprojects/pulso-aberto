@@ -3,7 +3,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dataLisboa } from './src/selecao.mjs';
+import { dataLisboa, agendadoJaPublicado } from './src/selecao.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const { IG_TOKEN: t, IG_USER: u } = process.env;
@@ -18,13 +18,14 @@ let posts = [];
 if (!r.ok) problemas.push(`API do Instagram indisponível (HTTP ${r.status}): ${corpo.slice(0, 300)}`);
 else posts = JSON.parse(corpo).data ?? [];
 
-// Agendados com data devida: depois das 21h (Lisboa) já deviam ter saído (publicam às 19h).
+// Agendados com data devida: 2 h depois da sua hora (19h por omissão; campo 'hora') já deviam ter saído.
 const f = path.join(AQUI, 'agendados.json');
 const agendados = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : [];
-if (r.ok && horaLisboa >= 21) for (const a of agendados) {
+if (r.ok) for (const a of agendados) {
+  if (horaLisboa < Number(a.hora ?? 19) + 2) continue; // 2 h depois da hora prevista já devia ter saído
   if (!a.verificado || (a.nao_antes_de && hoje < a.nao_antes_de) || a.nao_antes_de !== hoje) continue;
   const primeira = readFileSync(path.join(AQUI, '..', '..', a.pacote, 'legenda.txt'), 'utf8').split('\n')[0].trim();
-  if (!posts.some((p) => (p.caption ?? '').trim().startsWith(primeira))) problemas.push(`Pacote agendado para hoje não foi publicado: ${a.pacote}`);
+  if (!agendadoJaPublicado(a, posts, primeira)) problemas.push(`Pacote agendado para hoje não foi publicado: ${a.pacote}`);
 }
 if (problemas.length) { for (const p of problemas) console.error('PROBLEMA:', p); process.exit(1); }
 console.log(`Vigia OK (${hoje}, ${horaLisboa}h): API responde; agendados em dia.`);
