@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { iniciativas, meta } from '../../lib/dados.js';
+import { agruparPorComissao } from '../../lib/comissoes.js';
+import { consulta } from '../../lib/etiquetas.js';
+const grupos = [...agruparPorComissao(iniciativas).values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+---
+<Base titulo="Propostas por comissão" descricao="As propostas da Assembleia da República agrupadas pela comissão a que foram atribuídas, com os dados oficiais.">
+  <article class="texto">
+    <h1>Propostas por comissão</h1>
+    <p class="lead">Cada proposta é atribuída pela Assembleia da República a uma comissão parlamentar. Esta lista usa só essa informação oficial; o Pulso Aberto não classifica propostas por tema.</p>
+    <p class="mut">Dados da Assembleia da República, consultados em {consulta(meta).texto}.</p>
+    {grupos.length === 0 && <p class="mut">Ainda não há propostas com comissão atribuída.</p>}
+    <ul>{grupos.map((g) => <li><a href={`/comissoes/${g.id}/`}>{g.nome}</a> <span class="mut">· {g.itens.length} {g.itens.length === 1 ? 'proposta' : 'propostas'}</span></li>)}</ul>
+  </article>
+</Base>
