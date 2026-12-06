@@ -1,0 +1,35 @@
+name: cloudflare-www-hsts
+# Redireciona www.pulsoaberto.pt -> apex (301) e ativa HSTS. Por omissão só LÊ e mostra o estado (dry-run).
+on:
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: "true = aplicar as alterações; false = só mostrar o estado"
+        default: "false"
+permissions:
+  contents: read
+jobs:
+  www-hsts:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      DOMINIO: pulsoaberto.pt
+      APLICAR: ${{ inputs.aplicar }}
+    steps:
+      - name: Estado e (opcional) alterações
+        run: |
+          set -eu
+          api() { curl -sS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
+          B=https://api.cloudflare.com/client/v4
+          ZID=$(api "$B/zones?name=$DOMINIO" | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"][0]["id"])')
+          echo "--- DNS www:"
+          api "$B/zones/$ZID/dns_records?name=www.$DOMINIO" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("errors"));[print(r["type"],r["name"],r["content"],"proxied=",r["proxied"]) for r in d.get("result",[])]'
+          echo "--- HSTS atual:"
+          api "$B/zones/$ZID/settings/security_header" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("errors"),json.dumps(d.get("result",{}).get("value")))'
+          echo "--- Regras de redirecionamento (dynamic_redirect):"
+          api "$B/zones/$ZID/rulesets/phases/http_request_dynamic_redirect/entrypoint" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("errors"));[print(r.get("description"),r.get("expression")) for r in ((d.get("result") or {}).get("rules") or [])]'
+          if [ "$APLICAR" != "true" ]; then echo "dry-run: nada alterado"; exit 0; fi
+          echo "--- A aplicar redirecionamento www -> apex"
+          api -X PUT "$B/zones/$ZID/rulesets/phases/http_request_dynamic_redirect/entrypoint" --data '{"rules":[{"description":"www para apex","expression":"(http.host eq \"www.pulsoaberto.pt\")","action":"redirect","action_parameters":{"from_value":{"status_code":301,"target_url":{"expression":"concat(\"https://pulsoaberto.pt\", http.request.uri.path)"},"preserve_query_string":true}}}]}' | python3 -c 'import sys,json;d=json.load(sys.stdin);print("redirect:",d.get("success"),d.get("errors"))'
+          echo "--- A ativar HSTS (6 meses, sem subdomínios, sem preload)"
+          api -X PATCH "$B/zones/$ZID/settings/security_header" --data '{"value":{"strict_transport_security":{"enabled":true,"max_age":15552000,"include_subdomains":false,"preload":false,"nosniff":true}}}' | python3 -c 'import sys,json;d=json.load(sys.stdin);print("hsts:",d.get("success"),d.get("errors"))'

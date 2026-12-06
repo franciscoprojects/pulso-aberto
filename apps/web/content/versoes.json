@@ -43,6 +43,16 @@
     },
     {
       "versao": "0.9",
+      "data": "2026-12-05",
+      "resumo": "A ligação «Cálculo aberto» passa a apontar para o novo endereço do repositório. Sem alterações ao conteúdo nem a textos legais."
+    },
+    {
+      "versao": "0.10",
+      "data": "2026-12-05",
+      "resumo": "Páginas «Propostas por comissão» e, em cada proposta, «Outras propostas desta comissão», só com a comissão atribuída pela Assembleia da República. Sem alterações a textos legais."
+    },
+    {
+      "versao": "0.11",
       "data": "2026-12-06",
       "resumo": "Nova página «Como funciona o Parlamento»: explicação simples de legislatura, tipos de iniciativa, percurso de uma proposta e votações, ligada ao menu, às propostas e à página inicial."
     }

@@ -3,8 +3,16 @@
     "pacote": "assets/posts/2026-11-30-partidos-em-numeros",
     "requer": "/partidos-em-numeros/",
     "verificado": true,
-    "_nota": "Publica quando a página requerida responder 200 e 'verificado' for true (números do pacote conferidos com a página do site). Publica uma única vez (deteção pela primeira linha da legenda na conta). 'nao_antes_de': data mínima (Lisboa); a publicação é sempre às 19h. Decisão do Francisco (2026-11-29): sai a 30/11 às 19h, só se a página estiver no ar e os números validados.",
+    "_nota": "Publica quando a página requerida responder 200 e 'verificado' for true (números do pacote conferidos com a página do site). Publica uma única vez (deteção pela primeira linha da legenda na conta). 'nao_antes_de': data mínima (Lisboa); a publicação é sempre às 19h. Decisão do Francisco (2026-11-29): sai a 30/11 às 19h, só se a página estiver no ar e os números validados. Campo opcional 'hora' (14 ou 19; por omissão 19): a ronda e a prévia do Telegram abrem a janela dessa hora no dia 'nao_antes_de'.",
     "nao_antes_de": "2026-11-30",
     "_verificado_em": "2026-11-29: autoria (10 grupos), posições (10) e coincidência (45 pares) conferidos contra /dados/estatisticas/*.json do site, 0 divergências"
+  },
+  {
+    "pacote": "assets/posts/2026-12-04-oe-2027-destaque",
+    "requer": "/partidos-em-numeros/",
+    "verificado": true,
+    "nao_antes_de": "2026-12-05",
+    "_nota": "Republicação do destaque do OE 2027 (moldura corrigida), aprovada pelo Francisco a 2026-12-05 (ficheiros idênticos aos de 04-instagram/hoje-2026-12-04). Sai a 2026-12-05 às 14h (campo 'hora'). A deteção de duplicado só considera posts da conta a partir de 'nao_antes_de', para o post antigo de 2/12 (mesma primeira linha) não o bloquear. Dados e legenda iguais aos do post de 2/12.",
+    "hora": "14"
   }
 ]
