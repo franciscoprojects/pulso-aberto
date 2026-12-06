@@ -1,7 +1,7 @@
 {
   "site": {
-    "versao": "0.8",
-    "hash": "4f7142e10586cda5cde12f40959a4f4e2f6df3b95a8c315ec31e93f76d548322"
+    "versao": "0.9",
+    "hash": "5fe980646cb9fbcd77bcc2349c57be66e50e48e0f56f5350678d01d508748a3f"
   },
   "estatisticas-textos": {
     "versao": "1.0",
@@ -38,5 +38,9 @@
   "contacto-e-erros": {
     "versao": "0.2",
     "hash": "d4ef973b9546b845c48643ebe5aba1ec6f3a329488711cea7b5bd14081b10740"
+  },
+  "como-funciona-o-parlamento": {
+    "versao": "0.1",
+    "hash": "1d0a0e3fd81364368c5498809d46607f54fc4c3c201597201bcf43af9502fff5"
   }
 }

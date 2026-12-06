@@ -51,6 +51,7 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
 
   <section aria-labelledby="h-fases">
     <h2 id="h-fases">Percurso</h2>
+    <p class="mut pequeno">Não conhece estes termos? Veja <a href="/como-funciona-o-parlamento/">Como funciona o Parlamento</a>.</p>
     <ol class="fases">{p.fases.map((f) => <li><span class="mut">{fmtData(f.data)}</span> · {f.fase}</li>)}</ol>
   </section>
 
