@@ -116,6 +116,11 @@
       "versao": "0.23",
       "data": "2026-12-06",
       "resumo": "Impressão limpa: sem menu, filtros nem botões, cores neutras e endereço das ligações externas visível."
+    },
+    {
+      "versao": "0.24",
+      "data": "2026-12-06",
+      "resumo": "Topo da página inicial em telemóvel: separadores numa só linha, «Ordenar» e «Por página» lado a lado e primeiro cartão dos números alinhado com a margem."
     }
   ],
   "textos": {
