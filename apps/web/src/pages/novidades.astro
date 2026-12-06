@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { iniciativas, meta } from '../lib/dados.js';
+import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, consulta } from '../lib/etiquetas.js';
+const DIAS = 14;
+const corte = (() => { const d = new Date(`${meta.max_data_fase}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - DIAS); return d.toISOString().slice(0, 10); })();
+const recentes = iniciativas.filter((p) => (p.data_ultima_fase ?? '') >= corte).sort((a, b) => b.data_ultima_fase.localeCompare(a.data_ultima_fase) || b.id.localeCompare(a.id));
+const dias = [];
+for (const p of recentes) { const d = p.data_ultima_fase.slice(0, 10); if (dias.at(-1)?.[0] !== d) dias.push([d, []]); dias.at(-1)[1].push(p); }
+---
+<Base titulo="Novidades" descricao={`Propostas da Assembleia da República com movimento nos últimos ${DIAS} dias, por dia, com a fase atual e ligação ao registo oficial.`}>
+  <article class="texto">
+    <h1>Novidades</h1>
+    <p class="mut">Propostas cuja fase mais recente caiu nos últimos {DIAS} dias de dados (de {fmtData(corte)} a {fmtData(meta.max_data_fase)}), do dia mais recente para o mais antigo. Dados consultados em {consulta(meta).texto}. O registo oficial prevalece. Pode acompanhar por <a href="/feed.xml">feed Atom</a>.</p>
+    <p><strong>{recentes.length}</strong> {recentes.length === 1 ? 'proposta' : 'propostas'} com movimento.</p>
+    {dias.length === 0 && <p class="mut">Sem movimento neste período.</p>}
+    {dias.map(([d, ps]) => <section aria-labelledby={`d-${d}`}>
+      <h2 id={`d-${d}`} class="h-dia">{fmtData(d)} <span class="mut n-dia">{ps.length} {ps.length === 1 ? 'proposta' : 'propostas'}</span></h2>
+      <ul class="lista-p">{ps.map((p) => <li><div class="li-topo"><span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{rotuloEstado(p.marco, p.decisao)}</span> <span class="mut pequeno">{p.tipo} {p.numero}</span></div><p class="t"><a href={`/p/${p.id}/`}>{p.titulo}</a></p><p class="mut pequeno">Fase: {p.fase_atual} · Proponentes: {rotuloProponentes(p)}</p></li>)}</ul>
+    </section>)}
+  </article>
+</Base>
+<style is:global>
+  .h-dia { font-size:1.05rem; margin:1.6rem 0 .5rem; } .n-dia { font-weight:400; font-size:.88rem; margin-left:.4rem; }
+  .lista-p { list-style:none; padding:0; display:grid; gap:.5rem; max-width:none; }
+  .lista-p li { position:relative; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.75rem 1rem; transition:border-color .15s ease; } .lista-p li:hover, .lista-p li:focus-within { border-color:var(--pri); }
+  .lista-p .t { margin:.4rem 0 .2rem; font-weight:600; line-height:1.4; } .lista-p .t a { color:var(--fg); text-decoration:none; } .lista-p .t a::after { content:""; position:absolute; inset:0; border-radius:12px; } .lista-p .t a:hover { text-decoration:underline; }
+  .lista-p li:has(a:focus-visible) { outline:3px solid var(--pri); outline-offset:2px; } .lista-p a:focus-visible { outline:none; }
+  .lista-p p { max-width:none; } .lista-p .pequeno { margin:0; }
+  .li-topo { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem .6rem; font-size:.85rem; color:var(--mut); }
+</style>
