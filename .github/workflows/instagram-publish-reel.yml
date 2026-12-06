@@ -1,0 +1,29 @@
+name: instagram-publish-reel
+# Publica um Reel aprovado (assets/reels/<pacote>). Só por disparo manual e só com a confirmação expressa de que o Francisco aprovou o vídeo final. Sem agendamento.
+on:
+  workflow_dispatch:
+    inputs:
+      pacote:
+        description: "Pasta do pacote, ex.: assets/reels/piloto-partidos-em-numeros"
+        required: true
+      aprovado_pelo_francisco:
+        description: "Escrever SIM só depois do OK explícito do Francisco ao vídeo final"
+        required: true
+        default: "NAO"
+permissions:
+  contents: read
+concurrency: instagram-publish-reel
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      IG_USER: "17841463798129940"
+    steps:
+      - name: Exigir aprovação
+        run: '[ "${{ inputs.aprovado_pelo_francisco }}" = "SIM" ] || { echo "::error::sem aprovação (escrever SIM)"; exit 1; }'
+      - uses: actions/checkout@v4
+      - name: Validar pacote
+        run: python3 .github/scripts/publish_reel.py "${{ inputs.pacote }}" --validar
+      - name: Publicar Reel
+        run: python3 .github/scripts/publish_reel.py "${{ inputs.pacote }}"
