@@ -60,6 +60,11 @@
       "versao": "0.12",
       "data": "2026-12-06",
       "resumo": "A pesquisa passa a encontrar propostas também pelo número e pelo tipo (por exemplo, 1356); títulos longos das páginas de proposta já não são cortados a meio de uma palavra; novo feed Atom com as propostas de movimento mais recente."
+    },
+    {
+      "versao": "0.13",
+      "data": "2026-12-06",
+      "resumo": "Primeira fase do refinamento visual: tipo de letra Inter (alojado no próprio site), hierarquia tipográfica mais clara, cartões de proposta mais limpos e clicáveis por inteiro, percurso da proposta em linha do tempo e votação por partido em etiquetas."
     }
   ],
   "textos": {
