@@ -1,6 +1,6 @@
 // Envia o lote de contactos (lote-*.json) por Brevo, de contacto@pulsoaberto.pt. Só por disparo manual, com confirmação expressa.
 // Uso: node enviar.mjs <lote.json> [--simular]. Segredo: BREVO_API_KEY (nunca impresso). Idempotente: não reenvia a quem já recebeu (consulta o histórico do Brevo; falha fechada).
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 
 export const REMETENTE = { name: 'Pulso Aberto', email: 'contacto@pulsoaberto.pt' };
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -49,4 +49,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     await espera(2000); // evita o limite de pedidos do Brevo entre contactos
   }
   console.log(`concluído: ${enviados} enviados, ${saltados} saltados`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `enviados=${enviados}\nsaltados=${saltados}\n`);
 }
