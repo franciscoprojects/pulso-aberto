@@ -71,7 +71,7 @@ async function api(env, req, url) {
     if (!slug || !corpo.hora_prevista) return json({ erro: 'slug e hora_prevista obrigatórios' }, 400);
     const ex = await get(env.APROVACAO, `rec:${id}`);
     if (ex) return json({ existe: true, id, estado: ex.estado });
-    await put(env.APROVACAO, `rec:${id}`, { slug, id, estado: 'pendente', hora_prevista: corpo.hora_prevista, criado_em: new Date().toISOString(), comentarios: [] });
+    await put(env.APROVACAO, `rec:${id}`, { slug, id, estado: 'pendente', hora_prevista: corpo.hora_prevista, exigir_ok: corpo.exigir_ok === true, criado_em: new Date().toISOString(), comentarios: [] });
     return json({ existe: false, id });
   }
   if (url.pathname === '/api/reabrir' && req.method === 'POST') { // depois de resolver um comentário: volta a pendente para nova prévia

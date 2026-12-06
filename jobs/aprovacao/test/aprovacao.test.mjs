@@ -109,3 +109,12 @@ test('Comentário é sticky: OK e Adiar depois do comentário não levantam o bl
   const r = await est(); assert.deepEqual([r.estado, r.bloqueio], ['pendente', false]);
   await cb('cancel'); assert.equal((await est()).estado, 'cancelado'); // cancelar vale sempre
 });
+
+test('Reels (exigir_ok): pendente nunca publica por tolerância; ok publica; cancelado não', () => {
+  const base = { estado: 'pendente', hora_prevista: '2026-12-06T10:00:00Z', exigir_ok: true };
+  assert.equal(decidir(base, U('2026-12-09T10:00:00Z'), 60).acao, 'esperar');
+  assert.equal(decidir({ ...base, estado: 'ok' }, U('2026-12-06T10:01:00Z'), 60).acao, 'publicar');
+  assert.equal(decidir({ ...base, estado: 'cancelado' }, U('2026-12-06T10:01:00Z'), 60).acao, 'cancelar');
+  assert.equal(decidir({ ...base, bloqueio: true, estado: 'ok' }, U('2026-12-06T10:01:00Z'), 60).acao, 'esperar');
+  assert.equal(decidir({ estado: 'pendente', hora_prevista: '2026-12-06T10:00:00Z' }, U('2026-12-06T11:01:00Z'), 60).acao, 'publicar'); // posts: comportamento inalterado
+});

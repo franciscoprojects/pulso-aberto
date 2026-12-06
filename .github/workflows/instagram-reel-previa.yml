@@ -1,0 +1,28 @@
+name: instagram-reel-previa
+# Envia um Reel (assets/reels/<pacote>) para o Telegram, para aprovação. Só por disparo manual. Não publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      pacote:
+        description: "Pasta do pacote, ex.: assets/reels/piloto-partidos-em-numeros"
+        required: true
+      reenviar:
+        description: "true = enviar de novo (depois de um comentário resolvido)"
+        required: false
+        default: "false"
+permissions:
+  contents: read
+concurrency: { group: instagram-reel-aprovacao, cancel-in-progress: false }
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+      REENVIAR: ${{ inputs.reenviar }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: python3 .github/scripts/publish_reel.py "${{ inputs.pacote }}" --validar
+      - run: node jobs/aprovacao/reel-previa.mjs "${{ inputs.pacote }}"
