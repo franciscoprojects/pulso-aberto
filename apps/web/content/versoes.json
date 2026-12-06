@@ -181,6 +181,12 @@
         "versao": "0.1",
         "data": "2026-12-06",
         "resumo": "Primeira versão."
+      },
+      {
+        "versao": "0.2",
+        "data": "2026-12-06",
+        "resumo": "Revisão contra a Constituição, o Regimento e a lei das petições: maiorias exigidas corrigidas (dois terços dos deputados presentes ou em funções, conforme a matéria), grupos parlamentares, confirmação do veto, limite orçamental das iniciativas, e novos tipos (deliberação, apreciação parlamentar, inquérito, revisão constitucional, referendo, petições).",
+        "tipo": "correção"
       }
     ]
   }
