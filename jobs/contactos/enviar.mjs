@@ -17,9 +17,13 @@ export function payload(c, lote) {
   return { sender: REMETENTE, to: [{ email: c.para, name: c.nome }], replyTo: { email: REMETENTE.email, name: REMETENTE.name }, subject: c.assunto, textContent: c.corpo, tags: ['contacto-institucional', lote] };
 }
 
-async function brevo(metodo, caminho, chave, corpo) {
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** GET (só leitura) repete em 429/5xx com backoff; POST (envio) nunca se repete, para não duplicar emails. */
+async function brevo(metodo, caminho, chave, corpo, tentativa = 1) {
   const r = await fetch(`https://api.brevo.com/v3${caminho}`, { method: metodo, headers: { 'api-key': chave, accept: 'application/json', 'content-type': 'application/json' }, body: corpo ? JSON.stringify(corpo) : undefined, signal: AbortSignal.timeout(30000) });
   const t = await r.text();
+  if (!r.ok && metodo === 'GET' && (r.status === 429 || r.status >= 500) && tentativa < 5) { await espera(3000 * tentativa); return brevo(metodo, caminho, chave, corpo, tentativa + 1); }
   if (!r.ok) throw new Error(`Brevo HTTP ${r.status} em ${caminho}: ${t.slice(0, 200)}`);
   return t ? JSON.parse(t) : {};
 }
@@ -42,6 +46,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (await jaEnviado(chave, c.para)) { console.log(`já enviado, salto: ${c.para}`); saltados++; continue; }
     const r = await brevo('POST', '/smtp/email', chave, p);
     console.log(`enviado: ${c.para} (${r.messageId})`); enviados++;
+    await espera(2000); // evita o limite de pedidos do Brevo entre contactos
   }
   console.log(`concluído: ${enviados} enviados, ${saltados} saltados`);
 }
