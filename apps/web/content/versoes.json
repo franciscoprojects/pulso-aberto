@@ -96,6 +96,11 @@
       "data": "2026-12-06",
       "resumo": "Correção: nas páginas por grupo, os estados passam a aparecer no plural quando há mais de uma iniciativa (por exemplo, «4 rejeitadas»).",
       "tipo": "correção"
+    },
+    {
+      "versao": "0.20",
+      "data": "2026-12-06",
+      "resumo": "Nova página «Novidades» com as propostas que tiveram movimento nos últimos 14 dias de dados, por dia, ligada ao menu e ao feed."
     }
   ],
   "textos": {
