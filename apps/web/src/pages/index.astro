@@ -99,7 +99,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .numeros { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:1.2rem 0 1.6rem; }
   .numeros > div { display:flex; flex-direction:column-reverse; justify-content:flex-end; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.7rem .9rem; }
   .numeros dt { font-size:.82rem; color:var(--mut); line-height:1.35; } .numeros dd { margin:0; font-size:1.7rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; font-variant-numeric:tabular-nums; }
-  @media (max-width: 40rem) { .numeros { grid-template-columns:repeat(2,minmax(0,1fr)); } .numeros dd { font-size:1.45rem; } }
+  @media (max-width: 40rem) { .numeros { display:flex; gap:.5rem; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; margin:.9rem -16px 1.2rem; padding:2px 16px; } .numeros > div { flex:0 0 9.2rem; scroll-snap-align:start; padding:.55rem .75rem; } .numeros dd { font-size:1.4rem; } .numeros dt { font-size:.78rem; } }
   /* carrossel: frase simples + bolinhas; sem JavaScript as frases ficam todas visíveis em lista */
   .car { margin:0 0 1.1rem; } .car .slide p { margin:0; } .car .slide { margin:.2rem 0; font-size:clamp(1.05rem,3.6vw,1.3rem); line-height:1.35; font-weight:500; }
   .car.js .slides { display:grid; min-height:3.4rem; } .car.js .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transition:opacity .35s; } .car.js .slide.on { opacity:1; visibility:visible; }
