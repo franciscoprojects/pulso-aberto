@@ -13,3 +13,6 @@ Decidido pelo Francisco (2026-12-01): pré-visualização ~2 h antes (12h só no
 - **Adiar** com hora arbitrária só publica nas janelas da ronda (19h–22h Lisboa, e 14h–17h no dia 1): ainda não há publicador próprio para outras horas (fase 2).
 - Se os dados da AR mudarem entre a prévia e a ronda, o pacote pode ter outro nome (slug): sem registo, publica pela regra por omissão e emite aviso.
 - A prévia só cobre o que a ronda gera; pacotes agendados seguem a mesma regra (slug do pacote).
+
+## Reels (aprovação por Telegram, 2026-12-06)
+Decidido pelo Francisco: o OK dos Reels dá-se no Telegram. Fluxo: `instagram-reel-previa` (manual, `pacote=assets/reels/<nome>`) regista o Reel com `exigir_ok` e envia vídeo + legenda com botões OK/Cancelar/Comentar (sem Adiar). `instagram-reel-publicar` (de ~20 em 20 min) publica só os que estão em estado `ok`. **Sem resposta nunca publica** (sem tolerância de 1 h, ao contrário dos posts). Comentar bloqueia até nova prévia (`reenviar=true`). O workflow manual `instagram-publish-reel` continua a existir (exige `SIM`).

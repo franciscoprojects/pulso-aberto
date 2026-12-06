@@ -48,7 +48,7 @@ export function lerAdiamento(texto, agora = new Date()) {
  * Decide o que fazer a um post na altura de publicar.
  * rec = registo guardado pelo Worker ({estado:'pendente'|'ok'|'cancelado'|'adiado'|'comentado', hora_prevista, adiado_para}) ou null.
  * Regras: cancelado nunca sai; comentado fica em espera (sem tolerância); adiado só depois da nova hora; pendente espera a tolerância
- * (por omissão 60 min) e depois publica; ok publica já. Sem registo (prévia nunca enviada) publica, e o chamador deve avisar.
+ * (por omissão 60 min) e depois publica; ok publica já. Com rec.exigir_ok (Reels) o pendente nunca publica sem OK. Sem registo (prévia nunca enviada) publica, e o chamador deve avisar.
  * @returns {{acao:'publicar'|'esperar'|'cancelar', motivo:string, aviso?:boolean}}
  */
 export function decidir(rec, agora = new Date(), toleranciaMin = 60) {
@@ -62,7 +62,8 @@ export function decidir(rec, agora = new Date(), toleranciaMin = 60) {
     case 'comentado': return { acao: 'esperar', motivo: 'em espera: tem comentário por resolver' };
     case 'adiado': return new Date(rec.adiado_para).getTime() <= t ? { acao: 'publicar', motivo: `adiado para ${rec.adiado_para}, hora atingida` } : { acao: 'esperar', motivo: `adiado para ${rec.adiado_para}` };
     case 'ok': return { acao: 'publicar', motivo: 'aprovado no Telegram' };
-    case 'pendente': return new Date(rec.hora_prevista).getTime() + toleranciaMin * 60000 <= t ? { acao: 'publicar', motivo: `sem resposta após ${toleranciaMin} min de tolerância` } : { acao: 'esperar', motivo: 'à espera da tua resposta (tolerância ainda a decorrer)' };
+    case 'pendente': if (rec.exigir_ok) return { acao: 'esperar', motivo: 'à espera do teu OK no Telegram (Reels: sem resposta nunca publica)' };
+      return new Date(rec.hora_prevista).getTime() + toleranciaMin * 60000 <= t ? { acao: 'publicar', motivo: `sem resposta após ${toleranciaMin} min de tolerância` } : { acao: 'esperar', motivo: 'à espera da tua resposta (tolerância ainda a decorrer)' };
     default: return { acao: 'esperar', motivo: `estado desconhecido (${rec.estado}); por segurança não publica` };
   }
 }

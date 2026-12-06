@@ -50,3 +50,21 @@ export async function enviarPrevia(pacote, horaPrev, extra = '', cfg) {
   }));
   return id;
 }
+
+/** Envia a pré-visualização de um Reel (vídeo, legenda e botões OK/Cancelar/Comentar). Sem resposta NÃO publica. */
+export async function enviarPreviaReel(pacote, cfg) {
+  const chat = (await worker(cfg, 'GET', '/api/chat')).chat;
+  const slug = path.basename(pacote), id = idCurto(slug);
+  const legenda = readFileSync(path.join(pacote, 'legenda.txt'), 'utf8').trim();
+  const fd = new FormData();
+  fd.append('chat_id', chat);
+  fd.append('video', new Blob([readFileSync(path.join(pacote, 'reel.mp4'))], { type: 'video/mp4' }), 'reel.mp4');
+  await telegram('sendVideo', fd);
+  await telegram('sendMessage', JSON.stringify({ chat_id: chat, text: `LEGENDA:\n\n${legenda}`.slice(0, 4000) }));
+  await telegram('sendMessage', JSON.stringify({
+    chat_id: chat,
+    text: `🎬 Reel para aprovar: ${slug}\nSó publica depois de carregares em OK. Sem resposta, não publica.`,
+    reply_markup: { inline_keyboard: [[{ text: '✅ OK, publicar', callback_data: `ok:${id}` }, { text: '🚫 Cancelar', callback_data: `cancel:${id}` }], [{ text: '💬 Comentar', callback_data: `comentar:${id}` }]] },
+  }));
+  return id;
+}
