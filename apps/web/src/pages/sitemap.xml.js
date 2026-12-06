@@ -3,7 +3,7 @@ import { agruparPorComissao } from '../lib/comissoes.js';
 import { ids } from '../lib/estatisticas.js';
 export function GET({ site }) {
   const base = (site?.href ?? 'https://pulsoaberto.pt/').replace(/\/$/, '');
-  const fixas = ['/', '/sobre/', '/metodologia/', '/privacidade/', '/neutralidade-e-financiamento/', '/fontes-e-reutilizacao-de-dados/', '/enquadramento-legal/', '/o-que-vai-mudar/', '/partidos-em-numeros/', '/metodologia-estatisticas/', '/contacto/', '/versao/', '/comissoes/'];
+  const fixas = ['/', '/sobre/', '/metodologia/', '/privacidade/', '/neutralidade-e-financiamento/', '/fontes-e-reutilizacao-de-dados/', '/enquadramento-legal/', '/o-que-vai-mudar/', '/partidos-em-numeros/', '/metodologia-estatisticas/', '/como-funciona-o-parlamento/', '/contacto/', '/versao/', '/comissoes/'];
   const comissoes = [...agruparPorComissao(iniciativas).keys()].map((i) => [`/comissoes/${i}/`, null]);
   const dia = (d) => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null);
 const urls = [...fixas, ...ids.map((b) => `/partidos-em-numeros/${b}/`)].map((u) => [u, null]).concat(comissoes).concat(iniciativas.map((p) => [`/p/${p.id}/`, dia(p.data_ultima_fase)]));
