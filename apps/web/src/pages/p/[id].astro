@@ -43,7 +43,8 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
       {v.partidos.length > 1 && <p class="mut pequeno">Partidos ordenados pela disposição no hemiciclo, da esquerda para a direita (convenção nossa, não é classificação política; ver <a href="/metodologia/">metodologia</a>).</p>}
       {v.parse_estado === 'sem_dados' && <p class="mut pequeno">A Assembleia não publicou o voto por partido.</p>}
       {grupos.length > 0 && (
-        <ul class="votos">{grupos.map(([pos, l]) => <li><strong>{POSICAO[pos]}:</strong> {l.map((x) => x.n ? `${x.partido} (${x.n} deputado${x.n > 1 ? 's' : ''})` : x.partido).join(', ')}</li>)}</ul>
+        <ul class="votos">{grupos.map(([pos, l]) => <li><strong class="pos">{POSICAO[pos]}</strong><span class="pills">{l.map((x) => <span class="pill">{x.partido}{x.n ? <><span class="mut" aria-hidden="true"> · {x.n}</span><span class="visually-hidden">, {x.n} deputado{x.n > 1 ? 's' : ''}</span></> : null}</span>)}</span></li>)}</ul>
+      <p class="mut pequeno">O número a seguir ao partido é o de deputados com essa posição.</p>
       )}
       {v.partidos.some((x) => x.dividido) && <p class="mut pequeno">Quando um partido aparece em duas posições, parte dos seus deputados votou de forma diferente da bancada.</p>}
     </section>
@@ -57,7 +58,7 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
   <section aria-labelledby="h-fases">
     <h2 id="h-fases">Percurso</h2>
     <p class="mut pequeno">Não conhece estes termos? Veja <a href="/como-funciona-o-parlamento/">Como funciona o Parlamento</a>.</p>
-    <ol class="fases">{p.fases.map((f) => <li><span class="mut">{fmtData(f.data)}</span> · {f.fase}</li>)}</ol>
+    <ol class="fases">{p.fases.map((f) => <li><time class="mut">{fmtData(f.data)}</time><span>{f.fase}</span></li>)}</ol>
   </section>
 
   {grupoCom && outras.length > 0 && (
@@ -75,10 +76,21 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
   </p>
 </Base>
 <style is:global>
-  .ficha { display:grid; grid-template-columns: max-content 1fr; gap:.4rem 1.2rem; margin:1rem 0; }
+  .ficha { display:grid; grid-template-columns: max-content 1fr; gap:.5rem 1.6rem; margin:1.2rem 0; padding:1rem 1.2rem; background:var(--card); border:1px solid var(--bd); border-radius:12px; }
   .ficha dt { color:var(--mut); } .ficha dd { margin:0; }
   @media (max-width: 34rem) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom:.4rem; } }
   .resumo { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.6rem 1rem; margin:1rem 0; } .resumo summary { cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center; }
   .resumo blockquote { margin:.6rem 0; padding:.2rem 0 .2rem .9rem; border-left:3px solid var(--pri); }
-  .votos { list-style:none; padding:0; display:grid; gap:.3rem; } .fases { padding-left:1.2rem; }
+  .votos { list-style:none; padding:0; display:grid; gap:.5rem; margin:.8rem 0; }
+  .votos li { display:grid; grid-template-columns:7.5rem 1fr; gap:.4rem .8rem; align-items:start; } .votos .pos { padding-top:.15rem; }
+  @media (max-width: 34rem) { .votos li { grid-template-columns:1fr; } }
+  .pills { display:flex; flex-wrap:wrap; gap:.35rem; } .pill { display:inline-block; padding:.12rem .6rem; border:1px solid var(--ctl); border-radius:999px; font-size:.88rem; font-weight:600; background:var(--card); }
+  .pill .mut { font-weight:400; }
+  .fases { list-style:none; padding:0; margin:.8rem 0; }
+  .fases li { position:relative; display:grid; grid-template-columns:6.2rem 1fr; gap:0 .8rem; padding:0 0 .9rem 1.5rem; }
+  .fases li::before { content:""; position:absolute; left:0; top:.42em; width:11px; height:11px; border-radius:50%; background:var(--card); border:2px solid var(--pri); }
+  .fases li:last-child::before { background:var(--pri); }
+  .fases li::after { content:""; position:absolute; left:5px; top:1.35em; bottom:-.1em; width:2px; background:var(--bd); } .fases li:last-child::after { display:none; }
+  .fases time { font-variant-numeric:tabular-nums; font-size:.92rem; }
+  @media (max-width: 34rem) { .fases li { grid-template-columns:5.4rem 1fr; } }
 </style>

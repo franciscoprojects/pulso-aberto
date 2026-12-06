@@ -89,7 +89,7 @@ const FRASES = [
   <script is:inline src="/lista.js" defer></script>
 </Base>
 <style is:global>
-  .hero h1 { font-size:clamp(1.45rem,4.5vw,2.1rem); line-height:1.15; max-width:36rem; margin:.2rem 0 .5rem; }
+  .hero h1 { font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); line-height:1.12; letter-spacing:-.025em; max-width:40rem; margin:.4rem 0 .6rem; }
   /* carrossel: frase simples + bolinhas; sem JavaScript as frases ficam todas visíveis em lista */
   .car { margin:0 0 1.1rem; } .car .slide p { margin:0; } .car .slide { margin:.2rem 0; font-size:clamp(1.05rem,3.6vw,1.3rem); line-height:1.35; font-weight:500; }
   .car.js .slides { display:grid; min-height:3.4rem; } .car.js .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transition:opacity .35s; } .car.js .slide.on { opacity:1; visibility:visible; }
@@ -135,9 +135,18 @@ const FRASES = [
   .chips button[aria-pressed="true"] { background:var(--sel); border-color:var(--pri); box-shadow:inset 0 0 0 1px var(--pri); font-weight:600; }
   .barra { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:.75rem; margin:.4rem 0 .2rem; } .barra #resumo { margin:0 0 .45rem; } .barra-dir { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:flex-end; max-width:100%; gap:.75rem; }
   label.pp { flex-direction:row; align-items:center; gap:.5rem; white-space:nowrap; } label.pp select { min-height:40px; padding:.3rem .5rem; } #f-limpar { min-height:40px; margin-bottom:0; }
-  .lista { list-style:none; padding:0; margin:.5rem 0; display:grid; gap:.5rem; }
-  .lista li { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.65rem .9rem; }
-  .lista h3 { font-size:1.02rem; margin:.25rem 0; line-height:1.35; } .lista a { color:var(--fg); }
+  .lista { list-style:none; padding:0; margin:.5rem 0; display:grid; gap:.6rem; }
+  .lista li { position:relative; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.9rem 1.1rem 1rem; transition:border-color .15s ease, box-shadow .15s ease; }
+  .lista li:hover, .lista li:focus-within { border-color:var(--pri); box-shadow:0 1px 0 var(--pri); }
+  .li-topo { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem .6rem; font-size:.85rem; color:var(--mut); }
+  .lista h3 { font-size:1.08rem; font-weight:600; letter-spacing:-.008em; margin:.45rem 0 .5rem; line-height:1.4; max-width:46rem; }
+  .lista h3 a { color:var(--fg); text-decoration:none; }
+  .lista h3 a::after { content:""; position:absolute; inset:0; border-radius:12px; } /* cartão inteiro clicável */
+  .lista h3 a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+  .lista h3 a:focus-visible { outline:none; } .lista li:has(h3 a:focus-visible) { outline:3px solid var(--pri); outline-offset:2px; }
+  .meta { display:flex; flex-wrap:wrap; gap:.15rem 0; margin:0; font-size:.86rem; color:var(--mut); line-height:1.5; }
+  .meta span + span::before { content:"·"; margin:0 .55rem; opacity:.7; }
+  .meta .m-prop { color:var(--fg); }
   .pag { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem; margin:.9rem 0; } .pag[hidden] { display:none; }
   .pag button { min-width:44px; padding:.4rem .9rem; } .pag button:disabled { opacity:.45; cursor:default; } .pag .atual { padding:0 .5rem; color:var(--mut); }
   #p-propostas:focus, #p-a-seguir:focus, #resumo:focus { outline:none; }

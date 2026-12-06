@@ -173,10 +173,12 @@
     FAC.forEach(function (f) { atualizarMulti(multis[f.k], q); });
     L.slice(ini, fim).forEach(function (r) {
       var li = document.createElement('li'), sc = r.d || 'em_curso';
-      li.innerHTML = '<span class="selo ' + sc + '"></span> <span class="mut pequeno"></span><h3><a></a></h3><p class="mut pequeno"></p>';
-      li.children[0].textContent = estado(r); li.children[1].textContent = r.t + ' ' + (r.n || '');
-      var a = li.querySelector('a'); a.href = '/p/' + r.id + '/'; a.textContent = r.ti;
-      li.children[3].textContent = 'Proponentes: ' + r.a.join(', ') + ' · Entrada: ' + data(r.e) + ' · Última fase: ' + data(r.u) + (r.c ? ' · ' + r.c : '');
+      li.innerHTML = '<div class="li-topo"><span class="selo ' + sc + '"></span><span class="tipo"></span></div><h3><a></a></h3><p class="meta"><span class="m-prop"></span><span class="m-ent"></span><span class="m-fase"></span><span class="m-com"></span></p>';
+      li.querySelector('.selo').textContent = estado(r); li.querySelector('.tipo').textContent = r.t + ' ' + (r.n || '');
+      var a = li.querySelector('a'); a.href = '/p/' + r.id + '/'; a.textContent = r.ti.replace(/\s+/g, ' ').trim();
+      li.querySelector('.m-prop').textContent = 'Proponentes: ' + (r.a.length ? r.a.join(', ') : 'não indicado');
+      li.querySelector('.m-ent').textContent = 'Entrada: ' + data(r.e); li.querySelector('.m-fase').textContent = 'Última fase: ' + data(r.u);
+      var c = li.querySelector('.m-com'); if (r.c) c.textContent = r.c; else c.remove();
       frag.appendChild(li);
     });
     ul.innerHTML = ''; ul.appendChild(frag);
