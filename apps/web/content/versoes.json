@@ -121,6 +121,11 @@
       "versao": "0.24",
       "data": "2026-12-06",
       "resumo": "Topo da página inicial em telemóvel: separadores numa só linha, «Ordenar» e «Por página» lado a lado e primeiro cartão dos números alinhado com a margem."
+    },
+    {
+      "versao": "0.25",
+      "data": "2026-12-06",
+      "resumo": "Anel de foco do teclado também nas secções expansíveis («Mais filtros», glossário), com o mesmo estilo dos restantes controlos."
     }
   ],
   "textos": {
