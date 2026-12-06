@@ -199,6 +199,11 @@
         "versao": "0.3",
         "data": "2026-11-29",
         "resumo": "Indica que um trecho curto dos documentos oficiais é copiado, com fonte e ligação."
+      },
+      {
+        "versao": "0.4",
+        "data": "2026-12-06",
+        "resumo": "Descreve o ficheiro de índice e o feed que o site usa, sem garantia de formato, e lembra a obrigação de indicar a fonte."
       }
     ],
     "enquadramento-legal": [
