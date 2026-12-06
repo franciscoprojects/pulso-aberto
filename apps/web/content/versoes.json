@@ -111,6 +111,11 @@
       "versao": "0.22",
       "data": "2026-12-06",
       "resumo": "Primeiro ecrã mais compacto em telemóvel: Proponente e Tipo lado a lado e espaços menores, para as propostas aparecerem mais cedo."
+    },
+    {
+      "versao": "0.23",
+      "data": "2026-12-06",
+      "resumo": "Impressão limpa: sem menu, filtros nem botões, cores neutras e endereço das ligações externas visível."
     }
   ],
   "textos": {

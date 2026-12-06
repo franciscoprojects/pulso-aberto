@@ -108,6 +108,7 @@ const grupos = [
     .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:1rem 1.1rem; }
     .selo { display:inline-block; font-size:.8rem; font-weight:600; padding:.1rem .55rem; border-radius:999px; border:1px solid var(--ctl); color:var(--fg); }
     .selo.em_curso { border-style:dashed; } .selo.aprovada::before { content:"✓ " / ""; } .selo.rejeitada::before { content:"✕ " / ""; }
+    @media print { :root, :root[data-theme="dark"] { --bg:#fff; --fg:#000; --mut:#333; --card:#fff; --bd:#999; } body { background:#fff; color:#000; font-size:11pt; } header.site nav, button.tema, a.ig, .skip, .dots, .tabs, .filtros, .chips, .pag, footer.site .rodape-grupos { display:none !important; } a { color:#000; } main a[href^="http"]::after { content:" (" attr(href) ")"; font-size:.85em; word-break:break-all; } .hemi, .card, li { break-inside:avoid; } }
     footer.site { border-top:1px solid var(--bd); background:var(--card); padding:1.2rem 0 2rem; font-size:.9rem; }
     .rodape-grupos { display:grid; gap:.5rem 2rem; margin:.8rem 0; } .rodape-grupos h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); margin:.4rem 0 0; } @media (min-width: 40rem) { .rodape-grupos { grid-template-columns:repeat(3,auto); justify-content:start; } }
     footer.site ul { list-style:none; padding:0; margin:.2rem 0; display:flex; flex-direction:column; } footer.site li a { display:inline-flex; align-items:center; min-height:44px; }
