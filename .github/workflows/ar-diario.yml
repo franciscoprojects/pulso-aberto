@@ -1,0 +1,25 @@
+name: ar-diario
+# Acompanhamento diário da AR (só leitura): compara a AR com o site publicado, escreve o resumo da execução e, se houver mudanças, pede novo deploy do site (que também atualiza os dados usados pelo Instagram). Não publica em redes sociais.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 11 * * *"
+    - cron: "20 14 * * *"
+    - cron: "20 17 * * *"
+permissions:
+  contents: read
+  actions: write
+concurrency: { group: ar-diario, cancel-in-progress: false }
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Comparar AR com o site
+        run: node --max-old-space-size=4096 jobs/ingest/monitor.mjs
