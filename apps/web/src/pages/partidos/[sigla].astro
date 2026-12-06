@@ -10,7 +10,8 @@ export function getStaticPaths() { return Object.keys(LUGARES).map((sigla) => ({
 const { sigla } = Astro.params;
 const itens = iniciativas.filter((p) => (p.gps ?? []).includes(sigla)).sort((a, b) => (b.data_ultima_fase ?? '').localeCompare(a.data_ultima_fase ?? '') || b.id.localeCompare(a.id));
 const conta = (k) => itens.filter((p) => chaveEstado(p.marco, p.decisao) === k).length;
-const estados = ESTADO_FILTRO.map(([k, t]) => [k, t, conta(k)]).filter(([, , n]) => n > 0);
+const PLURAL = { em_curso: 'em curso', aprovada: 'aprovadas', rejeitada: 'rejeitadas', retirada: 'retiradas', prejudicada: 'prejudicadas' };
+const estados = ESTADO_FILTRO.map(([k, t]) => [k, k === 'em_curso' || conta(k) === 1 ? t.toLowerCase() : PLURAL[k], conta(k)]).filter(([, , n]) => n > 0);
 const recentes = itens.slice(0, 15);
 const lugares = LUGARES[sigla];
 const nome = NOMES[sigla] ?? sigla;
@@ -21,7 +22,7 @@ const nome = NOMES[sigla] ?? sigla;
     <p class="mut">{lugares} {lugares === 1 ? 'lugar' : 'lugares'} na Assembleia da República (de 230). Iniciativas em que {sigla} figura como autor, incluindo as apresentadas em coautoria; dados até {fmtData(meta.max_data_fase)}, consultados em {consulta(meta).texto}. A mesma página e as mesmas regras existem para todos os partidos com representação, pela ordem do hemiciclo (convenção nossa, não é classificação política).</p>
     <dl class="numeros-p" aria-label={`Iniciativas de ${sigla} por estado`}>
       <div><dt>apresentadas na legislatura</dt><dd>{pt(itens.length)}</dd></div>
-      {estados.map(([k, t, n]) => <div><dt>{t.toLowerCase()}</dt><dd>{pt(n)}</dd></div>)}
+      {estados.map(([k, t, n]) => <div><dt>{t}</dt><dd>{pt(n)}</dd></div>)}
     </dl>
     <p class="card aviso-bloco"><strong>O que isto não mede.</strong> {NAO_MEDE}</p>
     <h2>Iniciativas mais recentes</h2>

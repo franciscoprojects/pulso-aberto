@@ -90,6 +90,12 @@
       "versao": "0.18",
       "data": "2026-12-06",
       "resumo": "Uma página por grupo parlamentar (por exemplo /partidos/PS/) com os lugares, o número de iniciativas por estado e as mais recentes, igual para todos os grupos; as siglas do hemiciclo em «Os partidos em números» abrem essas páginas."
+    },
+    {
+      "versao": "0.19",
+      "data": "2026-12-06",
+      "resumo": "Correção: nas páginas por grupo, os estados passam a aparecer no plural quando há mais de uma iniciativa (por exemplo, «4 rejeitadas»).",
+      "tipo": "correção"
     }
   ],
   "textos": {
