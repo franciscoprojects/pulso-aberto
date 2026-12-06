@@ -35,7 +35,7 @@ const FRASES = [
     <h2 class="visually-hidden" id="propostas">Propostas da XVII Legislatura</h2>
     <p class="mut pequeno">Dados até {fmtData(meta.max_data_fase)}. Consultados à Assembleia em {consulta(meta).texto}.</p>
     <form id="filtros" class="filtros" aria-label="Filtrar propostas" onsubmit="return false" data-partidos={JSON.stringify(partidos)} data-ref={meta.max_data_fase}>
-      <label>Pesquisar<input type="search" id="f-q" placeholder="Palavras do título" autocomplete="off" /></label>
+      <label>Pesquisar<input type="search" id="f-q" placeholder="Palavras do título ou número (ex.: 1356)" autocomplete="off" /></label>
       <div class="grelha">
         <div class="campo"><span class="rot" id="l-autor">Proponente</span><div class="multi" id="m-autor"></div></div>
         <div class="campo"><span class="rot" id="l-tipo">Tipo</span><div class="multi" id="m-tipo"></div></div>

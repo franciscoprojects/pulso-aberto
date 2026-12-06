@@ -45,6 +45,8 @@ const grupos = [
   <meta name="twitter:card" content="summary_large_image" />
   {jsonld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/atom+xml" title="Pulso Aberto: propostas com movimento recente" href="/feed.xml" />
+  <meta name="theme-color" content="#0b6e75" />
   <style is:global>
     :root { color-scheme: light dark; --bg:#f7f6f2; --fg:#1d2326; --mut:#4f5a5f; --card:#fff; --bd:#d9d6cc; --ctl:#6f777a; --sel:#e3f0f0; --pri:#0b6e75; --pri-fg:#fff; --warn:#8a4b00; --ok:#1d6b3a; --bad:#9b2c2c; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14191b; --fg:#eaeeef; --mut:#a9b4b8; --card:#1c2326; --bd:#33403f; --ctl:#7d8a8e; --sel:#1f3235; --pri:#4cc2c9; --pri-fg:#06292b; --warn:#f0b866; --ok:#6fd194; --bad:#f08a8a; } }

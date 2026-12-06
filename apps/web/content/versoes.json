@@ -55,6 +55,11 @@
       "versao": "0.11",
       "data": "2026-12-06",
       "resumo": "Nova página «Como funciona o Parlamento»: explicação simples de legislatura, tipos de iniciativa, percurso de uma proposta e votações, ligada ao menu, às propostas e à página inicial."
+    },
+    {
+      "versao": "0.12",
+      "data": "2026-12-06",
+      "resumo": "A pesquisa passa a encontrar propostas também pelo número e pelo tipo (por exemplo, 1356); títulos longos das páginas de proposta já não são cortados a meio de uma palavra; novo feed Atom com as propostas de movimento mais recente."
     }
   ],
   "textos": {
