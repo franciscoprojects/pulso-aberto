@@ -1,25 +1,26 @@
 ---
 import { layout, posicoesPorLugar } from '../lib/hemiciclo.js';
 import { LUGARES } from '../lib/estatisticas.js';
-const { partidos = [] } = Astro.props;
+const { partidos = [], composicao = false } = Astro.props;
 const ordem = Object.keys(LUGARES);
 const total = Object.values(LUGARES).reduce((a, b) => a + b, 0);
 const { lugares, raioLugar, largura, altura } = layout(total);
-const pos = posicoesPorLugar(ordem, LUGARES, partidos);
+const pos = composicao ? Array(total).fill('favor') : posicoesPorLugar(ordem, LUGARES, partidos);
 const contagem = pos.reduce((m, p) => ((m[p] = (m[p] ?? 0) + 1), m), {});
 const ROT = { favor: 'a favor', contra: 'contra', abstencao: 'abstenção', ausente: 'ausentes', sem_dados: 'sem registo por partido' };
+const descComposicao = ordem.map((sg) => `${sg} ${LUGARES[sg]}`).join(', ');
 const resumo = Object.entries(ROT).filter(([k]) => contagem[k]).map(([k, t]) => `${contagem[k]} ${t}`).join(', ');
 ---
 <figure class="hemi">
-  <svg viewBox={`0 0 ${largura} ${altura}`} role="img" aria-label={`Hemiciclo com ${total} lugares, da esquerda para a direita pela ordem dos partidos: ${resumo}.`} width="100%">
+  <svg viewBox={`0 0 ${largura} ${altura}`} role="img" aria-label={composicao ? `Hemiciclo com ${total} lugares, da esquerda para a direita: ${descComposicao}.` : `Hemiciclo com ${total} lugares, da esquerda para a direita pela ordem dos partidos: ${resumo}.`} width="100%">
     {lugares.map((l, i) => <circle class={`l-${pos[i]}`} cx={l.x} cy={l.y} r={raioLugar} />)}
   </svg>
-  <figcaption class="pequeno">
+  {composicao ? <figcaption class="pequeno"><ul class="leg comp">{ordem.map((sg) => <li><span class="pill">{sg} <span class="mut">· {LUGARES[sg]}</span></span></li>)}</ul><span class="mut">Cada ponto é um dos {total} lugares. Os grupos parlamentares, com o número de lugares de cada um, seguem a ordem do hemiciclo (convenção nossa, não é classificação política).</span></figcaption> : <figcaption class="pequeno">
     <ul class="leg" aria-hidden="true">
       {Object.entries(ROT).filter(([k]) => contagem[k]).map(([k, t]) => <li><svg viewBox="0 0 14 14" width="14" height="14"><circle class={`l-${k}`} cx="7" cy="7" r="5.2" /></svg> {t} <span class="mut">({contagem[k]})</span></li>)}
     </ul>
     <span class="mut">Cada ponto é um dos {total} lugares; os partidos seguem a ordem do hemiciclo (convenção nossa). Onde a Assembleia não publica o número de deputados por posição, o ponto fica «sem registo».</span>
-  </figcaption>
+  </figcaption>}
 </figure>
 <style is:global>
   .hemi { margin:1rem 0; } .hemi svg { display:block; max-width:34rem; }
@@ -28,5 +29,5 @@ const resumo = Object.entries(ROT).filter(([k]) => contagem[k]).map(([k, t]) => 
   .hemi .l-abstencao { fill:var(--pri); fill-opacity:.3; stroke:var(--pri); stroke-opacity:.6; stroke-width:1; }
   .hemi .l-ausente, .hemi .l-sem_dados { fill:var(--bd); stroke:var(--ctl); stroke-width:.8; stroke-dasharray:2 2; }
   .hemi .leg { list-style:none; display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; padding:0; margin:.3rem 0 .4rem; } .hemi .leg li { display:inline-flex; align-items:center; gap:.4rem; }
-  .hemi .leg svg { flex:none; }
+  .hemi .leg svg { flex:none; } .hemi .leg.comp { margin:.6rem 0 .5rem; }
 </style>

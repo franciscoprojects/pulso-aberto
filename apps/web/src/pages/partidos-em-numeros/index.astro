@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Hemiciclo from '../../components/Hemiciclo.astro';
 import { estatisticas, ids, contexto } from '../../lib/estatisticas.js';
 import { BLOCOS_TEXTO, CONTEXTO, NAO_MEDE } from '../../lib/estatisticas-textos.js';
 import { fmtData, consulta } from '../../lib/etiquetas.js';
@@ -13,19 +14,27 @@ const eleitoral = contexto.periodo_eleitoral?.ativo;
   <article class="texto">
     <h1>Os partidos em números</h1>
     <p class="lead">O que ficou registado nos dados abertos da Assembleia da República sobre cada grupo parlamentar na XVII Legislatura: que iniciativas apresentou, como votou e a que comissões foram. Só contagens e percentagens, sempre com o total de que partem, e sem classificações.</p>
+    <h2 class="h-comp">Os 230 lugares da XVII Legislatura</h2>
+    <Hemiciclo composicao />
     {dadosAte && <p class="mut">Dados até {fmtData(dadosAte)}, consultados em {consulta(meta).texto}. Leitura e cálculos do Pulso Aberto, sem ligação oficial à Assembleia. Os grupos aparecem sempre pela mesma ordem, a da disposição no hemiciclo (convenção nossa, da esquerda para a direita; não é uma classificação política). <a href="/metodologia-estatisticas/">Como lemos os dados</a>.</p>}
     {eleitoral && <p class="card aviso-bloco"><strong>Páginas comparativas ocultas durante o período eleitoral.</strong>{contexto.periodo_eleitoral.ate ? ` Voltam a ${fmtData(contexto.periodo_eleitoral.ate)}.` : ''}</p>}
     <p class="card aviso-bloco"><strong>O que isto não mede.</strong> {NAO_MEDE}</p>
     <p class="mut">{CONTEXTO}</p>
     {contexto.contexto_governo && <p class="mut">O {contexto.contexto_governo.nome} tomou posse a {fmtData(contexto.contexto_governo.data_posse)} (fonte oficial: <a href={contexto.contexto_governo.fonte_url} rel="noopener">portugal.gov.pt</a>, consultada em {fmtData(contexto.contexto_governo.consultado_em)}). É a data usada no atalho "Desde a tomada de posse do Governo atual".{contexto.contexto_governo.partidos ? ` Partidos que integram o Governo: ${contexto.contexto_governo.partidos.join(', ')}.` : ''}</p>}
     {lista.length === 0 && <p class="mut">Ainda não há dados calculados.</p>}
+    <h2>Os 11 blocos</h2>
     <ul class="lista-est">
-      {lista.map(({ id, e }) => <li><a href={`/partidos-em-numeros/${id}/`}>{e.titulo}</a>{e.oculto ? <span class="mut"> (oculta durante o período eleitoral)</span> : <span class="mut"> · {BLOCOS_TEXTO[id].como_ler}</span>}</li>)}
+      {lista.map(({ id, e }) => <li><a href={`/partidos-em-numeros/${id}/`}>{e.titulo}</a>{e.oculto ? <p class="mut pequeno">Oculta durante o período eleitoral.</p> : <p class="mut pequeno">{BLOCOS_TEXTO[id].como_ler}</p>}</li>)}
     </ul>
     <p class="pequeno mut">Encontrou um erro? Escreva para <a href="mailto:contacto@pulsoaberto.pt">contacto@pulsoaberto.pt</a> indicando o bloco e o valor; respondemos e corrigimos em 10 dias úteis e registamos as correções em <a href="/versao/">Versões</a>.</p>
   </article>
 </Base>
 <style is:global>
-  .lista-est { list-style:none; padding:0; display:grid; gap:.6rem; } .lista-est li { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.7rem .9rem; } .lista-est a { font-weight:600; }
+  .h-comp { margin-top:1.6rem; }
+  .lista-est { list-style:none; padding:0; display:grid; gap:.6rem; grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); max-width:none; }
+  .lista-est li { position:relative; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.9rem 1.05rem; transition:border-color .15s ease; } .lista-est li:hover, .lista-est li:focus-within { border-color:var(--pri); }
+  .lista-est a { font-weight:600; font-size:1.02rem; color:var(--fg); text-decoration:none; } .lista-est a::after { content:""; position:absolute; inset:0; border-radius:12px; } .lista-est a:hover { text-decoration:underline; }
+  .lista-est li:has(a:focus-visible) { outline:3px solid var(--pri); outline-offset:2px; } .lista-est a:focus-visible { outline:none; }
+  .lista-est p { margin:.35rem 0 0; }
   .lead { font-size:1.05rem; max-width:42rem; }
 </style>
