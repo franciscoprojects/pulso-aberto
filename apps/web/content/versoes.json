@@ -70,6 +70,11 @@
       "versao": "0.14",
       "data": "2026-12-06",
       "resumo": "Páginas de proposta com votação: hemiciclo de 230 lugares que mostra a posição de cada partido (a favor, contra, abstenção), numa só cor e com formas diferentes, para além da lista de partidos."
+    },
+    {
+      "versao": "0.15",
+      "data": "2026-12-06",
+      "resumo": "Página inicial com uma faixa de números (propostas na legislatura, entradas e encerradas nos últimos 30 dias, movimento nos últimos 7 dias), calculados a partir dos dados da Assembleia."
     }
   ],
   "textos": {

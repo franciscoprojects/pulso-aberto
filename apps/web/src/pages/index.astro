@@ -16,6 +16,11 @@ const FRASES = [
   'As mesmas regras de apresentação para todas as propostas e partidos.',
   'Em preparação: opinião do público, anónima e voluntária.',
 ];
+const antes = (n) => { const d = new Date(`${meta.max_data_fase}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
+const mov7 = indice.filter((x) => (x.data_ultima_fase ?? '') >= antes(7)).length;
+const novas30 = indice.filter((x) => (x.data_entrada ?? '') >= antes(30)).length;
+const decididas30 = indice.filter((x) => x.decisao && (x.decisao_data ?? x.data_ultima_fase ?? '') >= antes(30)).length;
+const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'entradas nos últimos 30 dias'], [mov7, 'com movimento nos últimos 7 dias'], [decididas30, 'encerradas nos últimos 30 dias']];
 ---
 <Base titulo="">
   <section class="hero" aria-labelledby="h-hero">
@@ -24,6 +29,7 @@ const FRASES = [
       <div class="slides">{FRASES.map((f, i) => <div class="slide" role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
       <div class="dots" id="dots" role="group" aria-label="Escolher frase" hidden></div>
     </section>
+    <dl class="numeros" aria-label={`Números até ${fmtData(meta.max_data_fase)}`}>{NUMEROS.map(([n, t]) => <div><dt>{t}</dt><dd>{n.toLocaleString('pt-PT')}</dd></div>)}</dl>
   </section>
 
   <div class="tabs" id="separadores" role="tablist" aria-label="Secções da página inicial" hidden>
@@ -90,6 +96,10 @@ const FRASES = [
 </Base>
 <style is:global>
   .hero h1 { font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); line-height:1.12; letter-spacing:-.025em; max-width:40rem; margin:.4rem 0 .6rem; }
+  .numeros { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:1.2rem 0 1.6rem; }
+  .numeros > div { display:flex; flex-direction:column-reverse; justify-content:flex-end; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.7rem .9rem; }
+  .numeros dt { font-size:.82rem; color:var(--mut); line-height:1.35; } .numeros dd { margin:0; font-size:1.7rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; font-variant-numeric:tabular-nums; }
+  @media (max-width: 40rem) { .numeros { grid-template-columns:repeat(2,minmax(0,1fr)); } .numeros dd { font-size:1.45rem; } }
   /* carrossel: frase simples + bolinhas; sem JavaScript as frases ficam todas visíveis em lista */
   .car { margin:0 0 1.1rem; } .car .slide p { margin:0; } .car .slide { margin:.2rem 0; font-size:clamp(1.05rem,3.6vw,1.3rem); line-height:1.35; font-weight:500; }
   .car.js .slides { display:grid; min-height:3.4rem; } .car.js .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transition:opacity .35s; } .car.js .slide.on { opacity:1; visibility:visible; }
