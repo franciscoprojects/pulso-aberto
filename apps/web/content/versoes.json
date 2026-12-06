@@ -75,6 +75,11 @@
       "versao": "0.15",
       "data": "2026-12-06",
       "resumo": "Página inicial com uma faixa de números (propostas na legislatura, entradas e encerradas nos últimos 30 dias, movimento nos últimos 7 dias), calculados a partir dos dados da Assembleia."
+    },
+    {
+      "versao": "0.16",
+      "data": "2026-12-06",
+      "resumo": "Em telemóvel, a faixa de números da página inicial passa a deslizar na horizontal, para as propostas aparecerem mais cedo no ecrã."
     }
   ],
   "textos": {
