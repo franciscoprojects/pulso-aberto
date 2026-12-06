@@ -12,9 +12,11 @@ const v = p.votacao;
 const base = `${p.tipo} ${p.numero ?? ''}. ${estado}. Proponentes: ${rotuloProponentes(p)}.`.replace(/\s+/g, ' ');
 const objeto = p.resumo?.texto?.replace(/\s+/g, ' ').trim();
 const descricao = objeto && base.length < 120 ? `${base} ${objeto}`.slice(0, 157).replace(/\s+\S*$/, '') + '…' : base;
+const tituloCompleto = `${p.tipo} ${p.numero ?? ''}: ${p.titulo}`.replace(/\s+/g, ' ');
+const tituloPagina = tituloCompleto.length <= 110 ? tituloCompleto : `${tituloCompleto.slice(0, 109).replace(/\s+\S*$/, '')}…`;
 const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos, v.partidos.flatMap((x) => x.posicoes.filter((q) => q.posicao === pos).map((q) => ({ partido: x.partido, n: q.n_deputados })))]).filter(([, l]) => l.length) : [];
 ---
-<Base migalhas={[['Propostas', '/'], [`${p.tipo} ${p.numero ?? ''}`.trim()]]} titulo={`${p.tipo} ${p.numero ?? ''}: ${p.titulo}`.slice(0, 110)} descricao={descricao}>
+<Base migalhas={[['Propostas', '/'], [`${p.tipo} ${p.numero ?? ''}`.trim()]]} titulo={tituloPagina} descricao={descricao}>
     <p><span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{estado}</span> <span class="mut">{p.tipo} {p.numero}</span></p>
   <h1>{p.titulo}</h1>
   <dl class="ficha">
