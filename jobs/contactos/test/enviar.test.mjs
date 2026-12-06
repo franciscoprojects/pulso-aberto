@@ -13,3 +13,10 @@ test('rejeita endereço inválido, corpo vazio e placeholder', () => {
   assert.throws(() => validar({ para: 'a@b.pt', assunto: 'a', corpo: ' ' }));
   assert.throws(() => validar({ para: 'a@b.pt', assunto: 'a', corpo: 'Olá [nome]' }));
 });
+
+import { mensagem } from '../notificar.mjs';
+test('mensagem do aviso: lote, número e destinatários', () => {
+  const lote = JSON.parse(readFileSync(new URL('../lote-1.json', import.meta.url), 'utf8'));
+  const m = mensagem(lote, 5);
+  assert.match(m, /2026-12-06-lote-1/); assert.match(m, /5 email/); assert.match(m, /ffms@ffms\.pt/);
+});

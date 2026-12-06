@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
     steps:
       - name: Exigir aprovação
         run: '[ "${{ inputs.aprovado_pelo_francisco }}" = "SIM" ] || { echo "::error::sem aprovação (escrever SIM)"; exit 1; }'
@@ -26,4 +28,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node jobs/contactos/enviar.mjs "${{ inputs.lote }}" --simular
-      - run: node jobs/contactos/enviar.mjs "${{ inputs.lote }}"
+      - name: Enviar
+        id: env
+        run: node jobs/contactos/enviar.mjs "${{ inputs.lote }}"
+      - name: Avisar no Telegram (só se saiu algum email)
+        if: success() && steps.env.outputs.enviados != '0'
+        run: node jobs/contactos/notificar.mjs "${{ inputs.lote }}" "${{ steps.env.outputs.enviados }}"
