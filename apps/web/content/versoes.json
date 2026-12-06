@@ -101,6 +101,11 @@
       "versao": "0.20",
       "data": "2026-12-06",
       "resumo": "Nova página «Novidades» com as propostas que tiveram movimento nos últimos 14 dias de dados, por dia, ligada ao menu e ao feed."
+    },
+    {
+      "versao": "0.21",
+      "data": "2026-12-06",
+      "resumo": "Alvos de toque de pelo menos 44 px nas ligações do rodapé, nas bolinhas do carrossel, nos seletores de ordenação e paginação e nas siglas do hemiciclo."
     }
   ],
   "textos": {

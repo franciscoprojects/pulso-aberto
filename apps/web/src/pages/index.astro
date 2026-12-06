@@ -104,8 +104,8 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .car { margin:0 0 1.1rem; } .car .slide p { margin:0; } .car .slide { margin:.2rem 0; font-size:clamp(1.05rem,3.6vw,1.3rem); line-height:1.35; font-weight:500; }
   .car.js .slides { display:grid; min-height:3.4rem; } .car.js .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transition:opacity .35s; } .car.js .slide.on { opacity:1; visibility:visible; }
   @media (min-width: 40rem) { .car.js .slides { min-height:2rem; } }
-  .car .dots { display:flex; margin:.15rem 0 0 -.3rem; } .car .dots[hidden] { display:none; }
-  .car .dots button { border:0; background:none; width:28px; height:28px; display:grid; place-items:center; cursor:pointer; padding:0; }
+  .car .dots { display:flex; margin:-.4rem 0 0 -.9rem; } .car .dots[hidden] { display:none; }
+  .car .dots button { border:0; background:none; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; padding:0; }
   .car .dots button::before { content:""; width:9px; height:9px; border-radius:99px; background:var(--ctl); opacity:.55; transition:all .2s; }
   .car .dots button:hover::before, .car .dots button:focus-visible::before { opacity:1; background:var(--pri); transform:scale(1.5); }
   .car .dots button[aria-current="true"]::before { background:var(--pri); opacity:1; width:22px; }
@@ -144,7 +144,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .chips button { white-space:nowrap; padding:.4rem .9rem; border-radius:999px; } .chips b { font-weight:700; }
   .chips button[aria-pressed="true"] { background:var(--sel); border-color:var(--pri); box-shadow:inset 0 0 0 1px var(--pri); font-weight:600; }
   .barra { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:.75rem; margin:.4rem 0 .2rem; } .barra #resumo { margin:0 0 .45rem; } .barra-dir { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:flex-end; max-width:100%; gap:.75rem; }
-  label.pp { flex-direction:row; align-items:center; gap:.5rem; white-space:nowrap; } label.pp select { min-height:40px; padding:.3rem .5rem; } #f-limpar { min-height:40px; margin-bottom:0; }
+  label.pp { flex-direction:row; align-items:center; gap:.5rem; white-space:nowrap; } label.pp select { min-height:44px; padding:.3rem .5rem; } #f-limpar { min-height:44px; margin-bottom:0; }
   .lista { list-style:none; padding:0; margin:.5rem 0; display:grid; gap:.6rem; }
   .lista li { position:relative; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.9rem 1.1rem 1rem; transition:border-color .15s ease, box-shadow .15s ease; }
   .lista li:hover, .lista li:focus-within { border-color:var(--pri); box-shadow:0 1px 0 var(--pri); }
