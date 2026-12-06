@@ -80,6 +80,11 @@
       "versao": "0.16",
       "data": "2026-12-06",
       "resumo": "Em telemóvel, a faixa de números da página inicial passa a deslizar na horizontal, para as propostas aparecerem mais cedo no ecrã."
+    },
+    {
+      "versao": "0.17",
+      "data": "2026-12-06",
+      "resumo": "A página «Os partidos em números» passa a abrir com o hemiciclo dos 230 lugares e a mostrar os 11 blocos em cartões com uma frase sobre cada um."
     }
   ],
   "textos": {
