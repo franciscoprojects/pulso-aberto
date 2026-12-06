@@ -5,7 +5,7 @@ import cfg from '../../site.config.json';
 const canonico = new URL(Astro.url.pathname, Astro.site ?? 'https://pulsoaberto.pt').href;
 const { titulo, migalhas, descricao = 'As propostas da Assembleia da República em linguagem clara: fase, proponentes e votação por partido, com ligação ao registo oficial.' } = Astro.props;
 const caminho = Astro.url.pathname;
-const ativo = (h) => (h === '/' ? caminho === '/' || caminho.startsWith('/p/') : caminho.startsWith(h));
+const ativo = (h) => (h === '/' ? caminho === '/' || caminho.startsWith('/p/') : h === '/partidos-em-numeros/' ? caminho.startsWith(h) || caminho.startsWith('/partidos/') : caminho.startsWith(h));
 const trilho = migalhas ?? (caminho === '/' ? null : [['Início', '/'], [titulo || '']]);
 const completo = titulo ? `${titulo} · Pulso Aberto` : 'Pulso Aberto';
 const base = (Astro.site?.href ?? 'https://pulsoaberto.pt/').replace(/\/$/, '');
