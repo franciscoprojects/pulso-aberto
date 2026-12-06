@@ -85,6 +85,11 @@
       "versao": "0.17",
       "data": "2026-12-06",
       "resumo": "A página «Os partidos em números» passa a abrir com o hemiciclo dos 230 lugares e a mostrar os 11 blocos em cartões com uma frase sobre cada um."
+    },
+    {
+      "versao": "0.18",
+      "data": "2026-12-06",
+      "resumo": "Uma página por grupo parlamentar (por exemplo /partidos/PS/) com os lugares, o número de iniciativas por estado e as mais recentes, igual para todos os grupos; as siglas do hemiciclo em «Os partidos em números» abrem essas páginas."
     }
   ],
   "textos": {

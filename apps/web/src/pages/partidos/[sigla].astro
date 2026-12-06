@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { iniciativas, meta } from '../../lib/dados.js';
+import { LUGARES, pt } from '../../lib/estatisticas.js';
+import { NAO_MEDE } from '../../lib/estatisticas-textos.js';
+import { rotuloEstado, chaveEstado, fmtData, consulta, ESTADO_FILTRO } from '../../lib/etiquetas.js';
+// Nomes oficiais dos grupos/partidos com representação na XVII Legislatura (siglas como nos dados abertos da AR).
+const NOMES = { BE: 'Bloco de Esquerda', PCP: 'Partido Comunista Português', L: 'Livre', PAN: 'Pessoas-Animais-Natureza', JPP: 'Juntos Pelo Povo', PS: 'Partido Socialista', PSD: 'Partido Social Democrata', IL: 'Iniciativa Liberal', 'CDS-PP': 'CDS - Partido Popular', CH: 'Chega' };
+export function getStaticPaths() { return Object.keys(LUGARES).map((sigla) => ({ params: { sigla } })); }
+const { sigla } = Astro.params;
+const itens = iniciativas.filter((p) => (p.gps ?? []).includes(sigla)).sort((a, b) => (b.data_ultima_fase ?? '').localeCompare(a.data_ultima_fase ?? '') || b.id.localeCompare(a.id));
+const conta = (k) => itens.filter((p) => chaveEstado(p.marco, p.decisao) === k).length;
+const estados = ESTADO_FILTRO.map(([k, t]) => [k, t, conta(k)]).filter(([, , n]) => n > 0);
+const recentes = itens.slice(0, 15);
+const lugares = LUGARES[sigla];
+const nome = NOMES[sigla] ?? sigla;
+---
+<Base migalhas={[['Início', '/'], ['Os partidos em números', '/partidos-em-numeros/'], [sigla]]} titulo={`${sigla}: iniciativas na XVII Legislatura`} descricao={`${nome} (${sigla}): ${itens.length} iniciativas apresentadas na XVII Legislatura, com estado e ligação ao registo oficial da Assembleia da República.`}>
+  <article class="texto">
+    <h1>{sigla} <span class="mut sub">{nome}</span></h1>
+    <p class="mut">{lugares} {lugares === 1 ? 'lugar' : 'lugares'} na Assembleia da República (de 230). Iniciativas em que {sigla} figura como autor, incluindo as apresentadas em coautoria; dados até {fmtData(meta.max_data_fase)}, consultados em {consulta(meta).texto}. A mesma página e as mesmas regras existem para todos os partidos com representação, pela ordem do hemiciclo (convenção nossa, não é classificação política).</p>
+    <dl class="numeros-p" aria-label={`Iniciativas de ${sigla} por estado`}>
+      <div><dt>apresentadas na legislatura</dt><dd>{pt(itens.length)}</dd></div>
+      {estados.map(([k, t, n]) => <div><dt>{t.toLowerCase()}</dt><dd>{pt(n)}</dd></div>)}
+    </dl>
+    <p class="card aviso-bloco"><strong>O que isto não mede.</strong> {NAO_MEDE}</p>
+    <h2>Iniciativas mais recentes</h2>
+    {recentes.length === 0 ? <p class="mut">Não há iniciativas deste grupo nos dados consultados.</p> : <>
+      <ul class="lista-p">{recentes.map((p) => <li><div class="li-topo"><span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{rotuloEstado(p.marco, p.decisao)}</span> <span class="mut pequeno">{p.tipo} {p.numero}</span></div><p class="t"><a href={`/p/${p.id}/`}>{p.titulo}</a></p><p class="mut pequeno">Última fase: {fmtData(p.data_ultima_fase)}</p></li>)}</ul>
+      <p><a href={`/?autor=${encodeURIComponent(sigla)}`}>Explorar as {pt(itens.length)} {itens.length === 1 ? 'iniciativa' : 'iniciativas'} de {sigla} com filtros</a></p></>}
+    <p><a href="/partidos-em-numeros/posicoes/">Como votam os grupos</a> · <a href="/partidos-em-numeros/">Os partidos em números</a></p>
+  </article>
+</Base>
+<style is:global>
+  .sub { font-size:.55em; font-weight:500; letter-spacing:0; display:block; margin-top:.2rem; }
+  .numeros-p { display:grid; grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr)); gap:.6rem; margin:1.2rem 0; max-width:none; }
+  .numeros-p > div { display:flex; flex-direction:column-reverse; justify-content:flex-end; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.6rem .85rem; }
+  .numeros-p dt { font-size:.82rem; color:var(--mut); line-height:1.3; } .numeros-p dd { margin:0; font-size:1.6rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .lista-p { list-style:none; padding:0; display:grid; gap:.5rem; max-width:none; }
+  .lista-p li { position:relative; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.75rem 1rem; transition:border-color .15s ease; } .lista-p li:hover, .lista-p li:focus-within { border-color:var(--pri); }
+  .lista-p .t { margin:.4rem 0 .2rem; font-weight:600; line-height:1.4; } .lista-p .t a { color:var(--fg); text-decoration:none; } .lista-p .t a::after { content:""; position:absolute; inset:0; border-radius:12px; } .lista-p .t a:hover { text-decoration:underline; }
+  .lista-p li:has(a:focus-visible) { outline:3px solid var(--pri); outline-offset:2px; } .lista-p a:focus-visible { outline:none; }
+  .lista-p p { max-width:none; } .lista-p .pequeno { margin:0; }
+</style>
