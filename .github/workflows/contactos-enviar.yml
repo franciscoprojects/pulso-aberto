@@ -1,0 +1,29 @@
+name: contactos-enviar
+# Envia um lote de contactos institucionais (jobs/contactos/lote-*.json) de contacto@pulsoaberto.pt via Brevo. Só por disparo manual e só com a aprovação expressa do Francisco (escrever SIM). Sem agendamento.
+on:
+  workflow_dispatch:
+    inputs:
+      lote:
+        description: "Ficheiro do lote, ex.: jobs/contactos/lote-1.json"
+        required: true
+        default: jobs/contactos/lote-1.json
+      aprovado_pelo_francisco:
+        description: "Escrever SIM só depois do OK expresso do Francisco a este lote"
+        required: true
+        default: "NAO"
+permissions:
+  contents: read
+concurrency: contactos-enviar
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    env:
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+    steps:
+      - name: Exigir aprovação
+        run: '[ "${{ inputs.aprovado_pelo_francisco }}" = "SIM" ] || { echo "::error::sem aprovação (escrever SIM)"; exit 1; }'
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node jobs/contactos/enviar.mjs "${{ inputs.lote }}" --simular
+      - run: node jobs/contactos/enviar.mjs "${{ inputs.lote }}"
