@@ -121,7 +121,6 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .filtros { display:grid; gap:.6rem; }
   .grelha { display:grid; gap:.6rem; grid-template-columns:repeat(2,minmax(0,1fr)); } .mais .grelha { padding:.2rem 0 .4rem; }
   /* telemóvel: Proponente e Tipo lado a lado e espaços menores, para as propostas aparecerem mais cedo */
-  @media (max-width: 40rem) { .numeros { margin:.5rem -16px .7rem; } .car { margin-bottom:.4rem; } .hero h1 { margin:.2rem 0 .4rem; } .barra { gap:.3rem; } .barra-dir { gap:.5rem; justify-content:flex-start; } .chips { margin-top:.4rem; } .grelha { gap:.4rem; } }
   .grelha .largo { grid-column:1/-1; } .datas { display:grid; gap:.6rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
   label, .campo { display:flex; flex-direction:column; font-size:.9rem; gap:.25rem; min-width:0; }
   input, select, button { font:inherit; padding:.45rem .55rem; border:1px solid var(--ctl); border-radius:6px; background:var(--card); color:var(--fg); max-width:100%; min-height:44px; }
@@ -161,4 +160,5 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .pag { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem; margin:.9rem 0; } .pag[hidden] { display:none; }
   .pag button { min-width:44px; padding:.4rem .9rem; } .pag button:disabled { opacity:.45; cursor:default; } .pag .atual { padding:0 .5rem; color:var(--mut); }
   #p-propostas:focus, #p-a-seguir:focus, #resumo:focus { outline:none; }
+  @media (max-width: 40rem) { .numeros { margin:.5rem -16px .7rem; scroll-padding:0 16px; } .car { margin-bottom:.4rem; } .hero h1 { margin:.2rem 0 .4rem; } .barra { gap:.3rem; } .barra-dir { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:.5rem; } label.pp { flex-direction:column; align-items:stretch; gap:.15rem; } label.pp select { width:100%; } #f-limpar { grid-column:1/-1; } .tabs [role="tab"] { padding:.5rem .3rem; font-size:.95rem; } .tabs { margin-bottom:.6rem; } .chips { margin-top:.4rem; } .grelha { gap:.4rem; } }
 </style>
