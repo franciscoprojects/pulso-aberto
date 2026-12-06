@@ -65,6 +65,11 @@
       "versao": "0.13",
       "data": "2026-12-06",
       "resumo": "Primeira fase do refinamento visual: tipo de letra Inter (alojado no próprio site), hierarquia tipográfica mais clara, cartões de proposta mais limpos e clicáveis por inteiro, percurso da proposta em linha do tempo e votação por partido em etiquetas."
+    },
+    {
+      "versao": "0.14",
+      "data": "2026-12-06",
+      "resumo": "Páginas de proposta com votação: hemiciclo de 230 lugares que mostra a posição de cada partido (a favor, contra, abstenção), numa só cor e com formas diferentes, para além da lista de partidos."
     }
   ],
   "textos": {
