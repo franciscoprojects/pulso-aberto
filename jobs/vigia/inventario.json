@@ -13,6 +13,7 @@
     "instagram-previa.yml": { "descricao": "Pré-visualização do post no Telegram ~2 h antes (sem efeito até jobs/aprovacao/config.json ter ativo=true); vários crons redundantes", "tolerancia_h": 4, "crons_redundantes": true, "alerta_proprio": true },
     "instagram-reel-publicar.yml": { "descricao": "Publica Reels aprovados por OK no Telegram (sem OK nunca publica); 3 crons por hora redundantes", "tolerancia_h": 4, "crons_redundantes": true, "alerta_proprio": true },
     "ar-diario.yml": { "descricao": "Acompanhamento diário da AR: compara com o site e pede novo deploy se houver mudanças (3 crons por dia, só leitura)", "tolerancia_h": 4, "crons_redundantes": true },
+    "contactos-vigia.yml": { "descricao": "Vigia diária dos envios do Brevo (devoluções, queixas, bloqueios)", "tolerancia_h": 8, "alerta_proprio": true },
     "aprovacao-comentarios.yml": { "descricao": "Passa os comentários escritos no Telegram para issues (etiqueta revisao-post)", "tolerancia_h": 4, "alerta_proprio": true }
   },
   "sites": [
