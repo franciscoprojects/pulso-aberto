@@ -42,7 +42,15 @@ jobs:
         run: npx wrangler deploy
       - name: Verificar versões online (rodapé, /versao e textos = content/versoes.json)
         working-directory: apps/web
-        run: node scripts/verificar-publicado.mjs https://pulsoaberto.pt
+        run: |
+          # A Cloudflare pode demorar alguns segundos a servir a versão nova: até 6 tentativas, 15 s entre elas.
+          # Uma diferença real continua a falhar o passo no fim das tentativas.
+          for i in 1 2 3 4 5 6; do
+            if node scripts/verificar-publicado.mjs https://pulsoaberto.pt; then exit 0; fi
+            echo "versões ainda não coincidem (tentativa $i/6)"
+            [ "$i" -lt 6 ] && sleep 15
+          done
+          exit 1
       - name: Verificar publicação (sem cookies, páginas e índice acessíveis)
         run: |
           set -eu
