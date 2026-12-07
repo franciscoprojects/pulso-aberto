@@ -5,6 +5,12 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#38;/g, '&');
 
 export class EstruturaAlterada extends Error {}
 
+/** Resumo curto da resposta (para diagnosticar bloqueios/páginas de manutenção sem expor dados). */
+export function diagnostico(res, corpo) {
+  const trecho = corpo.replace(/\s+/g, ' ').slice(0, 160);
+  return `HTTP ${res.status}, ${res.headers.get('content-type') ?? '?'}, ${corpo.length} bytes, titulo/inicio: ${trecho}`;
+}
+
 /** Devolve a página da legislatura (HTML e URL) onde estão as ligações dos ficheiros abertos. */
 export async function paginaLegislatura(leg, fetchFn = fetch) {
   const r1 = await fetchFn(START, { headers: { 'user-agent': UA } });
@@ -24,7 +30,7 @@ export async function descobrirUrl(leg, fetchFn = fetch) {
   if (!r1.ok) throw new Error(`pagina inicial HTTP ${r1.status}`);
   const h1 = await r1.text();
   const m1 = h1.match(new RegExp(`<a[^>]+href="([^"]+)"[^>]*>\\s*(?:<[^>]+>\\s*)*${leg}\\s+Legislatura`, 'i'));
-  if (!m1) throw new EstruturaAlterada(`ligacao "${leg} Legislatura" nao encontrada`);
+  if (!m1) throw new EstruturaAlterada(`ligacao "${leg} Legislatura" nao encontrada (${diagnostico(r1, h1)})`);
   const url2 = new URL(decode(m1[1]), START).toString();
   const r2 = await fetchFn(url2, { headers: { 'user-agent': UA } });
   if (!r2.ok) throw new Error(`pagina legislatura HTTP ${r2.status}`);
