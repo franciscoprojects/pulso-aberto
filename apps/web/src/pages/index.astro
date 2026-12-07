@@ -127,6 +127,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   input[type="date"] { min-width:0; width:100%; }
   button { cursor:pointer; } button[hidden] { display:none; }
   summary { cursor:pointer; min-height:44px; display:flex; align-items:center; color:var(--pri); }
+  details.mais > summary { display:inline-flex; gap:.5rem; padding:.3rem .9rem; border:1px solid var(--ctl); border-radius:6px; color:var(--fg); background:var(--card); } details.mais > summary::after { content:"▾"; content:"▾" / ""; color:var(--pri); } details.mais[open] > summary::after { content:"▴"; content:"▴" / ""; }
   .atalhos { display:flex; flex-wrap:wrap; gap:.5rem; } .atalhos button { border-radius:999px; padding:.4rem .9rem; }
   /* multisseleção: botão + painel de caixas de seleção */
   .multi { position:relative; }
