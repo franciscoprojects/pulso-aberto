@@ -3,6 +3,10 @@ export const UA = 'Mozilla/5.0 (compatible; PulsoAbertoIngest/0.2; +https://gith
 const START = 'https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx';
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#38;/g, '&');
 
+const PAGINAS_CONHECIDAS = {
+  XVII: '/Cidadania/Paginas/DAIniciativas.aspx?t=57465a4a5353424d5a576470633278686448567959513d3d&Path=02d532a0-1048-4df4-8c96-9529d9e57f1b',
+};
+
 export class EstruturaAlterada extends Error {}
 
 /** Resumo curto da resposta (para diagnosticar bloqueios/páginas de manutenção sem expor dados). */
@@ -30,8 +34,13 @@ export async function descobrirUrl(leg, fetchFn = fetch) {
   if (!r1.ok) throw new Error(`pagina inicial HTTP ${r1.status}`);
   const h1 = await r1.text();
   const m1 = h1.match(new RegExp(`<a[^>]+href="([^"]+)"[^>]*>\\s*(?:<[^>]+>\\s*)*${leg}\\s+Legislatura`, 'i'));
-  if (!m1) throw new EstruturaAlterada(`ligacao "${leg} Legislatura" nao encontrada (${diagnostico(r1, h1)})`);
-  const url2 = new URL(decode(m1[1]), START).toString();
+  let url2;
+  if (m1) url2 = new URL(decode(m1[1]), START).toString();
+  else if (PAGINAS_CONHECIDAS[leg]) {
+    // A AR serve por vezes a página inicial sem a lista de legislaturas: usa a última ligação conhecida.
+    console.warn(`aviso: ligacao "${leg} Legislatura" ausente (${diagnostico(r1, h1)}); a usar ligacao conhecida`);
+    url2 = new URL(PAGINAS_CONHECIDAS[leg], START).toString();
+  } else throw new EstruturaAlterada(`ligacao "${leg} Legislatura" nao encontrada (${diagnostico(r1, h1)})`);
   const r2 = await fetchFn(url2, { headers: { 'user-agent': UA } });
   if (!r2.ok) throw new Error(`pagina legislatura HTTP ${r2.status}`);
   const h2 = await r2.text();
