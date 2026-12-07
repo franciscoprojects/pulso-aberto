@@ -141,6 +141,16 @@
       "versao": "0.28",
       "data": "2026-12-07",
       "resumo": "Lista de propostas com a data da última fase à direita em computador, votação na proposta com hemiciclo e partidos lado a lado, e mensagem própria quando os filtros não encontram nada."
+    },
+    {
+      "versao": "0.29",
+      "data": "2026-12-07",
+      "resumo": "Em «Os partidos em números», as siglas do hemiciclo voltam a ter espaço antes do número de lugares e passam a ter aspeto de ligação (borda), e a legenda deixa de ocupar a largura toda."
+    },
+    {
+      "versao": "0.30",
+      "data": "2026-12-07",
+      "resumo": "Os cartões das páginas «Novidades» e de cada partido passam a ocupar a mesma largura que na página inicial."
     }
   ],
   "textos": {
