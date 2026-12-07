@@ -126,6 +126,11 @@
       "versao": "0.25",
       "data": "2026-12-06",
       "resumo": "Anel de foco do teclado também nas secções expansíveis («Mais filtros», glossário), com o mesmo estilo dos restantes controlos."
+    },
+    {
+      "versao": "0.26",
+      "data": "2026-12-07",
+      "resumo": "Cabeçalho deixa de transbordar em tablet (menu em duas linhas até 896 px), bolinhas do carrossel alinhadas com o texto, e teste automático de alinhamento em 8 larguras e nos dois temas."
     }
   ],
   "textos": {
