@@ -1,5 +1,5 @@
 // Descoberta do URL do ficheiro de iniciativas da AR (nunca guardado; obtido a cada execução).
-export const UA = 'PulsoAberto-ingest/0.1 (+https://github.com/franciscoprojects/pulso-aberto)';
+export const UA = 'Mozilla/5.0 (compatible; PulsoAbertoIngest/0.2; +https://github.com/franciscoprojects/pulso-aberto)';
 const START = 'https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx';
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#38;/g, '&');
 
