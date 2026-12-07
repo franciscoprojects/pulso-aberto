@@ -53,6 +53,10 @@ test('recuperação: falha antiga seguida de sucesso não alerta', () => {
   const rs = [run('2026-12-01T06:30:00Z'), run('2026-12-01T06:00:00Z', { conclusion: 'failure' })];
   assert.deepEqual(avaliar({ ...base, agora: U('2026-12-01T07:00:00Z'), workflows: wf(), runs: { 'a.yml': rs } }).problemas, []);
 });
+test('recuperação: falha agendada seguida de re-execução manual com sucesso na main não alerta', () => {
+  const rs = [run('2026-12-01T06:30:00Z', { event: 'workflow_dispatch' }), run('2026-12-01T06:00:00Z', { conclusion: 'failure' })];
+  assert.deepEqual(avaliar({ ...base, agora: U('2026-12-01T07:00:00Z'), workflows: wf(), runs: { 'a.yml': rs } }).problemas, []);
+});
 test('alerta_proprio não duplica falhas; workflow desativado alerta; site em baixo alerta', () => {
   const w = [{ ficheiro: 'b.yml', crons: [], estado: 'active' }, { ficheiro: 'a.yml', crons: [], estado: 'disabled_inactivity' }];
   const r = avaliar({ ...base, agora: U('2026-12-01T07:00:00Z'), workflows: w, runs: { 'b.yml': [run('2026-12-01T06:00:00Z', { conclusion: 'failure' })] }, sites: [{ url: 'https://x/', ok: false, detalhe: 'HTTP 522' }] });
