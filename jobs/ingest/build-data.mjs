@@ -20,7 +20,7 @@ for (let tentativa = 1; tentativa <= 4; tentativa++) {
     if (!res.ok) throw new Error(`download HTTP ${res.status}`);
     buf = Buffer.from(await res.arrayBuffer());
     const txt = buf.toString('utf8');
-    if (txt.trimStart().startsWith('<')) throw new Error('a AR devolveu HTML em vez de JSON');
+    if (txt.trimStart().startsWith('<')) throw new Error(`a AR devolveu HTML em vez de JSON (${url.replace(/^https?:\/\/[^/]+/, '').slice(0, 120)}; HTTP ${res.status}, ${res.headers.get('content-type') ?? '?'}, ${txt.length} bytes: ${txt.replace(/\s+/g, ' ').slice(0, 200)})`);
     todos = JSON.parse(txt).filter((i) => i.IniLeg === leg);
     break;
   } catch (e) {
