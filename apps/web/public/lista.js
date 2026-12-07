@@ -173,14 +173,18 @@
     FAC.forEach(function (f) { atualizarMulti(multis[f.k], q); });
     L.slice(ini, fim).forEach(function (r) {
       var li = document.createElement('li'), sc = r.d || 'em_curso';
-      li.innerHTML = '<div class="li-topo"><span class="selo ' + sc + '"></span><span class="tipo"></span></div><h3><a></a></h3><p class="meta"><span class="m-prop"></span><span class="m-ent"></span><span class="m-fase"></span><span class="m-com"></span></p>';
+      li.innerHTML = '<div class="li-data"><span class="rot">Última fase</span><time></time></div><div class="li-topo"><span class="selo ' + sc + '"></span><span class="tipo"></span></div><h3><a></a></h3><p class="meta"><span class="m-prop"></span><span class="m-ent"></span><span class="m-fase"></span><span class="m-com"></span></p>';
       li.querySelector('.selo').textContent = estado(r); li.querySelector('.tipo').textContent = r.t + ' ' + (r.n || '');
       var a = li.querySelector('a'); a.href = '/p/' + r.id + '/'; a.textContent = r.ti.replace(/\s+/g, ' ').trim();
       li.querySelector('.m-prop').textContent = 'Proponentes: ' + (r.a.length ? r.a.join(', ') : 'não indicado');
-      li.querySelector('.m-ent').textContent = 'Entrada: ' + data(r.e); li.querySelector('.m-fase').textContent = 'Última fase: ' + data(r.u);
+      li.querySelector('.m-ent').textContent = 'Entrada: ' + data(r.e); li.querySelector('.li-data time').textContent = data(r.u); li.querySelector('.m-fase').textContent = 'Última fase: ' + data(r.u);
       var c = li.querySelector('.m-com'); if (r.c) c.textContent = r.c; else c.remove();
       frag.appendChild(li);
     });
+    if (!L.length && !invertido) {
+      var vz = document.createElement('li'); vz.className = 'vazio';
+      vz.innerHTML = '<p><strong>Sem resultados.</strong></p><p class="mut">Experimente «Limpar filtros», escolher «Todas» nos estados ou procurar por outra palavra.</p>'; frag.appendChild(vz);
+    }
     ul.innerHTML = ''; ul.appendChild(frag);
     var filtrado = L.length !== dados.length;
     el('resumo').textContent = invertido ? 'A data inicial é posterior à data final.'

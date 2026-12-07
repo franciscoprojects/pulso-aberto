@@ -149,11 +149,19 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .lista { list-style:none; padding:0; margin:.5rem 0; display:grid; gap:.6rem; }
   .lista li { position:relative; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.9rem 1.1rem 1rem; transition:border-color .15s ease, box-shadow .15s ease; }
   .lista li:hover, .lista li:focus-within { border-color:var(--pri); box-shadow:0 1px 0 var(--pri); }
+  .li-data { display:none; }
+  @media (min-width: 48rem) {
+    .lista li:not(.vazio) { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:1.5rem; align-items:start; }
+    .lista li > :not(.li-data) { grid-column:1; }
+    .lista .li-data { display:flex; flex-direction:column; align-items:flex-end; grid-column:2; grid-row:1 / span 3; text-align:right; font-size:.85rem; color:var(--mut); } .lista .li-data time { font-size:.95rem; font-weight:600; color:var(--fg); font-variant-numeric:tabular-nums; }
+    .lista .m-fase { display:none; }
+  }
   .li-topo { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem .6rem; font-size:.85rem; color:var(--mut); }
   .lista h3 { font-size:1.08rem; font-weight:600; letter-spacing:-.008em; margin:.45rem 0 .5rem; line-height:1.4; max-width:46rem; }
   .lista h3 a { color:var(--fg); text-decoration:none; }
   .lista h3 a::after { content:""; position:absolute; inset:0; border-radius:12px; } /* cartão inteiro clicável */
   .lista h3 a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+  .lista .vazio { background:var(--card); border:1px dashed var(--ctl); border-radius:12px; padding:1.2rem 1.2rem 1.4rem; text-align:left; } .lista .vazio:hover, .lista .vazio:focus-within { border-color:var(--ctl); box-shadow:none; } .lista .vazio p { margin:0 0 .5rem; }
   .lista h3 a:focus-visible { outline:none; } .lista li:has(h3 a:focus-visible) { outline:3px solid var(--pri); outline-offset:2px; }
   .meta { display:flex; flex-wrap:wrap; gap:.15rem 0; margin:0; font-size:.86rem; color:var(--mut); line-height:1.5; }
   .meta span + span::before { content:"·"; margin:0 .55rem; opacity:.7; }
