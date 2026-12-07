@@ -4,7 +4,7 @@ const FALHAS = new Set(['failure', 'timed_out', 'startup_failure']);
 const H = 3600e3;
 
 // Decide se uma execução conta para vigiar: agendada, ou push/dispatch na branch principal.
-const relevante = (r, principal) => r.event === 'schedule' || (r.event === 'push' && r.head_branch === principal);
+const relevante = (r, principal) => r.event === 'schedule' || ((r.event === 'push' || r.event === 'workflow_dispatch') && r.head_branch === principal);
 
 /**
  * Função pura. Devolve { problemas: [{chave, texto}], linhas: [{ficheiro, descricao, esperado, ultima, estado}] }.
