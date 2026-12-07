@@ -136,6 +136,11 @@
       "versao": "0.27",
       "data": "2026-12-07",
       "resumo": "Acabamento: «Mais filtros» com aspeto de controlo e seta, hemiciclo maior nas propostas, linha do percurso contínua e ligações do rodapé mais compactas em computador (44 px mantidos em ecrãs táteis)."
+    },
+    {
+      "versao": "0.28",
+      "data": "2026-12-07",
+      "resumo": "Lista de propostas com a data da última fase à direita em computador, votação na proposta com hemiciclo e partidos lado a lado, e mensagem própria quando os filtros não encontram nada."
     }
   ],
   "textos": {
