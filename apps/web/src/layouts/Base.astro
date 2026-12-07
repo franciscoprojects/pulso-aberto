@@ -95,11 +95,12 @@ const grupos = [
     header.site nav a[aria-current="page"] { font-weight:600; }
     header.site nav a[aria-current="page"]::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--pri); }
     header.site nav a:first-child[aria-current="page"]::after { left:0; } .so-largo { display:none; }
-    @media (min-width: 40rem) {
+    @media (min-width: 56rem) {
       header.site .wrap { flex-wrap:nowrap; padding-top:16px; padding-bottom:16px; } img.logo, header.site a.marca { height:48px; } .topo { height:48px; order:3; margin-left:12px; }
       header.site nav { order:2; width:auto; margin:0 0 0 auto; border-top:0; overflow:visible; height:48px; } header.site nav a { min-height:48px; } header.site nav a:first-child { padding-left:12px; } header.site nav a:last-child { padding-right:12px; }
-      header.site nav a[aria-current="page"]::after, header.site nav a:first-child[aria-current="page"]::after { left:12px; right:12px; bottom:2px; } .so-largo { display:inline; } .so-estreito { display:none; }
+      header.site nav a[aria-current="page"]::after, header.site nav a:first-child[aria-current="page"]::after { left:12px; right:12px; bottom:2px; }
     }
+    @media (min-width: 64rem) { .so-largo { display:inline; } .so-estreito { display:none; } }
     .migalhas { font-size:.9rem; color:var(--mut); margin:0 0 .75rem; } .migalhas ol { list-style:none; display:flex; flex-wrap:wrap; gap:.25rem .5rem; padding:0; margin:0; }
     .migalhas li + li::before { content:"›"; margin-right:.5rem; color:var(--mut); }
     main { padding: 1.5rem 0 3rem; }

@@ -18,3 +18,22 @@ jobs:
       - name: Validar migrações SQL
         run: |
           for d in ref votos; do cat migrations/$d/*.sql | sqlite3 :memory: && echo "migrações $d ok"; done
+  layout:
+    # Mede o alinhamento do site (margens e transbordos) em várias larguras e nos dois temas.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Instalar Playwright (só para este teste)
+        working-directory: apps/web
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Construir o site com dados de exemplo e medir
+        working-directory: apps/web
+        run: |
+          node scripts/fixture.mjs
+          npm run build
+          node scripts/layout-check.mjs

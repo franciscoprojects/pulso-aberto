@@ -27,7 +27,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
     <h1 id="h-hero">O que se decide no Parlamento, em linguagem clara.</h1>
     <section class="car" id="car" aria-roledescription="carrossel" aria-label="Objetivos da plataforma">
       <div class="slides">{FRASES.map((f, i) => <div class="slide" role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
-      <div class="dots" id="dots" role="group" aria-label="Escolher frase" hidden></div>
+      <div class="dots" id="dots" data-sangra role="group" aria-label="Escolher frase" hidden></div>
     </section>
     <dl class="numeros" aria-label={`Números até ${fmtData(meta.max_data_fase)}`}>{NUMEROS.map(([n, t]) => <div><dt>{t}</dt><dd>{n.toLocaleString('pt-PT')}</dd></div>)}</dl>
   </section>
@@ -104,7 +104,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .car { margin:0 0 1.1rem; } .car .slide p { margin:0; } .car .slide { margin:.2rem 0; font-size:clamp(1.05rem,3.6vw,1.3rem); line-height:1.35; font-weight:500; }
   .car.js .slides { display:grid; min-height:3.4rem; } .car.js .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transition:opacity .35s; } .car.js .slide.on { opacity:1; visibility:visible; }
   @media (min-width: 40rem) { .car.js .slides { min-height:2rem; } }
-  .car .dots { display:flex; margin:-.4rem 0 0 -.9rem; } .car .dots[hidden] { display:none; }
+  .car .dots { display:flex; margin:-.4rem 0 0 -11px; } .car .dots[hidden] { display:none; }
   .car .dots button { border:0; background:none; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; padding:0; }
   .car .dots button::before { content:""; width:9px; height:9px; border-radius:99px; background:var(--ctl); opacity:.55; transition:all .2s; }
   .car .dots button:hover::before, .car .dots button:focus-visible::before { opacity:1; background:var(--pri); transform:scale(1.5); }
