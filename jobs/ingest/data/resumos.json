@@ -15332,6 +15332,13 @@
   "truncado": true,
   "regra": 2
  },
+ "377475": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255304e44686b4e7a557a4c545577595441744e4755784d4330344d6d597a4c5459354f44466d4d6d49304e446c684d53356b62324e34&fich=e448d753-50a0-4e10-82f3-6981f2b449a1.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei reconhece e regula a figura do animal comunitário e prevê a criação de parques de matilhas e possibilidade de realização extraordinária de programas de esterilização em canídeos que se encontrem em situação de errância, procedendo à primeira alteração à Lei n.º 27/2016, de 23 de agosto, à décima alteração ao Decreto-Lei n.º 276/2001, de 17 de 5 https://www.campeaoprovincias.pt/noticia/camara-de-coimbra-pede-alteracao-de-lei-para-poder-esterilizarcaes-errantes outubro, à terceira alteração ao Decreto-Lei n.º 82/2019, de 27 de junho, e à terceira alteração ao Decreto-Lei n.º 314/2003, de 17 de dezembro.",
+  "truncado": false,
+  "regra": 2
+ },
  "377476": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68684d7a5a694e545a6b4c5759774e7a51744e44526b4e5330354f5463784c5459304e6a6c6b4e3249794d7a517a5969356b62324e34&fich=8a36b56d-f074-44d5-9971-6469d7b2343b.docx&Inline=true",
   "tipo": "objeto",
@@ -15341,6 +15348,11 @@
  },
  "377478": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b775a4459344f544e6b4c5445345a4449744e475533597930344d6a51784c57526d5a5451325a57466c4e5463315a53356b62324e34&fich=90d6893d-18d2-4e7c-8241-dfe46eae575e.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "377479": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63784d546c6b4e6d46684c544e694d4445744e475a6c4f5331695a4749784c575a6c4d7a4d334e47526c4f5452695a53356b62324e34&fich=7119d6aa-3b01-4fe9-bdb1-fe3374de94be.docx&Inline=true",
   "nulo": true,
   "regra": 2
  },
@@ -15362,6 +15374,27 @@
  "377484": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324578597a55354d574a6c4c5463325a4759744e444d314f5330344d7a6b334c5756684e5745354d7a5534596a67315969356b62324e34&fich=a1c591be-76df-4359-8397-ea5a9358b85b.docx&Inline=true",
   "nulo": true,
+  "regra": 2
+ },
+ "377486": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67334e6d45324e4445354c5445344e3245744e444d30595331694d57566d4c575a6c4e444e684e57526d4e6a566b5953356b62324e34&fich=876a6419-187a-434a-b1ef-fe43a5df65da.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei procede à primeira alteração da Lei n.º 27/2016, de 23 de Agosto.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377487": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51794d544d304d54566c4c54517a4e5751744e4459775a4331694e47466b4c54566c5a546b354f4749344d4745304e43356b62324e34&fich=4213415e-435d-460d-b4ad-5ee998b80a44.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei procede: a) à quarta alteração ao Estatuto do Cuidador Informal, aprovado em anexo à Lei n.º 100/2019, de 6 de setembro, e alterado pela Lei n.º 20/2024, de 8 de fevereiro, Decreto-Lei n.º 86/2024, de 6 de novembro e Decreto-Lei n.º 138/2025, de 29 de dezembro; b) à alteração ao Código do Trabalho, aprovado em anexo à Lei n.° 7/2009, de 12 de fevereiro.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377488": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42684e6d517a4d6a4d774c5451785a5459744e444d344f5330355a6a51314c5463334e6a59314d6a56684f54426d4e43356b62324e34&fich=0a6d3230-41e6-4389-9f45-7766525a90f4.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei procede à primeira alteração ao Decreto-Lei n.º 87/2019, de 2 de julho, que regula as condições e as regras de atribuição e de cálculo das pensões de aposentação ou reforma dos trabalhadores integrados nas carreiras de bombeiro sapador e de bombeiro municipal, fixando a idade de acesso à aposentação e à pensão de velhice.",
+  "truncado": false,
   "regra": 2
  },
  "377489": {
@@ -15409,9 +15442,44 @@
   "truncado": true,
   "regra": 2
  },
+ "377497": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d78596d5a6b4e7a45784c54686d4d4459744e446334596930344e6d59344c5451334e3255344d4455354f5445314d43356b62324e34&fich=c1bfd711-8f06-478b-86f8-477e80599150.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei reforça os direitos dos cuidadores informais, procedendo à quarta alteração ao Estatuto do Cuidador Informal, aprovado em anexo à Lei n.º 100/2019, de 6 de setembro, alterado pela Lei n.º 20/2024, de 8 de fevereiro, e pelos Decretos-Leis n.os 86/2024, de 6 de novembro, e 138/2025, de 29 de dezembro.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377498": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344d5459334e57466d4c57526c4e5455744e445131597931694d47566d4c545932597a67304e7a686a4e44517a4d79356b62324e34&fich=781675af-de55-445c-b0ef-66c8478c4433.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei reconhece a profissão de bombeiro como de risco e desgaste rápido e valoriza a carreira dos bombeiros profissionais, procedendo: 2 a) À segunda alteração ao Decreto-Lei n.º 70/2020, de 16 de setembro, que atualiza a idade de acesso às pensões e elimina o fator de sustentabilidade nos regimes de antecipação da idade de pensão de velhice do regime geral de segurança social, alterado pela Lei n.º 82/2023, de 29 de dezembro; b) À quarta alteração ao Decreto-Lei n.º 106/2002, de 13 de abril, que estabelece o estatuto de pessoal dos bombeiros profissionais da administração local, alterado pelos Decretos-Leis n.os 86/2019, de 2 de julho, 51/2025, de 27 de março, e 75/2026, de 9 de março; […]",
+  "truncado": true,
+  "regra": 2
+ },
+ "377499": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a56684f446b344f4464694c546b335a6a4d744e4756684f4330354d5751314c574e6b596a526a4d6d466a4d5446694f53356b62324e34&fich=5a89887b-97f3-4ea8-91d5-cdb4c2ac11b9.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei descriminaliza a difamação, a injúria, a ofensa à memória de pessoa falecida e a ofensa a organismo, serviço ou pessoa coletiva, procedendo: a) À alteração do Código Penal, aprovado pelo Decreto-Lei n.º 400/82, de 23 de setembro, na sua redação atual; b) À alteração do Código de Processo Penal, aprovado pelo Decreto-Lei n.º 78/87, de 17 de fevereiro, na sua redação atual; c) À terceira alteração à Lei n.º 78/2001, de 13 de julho, que regula a organização, competência e funcionamento dos julgados de paz, alterada pela Lei n.º 54/2013, de 31 de julho, e pelo Decreto-Lei n.º 26/2024, de 3 de abril.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377500": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6c5954466b4e6a526b4c5468684e5467744e4459354d4330344d4755784c5449785a54426d593251344f5455345979356b62324e34&fich=2ea1d64d-8a58-4690-80e1-21e0fcd8958c.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei cria a Contribuição Extraordinária sobre os Lucros, adiante designada CEL, que visa a compensação pública pelo aumento dos preços de bens e serviços e a redistribuição dos lucros acumulados pelos sujeitos passivos. 2",
+  "truncado": false,
+  "regra": 2
+ },
  "377501": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d344d6d51774e6a49324c5759334e446b744e44426a4e6930355a6d49314c574a6d4e7a6b315a57517a4e3245344d43356b62324e34&fich=c82d0626-f749-40c6-9fb5-bf795ed37a80.docx&Inline=true",
   "nulo": true,
+  "regra": 2
+ },
+ "377502": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63354d446b324f5755314c544a6c595759744e4745314e43303459546b334c5456695a6a49784e54566a4e6d49354f53356b62324e34&fich=790969e5-2eaf-4a54-8a97-5bf2155c6b99.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei cria a contribuição permanente de solidariedade sobre o setor petrolífero, adiante designada «CPSSP», devida nos períodos de tributação em que os sujeitos passivos apurem lucros excedentários.",
+  "truncado": false,
   "regra": 2
  },
  "377503": {
