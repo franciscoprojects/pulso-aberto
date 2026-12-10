@@ -15346,6 +15346,11 @@
   "truncado": false,
   "regra": 2
  },
+ "377477": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41315a445a6b5a44686d4c5455314e324d744e4467324d5331694e54426a4c544d304e4441315a4755344d47497a4e53356b62324e34&fich=05d6dd8f-557c-4861-b50c-34405de80b35.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "377478": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b775a4459344f544e6b4c5445345a4449744e475533597930344d6a51784c57526d5a5451325a57466c4e5463315a53356b62324e34&fich=90d6893d-18d2-4e7c-8241-dfe46eae575e.docx&Inline=true",
   "nulo": true,
@@ -15358,6 +15363,11 @@
  },
  "377480": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426c4e7a4e6d5a5449354c5468684f4451744e4451784e5330354e6a59774c5451784f5445334e6a4d344e6a42684d69356b62324e34&fich=0e73fe29-8a84-4415-9660-4191763860a2.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "377481": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4130593259794d5445784c5749334e4751744e4445774d6930344d6a426d4c5463345a47566b4d546b324d4755305953356b62324e34&fich=04cf2111-b74d-4102-820f-78ded1960e4a.docx&Inline=true",
   "nulo": true,
   "regra": 2
  },
@@ -15416,6 +15426,13 @@
   "truncado": true,
   "regra": 2
  },
+ "377492": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68684e7a5934596a4d7a4c5752685a4759744e445134596931694f5459324c546b334d3259354e3259784e7a63354f43356b62324e34&fich=8a768b33-dadf-448b-b966-973f97f17798.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "1- Crie em cada distrito uma bolsa de Intérpretes de Língua Gestual Portuguesa, sob a responsabilidade do Instituto Nacional de Reabilitação de modo a garantir o acesso à comunicação das pessoas surdas em todos os serviços públicos. 2- Garante aos trabalhadores integrados na bolsa de Intérpretes de Língua Gestual Portuguesa os direitos laborais previstos na Lei Geral de Trabalho em Funções Públicas. 2 3- Reforce o financiamento das Unidades Locais de Saúde, de modo que as unidades de saúde tenham em permanência Intérpretes de Língua Gestual de Portuguesa e meios técnicos e tecnológicos adequados para garantir o pleno acesso à informação. 4- Proceda à contratação do número adequado de trabalhadores afetos à educação inclusiva, designadamente, docentes de educação especial, assistentes operacionais e técnicos especializados. […]",
+  "truncado": true,
+  "regra": 2
+ },
  "377493": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255354d5463314e474d324c5455314f5445744e446b354f5331695a57557a4c574933596d49344d6a5a6c4e7a67784d79356b62324e34&fich=e91754c6-5591-4999-bee3-b7bb826e7813.docx&Inline=true",
   "tipo": "resolutiva",
@@ -15464,9 +15481,9 @@
   "regra": 2
  },
  "377500": {
-  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a6c5954466b4e6a526b4c5468684e5467744e4459354d4330344d4755784c5449785a54426d593251344f5455345979356b62324e34&fich=2ea1d64d-8a58-4690-80e1-21e0fcd8958c.docx&Inline=true",
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251314d47557a5a6d4d304c5451314e3249744e446b315a433168597a6b314c5451784e7a67784e3245355a446c684e79356b62324e34&fich=d50e3fc4-457b-495d-ac95-417817a9d9a7.docx&Inline=true",
   "tipo": "objeto",
-  "texto": "A presente lei cria a Contribuição Extraordinária sobre os Lucros, adiante designada CEL, que visa a compensação pública pelo aumento dos preços de bens e serviços e a redistribuição dos lucros acumulados pelos sujeitos passivos. 2",
+  "texto": "2 A presente lei cria a Contribuição Extraordinária sobre os Lucros, adiante designada CEL, que visa a compensação pública pelo aumento dos preços de bens e serviços e a redistribuição dos lucros acumulados pelos sujeitos passivos.",
   "truncado": false,
   "regra": 2
  },
@@ -15486,6 +15503,25 @@
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55314d57497a4e6a4d314c54557a4d6a4d744e4463354d69316959324d774c57557a596a6335595467775a444d345979356b62324e34&fich=551b3635-5323-4792-bcc0-e3b79a80d38c.docx&Inline=true",
   "tipo": "objeto",
   "texto": "PARTIDO PESSOAS-ANIMAIS-NATUREZA Palácio de S. Bento Praça da Constituição de 1976 1249-068 LISBOA Objeto 1 - A presente lei cria a contribuição de solidariedade climática sobre os lucros excedentários do setor energético, adiante designada por CSLE, dirigida à compensação dos custos ambientais e climáticos associados à atividade dos sujeitos passivos, em concretização do princípio do poluidor-pagador e com vista a financiar a transição energética justa. 2 - A presente lei estabelece ainda a afetação da receita da CSLE, bem como medidas de proteção dos consumidores e de transparência.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377504": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32513459324e6a5a6a597a4c54646b595755744e4751305a5331684f4745314c54566a595459354d6a5a6d4e5751785969356b62324d3d&fich=d8cccf63-7dae-4d4e-a8a5-5ca6926f5d1b.doc&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei determina o cancelamento e a reversão do processo de fusão da Rede Ferroviária Nacional, REFER, E. P. E. com a EP, Estradas de Portugal, S. A., e da sua transformação na sociedade anónima com a denominação IP, Infraestruturas de Portugal, S. A.",
+  "truncado": false,
+  "regra": 2
+ },
+ "377505": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a68694e5751345a5468694c575934596a45744e44566d597930344d4455324c5441794e4455324e5759775a5456684e53356b62324e34&fich=8b5d8e8b-f8b1-45fc-8056-024565f0e5a5.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
+ "377507": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526a4e474a69596d526b4c5752684d4449744e4449774e6930344f574d314c5445344d57466d4d5755784e574e6c4e43356b62324e34&fich=dc4bbbdd-da02-4206-89c5-181af1e15ce4.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] suspender a contagem do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP, entre os dias 7 e 25 de janeiro de 2027, inclusive.»",
   "truncado": false,
   "regra": 2
  }
