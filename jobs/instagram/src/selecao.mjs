@@ -51,7 +51,9 @@ export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), confi
   const posts = postsIG.map((p) => ({ dia: dataLisboa(new Date(p.timestamp)), caption: p.caption ?? '' }));
   if (posts.filter((p) => p.dia === hoje).length >= config.max_por_dia) return { acao: 'nada', motivo: 'já houve publicação hoje' };
   // "Vai a votos": 1 post no último dia útil antes de um dia de votações agendado pela AR (só informa a agenda; sem resultados nem opinião).
-  if (config.vai_a_votos && hora === '19' && vaiAVotos) return { acao: 'vaivotos', dados: vaiAVotos, motivo: `vai a votos: votações a ${vaiAVotos.dia} (${vaiAVotos.leis.length} leis na ordem do dia)` };
+  // Máx. 1 por semana: com as 4 leis/semana ainda cabem 5 dias úteis, por isso não reduz o limite das leis.
+  const jaVaiAVotosSemana = postsIG.some((p) => dataLisboa(new Date(p.timestamp)) >= segundaDe(hoje) && (p.caption ?? '').startsWith('Vai a votos'));
+  if (config.vai_a_votos && hora === '19' && vaiAVotos && !jaVaiAVotosSemana) return { acao: 'vaivotos', dados: vaiAVotos, motivo: `vai a votos: votações a ${vaiAVotos.dia} (${vaiAVotos.leis.length} leis na ordem do dia)` };
   const seg = segundaDe(hoje);
   const daSemana = posts.filter((p) => p.dia >= seg);
   // Resumo semanal ao sábado (se for dia 1, sai às 14h; o mensal fica às 19h).
