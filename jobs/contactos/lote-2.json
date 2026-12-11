@@ -1,0 +1,23 @@
+{
+  "lote": "2026-12-11-lote-2",
+  "contactos": [
+    {
+      "para": "observador@observador.pt",
+      "nome": "Observador (redação)",
+      "assunto": "Ferramenta aberta com a votação por partido na Assembleia da República",
+      "corpo": "Bom dia,\n\nO Pulso Aberto (https://pulsoaberto.pt) é um projeto independente que reúne as propostas da Assembleia da República (XVII Legislatura) e a votação por partido, a partir dos dados abertos do Parlamento, com ligação aos documentos oficiais. Nesta fase é só de consulta, sem registo e sem recolha de dados pessoais.\n\nPensámos que pudesse ser útil aos jornalistas que acompanham o Parlamento como ponto de consulta rápida. A metodologia, as fontes e as limitações estão em https://pulsoaberto.pt/metodologia/, e as estatísticas por partido em https://pulsoaberto.pt/partidos-em-numeros/.\n\nSe encontrarem alguma incorreção, agradecemos que nos digam: corrigimos de imediato. Não temos qualquer posição política nem ligação a partidos ou à Assembleia.\n\nCom os melhores cumprimentos,\nPulso Aberto"
+    },
+    {
+      "para": "contactos@poligrafo.pt",
+      "nome": "Polígrafo",
+      "assunto": "Ferramenta aberta para verificar votações e propostas na Assembleia da República",
+      "corpo": "Bom dia,\n\nO Pulso Aberto (https://pulsoaberto.pt) é um projeto independente que reúne as propostas da Assembleia da República (XVII Legislatura) e a votação por partido, a partir dos dados abertos do Parlamento, com ligação ao registo oficial de cada iniciativa. Nesta fase é só de consulta.\n\nPode ser útil como apoio na verificação de afirmações sobre quem propôs ou como votou cada partido. A metodologia, as fontes e as limitações estão em https://pulsoaberto.pt/metodologia/.\n\nAgradecemos qualquer correção ou sugestão. Somos neutros: não temos posição política nem ligação a partidos ou à Assembleia.\n\nCom os melhores cumprimentos,\nPulso Aberto"
+    },
+    {
+      "para": "cidadania@dge.mec.pt",
+      "nome": "DGE, Educação para a Cidadania",
+      "assunto": "Recurso aberto para aulas de Cidadania e Desenvolvimento: propostas da Assembleia da República",
+      "corpo": "Bom dia,\n\nO Pulso Aberto (https://pulsoaberto.pt) é um projeto independente que apresenta, em linguagem clara, as propostas em curso e já votadas na Assembleia da República (XVII Legislatura), com a votação por partido e ligação aos documentos oficiais. A metodologia, as fontes e as limitações estão em https://pulsoaberto.pt/metodologia/ e há uma página em linguagem simples sobre como funciona o Parlamento em https://pulsoaberto.pt/como-funciona-o-parlamento/.\n\nPensámos que pudesse ser útil a professores de Cidadania e Desenvolvimento como material de consulta. É gratuito, sem registo, sem recolha de dados pessoais e neutro: não tem posição política.\n\nSe considerarem adequado, gostaríamos de saber como se propõem recursos à equipa; aceitamos também sugestões de melhoria.\n\nCom os melhores cumprimentos,\nPulso Aberto"
+    }
+  ]
+}
