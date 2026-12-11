@@ -1,0 +1,17 @@
+name: ingest-agenda
+# Exploração manual e só de leitura da Agenda Parlamentar da AR (para o post "vai a votos").
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "URL do ficheiro (vazio = descobrir na página de dados abertos)", required: false, default: "" }
+permissions:
+  contents: read
+jobs:
+  explorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node jobs/ingest/explorar-agenda.mjs "${{ inputs.url }}"
