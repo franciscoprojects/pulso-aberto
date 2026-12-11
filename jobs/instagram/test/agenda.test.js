@@ -46,6 +46,12 @@ test('planear: vaivotos só às 19h e com o interruptor ligado', () => {
   assert.equal(planear({ itens: [], hoje: '2026-12-17', postsIG: [], config: { ...cfg, vai_a_votos: false }, hora: '19', vaiAVotos: v }).acao, 'nada');
   assert.equal(planear({ itens: [], hoje: '2026-12-17', postsIG: [{ timestamp: '2026-12-17T09:00:00Z', caption: 'x' }], config: cfg, hora: '19', vaiAVotos: v }).acao, 'nada');
 });
+test('planear: máximo de 1 "vai a votos" por semana', () => {
+  const v = iniciativasDaSemana(eventos, '2026-12-18', porId);
+  const cfg = { modo_eleitoral: false, max_por_dia: 1, max_leis_por_semana: 4, janela_individual_dias: 14, vai_a_votos: true };
+  const feito = [{ timestamp: '2026-12-15T18:00:00Z', caption: primeiraLinha('2026-12-16') }];
+  assert.notEqual(planear({ itens: [], hoje: '2026-12-17', postsIG: feito, config: cfg, hora: '19', vaiAVotos: v }).acao, 'vaivotos');
+});
 test('cartões: neutros, uma frase de agenda e alt por cartão', () => {
   const v = iniciativasDaSemana(eventos, '2026-12-18', porId);
   const p = carrosselVaiAVotos(v, { consultadoEm: '2026-12-17', tema: 'escuro' });
