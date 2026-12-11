@@ -26,6 +26,8 @@ jobs:
         run: npm test
       - name: Dados da AR (circuit breaker incluído)
         run: node --max-old-space-size=4096 jobs/ingest/build-data.mjs apps/web/src/data
+      - name: Agenda do Plenário (tolerante a falhas: sem agenda, o site mostra uma nota)
+        run: node jobs/ingest/build-agenda.mjs apps/web/src/data
       - name: Consistência das estatísticas (partição por meses, contenção por período, privacidade)
         run: node jobs/ingest/verificar-estatisticas.mjs apps/web/src/data/estatisticas
       - name: Build do site

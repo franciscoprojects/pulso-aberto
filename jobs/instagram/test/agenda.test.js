@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { textoLimpo, diasComVotacoes, iniciativasDaSemana, proximoVaiAVotos, diaPt, primeiraLinha, buscarAgenda } from '../src/agenda.mjs';
+import { textoLimpo, diasComVotacoes, iniciativasDaSemana, agendaPorDia, proximoVaiAVotos, diaPt, primeiraLinha, buscarAgenda } from '../src/agenda.mjs';
 import { carrosselVaiAVotos } from '../src/cartoes.mjs';
 import { planear } from '../src/selecao.mjs';
 
@@ -58,4 +58,12 @@ test('buscarAgenda: repete e falha com causa', async () => {
   const f = async () => { n++; return n < 2 ? { ok: false, status: 503 } : { ok: true, json: async () => [] }; };
   assert.deepEqual(await buscarAgenda('2026-12-14', '2026-12-18', f, 3), []);
   await assert.rejects(buscarAgenda('a', 'b', async () => ({ ok: false, status: 500 }), 1), /indisponível/);
+});
+
+test('agenda por dia (site): dias de plenário, votações, iniciativas conhecidas sem repetidas e contagem das desconhecidas', () => {
+  const r = agendaPorDia(eventos, porId);
+  assert.deepEqual(r.map((d) => d.dia), ['2026-12-16', '2026-12-17', '2026-12-18']);
+  assert.deepEqual(r.map((d) => d.votacoes), [false, false, true]);
+  assert.deepEqual(r[0].iniciativas.map((i) => i.id), ['100', '200']);
+  assert.deepEqual(r[2].iniciativas.map((i) => i.id), ['102']); assert.equal(r[2].foraDoSite, 1);
 });

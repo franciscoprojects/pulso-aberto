@@ -171,6 +171,11 @@
       "versao": "0.34",
       "data": "2026-12-11",
       "resumo": "Novo filtro «Fase em que está» (entrada, comissão, debate, votação…) em «Mais filtros», que permite dividir as propostas em curso pelo ponto do processo."
+    },
+    {
+      "versao": "0.35",
+      "data": "2026-12-11",
+      "resumo": "A página «Novidades» passa a mostrar «Em breve no Plenário»: as reuniões plenárias previstas na Agenda Parlamentar, os dias com votações e as propostas na ordem do dia que existem no site."
     }
   ],
   "textos": {

@@ -44,6 +44,26 @@ export function iniciativasDaSemana(eventos, diaVotacao, porId) {
   return { dia: diaVotacao, sessoes: sessoes.length, leis, resolucoes, outras, semDados };
 }
 
+/**
+ * Agenda do Plenário por dia (para o site): cada dia com reunião plenária, se tem votações e as iniciativas na ordem do dia
+ * que existem no site (por ordem de agenda, sem repetidas); `foraDoSite` conta as ligações sem iniciativa conhecida.
+ */
+export function agendaPorDia(eventos, porId) {
+  const dias = new Map();
+  for (const e of plenarios(eventos).sort((a, b) => a.start.localeCompare(b.start))) {
+    const d = dia(e.start); const x = dias.get(d) ?? { dia: d, votacoes: false, iniciativas: [], foraDoSite: 0, vistos: new Set() };
+    const texto = e.extendedProps?.text ?? '';
+    if (/vota[çc][õo]es/i.test(textoLimpo(texto))) x.votacoes = true;
+    for (const m of texto.matchAll(/DetalheIniciativa\.aspx\?BID=(\d+)/gi)) {
+      if (x.vistos.has(m[1])) continue; x.vistos.add(m[1]);
+      const it = porId.get ? porId.get(m[1]) : porId[m[1]];
+      if (it) x.iniciativas.push(it); else x.foraDoSite++;
+    }
+    dias.set(d, x);
+  }
+  return [...dias.values()].sort((a, b) => a.dia.localeCompare(b.dia)).map(({ vistos, ...r }) => r);
+}
+
 /** Plano: devolve o pacote de dados do "vai a votos" a publicar hoje, ou null. Publica no último dia útil antes do dia de votações. */
 export function proximoVaiAVotos({ hoje, votacoes, postsIG, dias = 4 }) {
   if (diaSemana(hoje) > 4) return null;
