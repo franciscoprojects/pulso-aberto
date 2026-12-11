@@ -26,7 +26,7 @@ for (let tentativa = 1; tentativa <= 4; tentativa++) {
   } catch (e) {
     console.error(`tentativa ${tentativa}/4 falhou: ${e.message}`);
     if (tentativa === 4) throw e;
-    await new Promise((r) => setTimeout(r, 15000 * tentativa));
+    await new Promise((r) => setTimeout(r, 45000 * tentativa));
   }
 }
 

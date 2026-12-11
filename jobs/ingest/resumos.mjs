@@ -2,17 +2,14 @@
 // Uso: node resumos.mjs [--tudo]   (--tudo ignora o cache e refaz)
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { descobrirUrl, UA } from './src/descobrir.js';
+import { UA } from './src/descobrir.js';
+import { carregarIniciativas } from './src/carregar.js';
 import { extrairResumo, REGRA } from './src/resumos/extrair.js';
 
 const CACHE = new URL('./data/resumos.json', import.meta.url);
 const tudo = process.argv.includes('--tudo');
 const cache = !tudo && existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
-const url = await descobrirUrl('XVII');
-const res = await fetch(url, { headers: { 'user-agent': UA } });
-const txt = Buffer.from(await res.arrayBuffer()).toString('utf8');
-if (txt.trimStart().startsWith('<')) throw new Error('a AR devolveu HTML em vez de JSON');
-const todos = JSON.parse(txt).filter((i) => i.IniLeg === 'XVII');
+const todos = await carregarIniciativas('XVII', { tentativas: 5, esperaMs: 30000 }); // a AR serve por vezes páginas incompletas durante alguns minutos
 const link = (i) => (i.IniLinkTexto ? i.IniLinkTexto.replace(/^http:/, 'https:') : '');
 const pendentes = todos.filter((i) => link(i) && (cache[i.IniId]?.u !== link(i) || cache[i.IniId]?.regra !== REGRA));
 console.log(`iniciativas ${todos.length}; com documento ${todos.filter((i) => link(i)).length}; por processar ${pendentes.length}`);
