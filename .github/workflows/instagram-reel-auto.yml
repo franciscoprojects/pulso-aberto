@@ -1,5 +1,5 @@
 name: instagram-reel-auto
-# Gera automaticamente 1 Reel (vídeo vertical a partir de um carrossel já publicado), no máximo 3 por semana e com 2 dias de intervalo (jobs/reels), e envia-o para o Telegram. NÃO publica: a publicação é feita por instagram-reel-publicar e SÓ depois de OK no Telegram (sem resposta nunca publica).
+# Gera automaticamente 1 Reel (vídeo vertical a partir de um carrossel já publicado), no máximo 3 por semana e com 2 dias de intervalo (jobs/reels), e envia-o para o Telegram. A publicação é feita por instagram-reel-publicar: Reels derivados de posts já aprovados saem sozinhos 3 h depois da prévia (2 h de antecedência + 1 h de tolerância) se não forem cancelados no Telegram (decisão do Francisco, 2026-12-11).
 on:
   schedule:
     - cron: "20 10 * * 1"

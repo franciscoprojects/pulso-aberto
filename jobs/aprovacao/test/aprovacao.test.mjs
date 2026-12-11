@@ -118,3 +118,12 @@ test('Reels (exigir_ok): pendente nunca publica por tolerância; ok publica; can
   assert.equal(decidir({ ...base, bloqueio: true, estado: 'ok' }, U('2026-12-06T10:01:00Z'), 60).acao, 'esperar');
   assert.equal(decidir({ estado: 'pendente', hora_prevista: '2026-12-06T10:00:00Z' }, U('2026-12-06T11:01:00Z'), 60).acao, 'publicar'); // posts: comportamento inalterado
 });
+
+test('Reels derivados de posts já aprovados (exigir_ok=false): publicam após antecedência+tolerância, salvo cancelar/comentário', () => {
+  const base = { estado: 'pendente', hora_prevista: '2026-12-11T20:00:00Z', exigir_ok: false }; // hora_prevista = criação + 2 h
+  assert.equal(decidir(base, U('2026-12-11T20:30:00Z'), 60).acao, 'esperar');
+  assert.equal(decidir(base, U('2026-12-11T21:01:00Z'), 60).acao, 'publicar');
+  assert.equal(decidir({ ...base, estado: 'cancelado' }, U('2026-12-11T21:01:00Z'), 60).acao, 'cancelar');
+  assert.equal(decidir({ ...base, bloqueio: true }, U('2026-12-11T21:01:00Z'), 60).acao, 'esperar');
+  assert.equal(decidir({ ...base, estado: 'publicado' }, U('2026-12-11T21:01:00Z'), 60).acao, 'esperar'); // não republica
+});
