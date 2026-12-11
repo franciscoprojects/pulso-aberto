@@ -31,7 +31,7 @@ export const semCartaoEstado = (i) => SEM_ESTADO_IDS.includes(String(i.id)) || /
  * @param {{itens:object[], hoje:string, postsIG:{timestamp:string, caption:string}[], publicadosIds?:Set<string>, config:object}} a
  * @returns {{acao:'individual'|'resumo'|'nada', item?:object, semana?:object, motivo:string}}
  */
-export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), config, hora = '19', consultadoEm = null }) {
+export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), config, hora = '19', consultadoEm = null, vaiAVotos = null }) {
   if (config.modo_eleitoral) return { acao: 'nada', motivo: 'modo eleitoral ativo' };
   // Dia 1 = resumo mensal às 19h; a publicação normal do dia (lei ou resumo semanal) passa para as 14h.
   const dia1 = hoje.endsWith('-01');
@@ -50,6 +50,8 @@ export function planear({ itens, hoje, postsIG, publicadosIds = new Set(), confi
   const dow = diaSemana(hoje); // 0 = segunda ... 5 = sábado, 6 = domingo
   const posts = postsIG.map((p) => ({ dia: dataLisboa(new Date(p.timestamp)), caption: p.caption ?? '' }));
   if (posts.filter((p) => p.dia === hoje).length >= config.max_por_dia) return { acao: 'nada', motivo: 'já houve publicação hoje' };
+  // "Vai a votos": 1 post no último dia útil antes de um dia de votações agendado pela AR (só informa a agenda; sem resultados nem opinião).
+  if (config.vai_a_votos && hora === '19' && vaiAVotos) return { acao: 'vaivotos', dados: vaiAVotos, motivo: `vai a votos: votações a ${vaiAVotos.dia} (${vaiAVotos.leis.length} leis na ordem do dia)` };
   const seg = segundaDe(hoje);
   const daSemana = posts.filter((p) => p.dia >= seg);
   // Resumo semanal ao sábado (se for dia 1, sai às 14h; o mensal fica às 19h).
