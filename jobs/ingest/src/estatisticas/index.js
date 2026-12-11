@@ -6,7 +6,7 @@ import { periodosPadrao, filtrarPeriodo, LEGISLATURA, mesesDe, limitesMes } from
 
 export const SCHEMA = 'pulso.estatistica/1';
 export const CONFIG_OMISSAO = Object.freeze({
-  blocos: { concordancia: { ativo: false }, apoio: { ativo: false } }, // até confirmação do Francisco
+  blocos: { concordancia: { ativo: false }, apoio: { ativo: false } }, // até confirmação do responsável
   periodo_eleitoral: { ativo: false, ate: null },
   contexto_governo: null, // { partidos: [...], fonte_url, consultado_em } só com fonte oficial
 });

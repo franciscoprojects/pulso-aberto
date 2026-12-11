@@ -1,4 +1,4 @@
-// Avisa o Francisco no Telegram (bot @pulsoaberto_bot, chat autorizado do Worker) de que um lote de contactos foi enviado com sucesso.
+// Avisa o responsável no Telegram (bot @pulsoaberto_bot, chat autorizado do Worker) de que um lote de contactos foi enviado com sucesso.
 // Uso: node notificar.mjs <lote.json> <enviados>. Segredos: TELEGRAM_BOT_TOKEN, APROVACAO_API_KEY (nunca impressos).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

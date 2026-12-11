@@ -1,5 +1,5 @@
 name: contactos-enviar
-# Envia um lote de contactos institucionais (jobs/contactos/lote-*.json) de contacto@pulsoaberto.pt via Brevo. Só por disparo manual e só com a aprovação expressa do Francisco (escrever SIM). Sem agendamento.
+# Envia um lote de contactos institucionais (jobs/contactos/lote-*.json) de contacto@pulsoaberto.pt via Brevo. Só por disparo manual e só com a aprovação expressa do responsável (escrever SIM). Sem agendamento.
 on:
   workflow_dispatch:
     inputs:
@@ -8,7 +8,7 @@ on:
         required: true
         default: jobs/contactos/lote-1.json
       aprovado_pelo_francisco:
-        description: "Escrever SIM só depois do OK expresso do Francisco a este lote"
+        description: "Escrever SIM só depois do OK expresso do responsável a este lote"
         required: true
         default: "NAO"
 permissions:

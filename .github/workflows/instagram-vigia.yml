@@ -32,7 +32,7 @@ jobs:
         if: steps.v.outputs.rc != '0'
         run: |
           set -eu
-          T="Instagram: vigia detetou um problema (precisa de ação do Francisco)"
+          T="Instagram: vigia detetou um problema (precisa de ação do responsável)"
           PROB=$(grep -a PROBLEMA "$RUNNER_TEMP/vigia.log" | cut -c1-400 || true)
           B="${PROB} | Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')

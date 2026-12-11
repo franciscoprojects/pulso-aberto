@@ -1,6 +1,6 @@
 name: automerge
-# Funde (squash) sozinho as PRs com a etiqueta "automerge" quando o CI da cabeça da PR está verde (autorizado pelo Francisco em 2026-12-01).
-# Sem etiqueta, nada acontece (ex.: alterações a texto legal esperam o merge manual do Francisco).
+# Funde (squash) sozinho as PRs com a etiqueta "automerge" quando o CI da cabeça da PR está verde (autorizado pelo responsável em 2026-12-01).
+# Sem etiqueta, nada acontece (ex.: alterações a texto legal esperam o merge manual do responsável).
 # Depois de fundir dispara o workflow "site" (um merge feito com github.token não aciona o push que publica o site).
 on:
   workflow_run:

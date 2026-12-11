@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publica um Reel no Instagram a partir de assets/reels/<pacote>/ (reel.mp4 + legenda.txt).
-Só aparece no separador Reels (share_to_feed=false, decisão do Francisco 2026-12-11). Idempotente: não publica se já existir uma publicação com a mesma legenda. Token via env IG_TOKEN. Nunca imprime o token.
+Só aparece no separador Reels (share_to_feed=false, decisão do responsável 2026-12-11). Idempotente: não publica se já existir uma publicação com a mesma legenda. Token via env IG_TOKEN. Nunca imprime o token.
 Uso: publish_reel.py <pacote> [--validar]   (--validar só confere o pacote, sem chamar a API)"""
 import json, os, sys, time, urllib.parse, urllib.request, urllib.error
 

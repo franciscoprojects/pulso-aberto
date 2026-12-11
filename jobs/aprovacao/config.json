@@ -1,5 +1,5 @@
 {
-  "_nota": "Validação prévia dos posts do Instagram por Telegram. ativo=false: nada muda (o job publica como antes). worker_url: endereço do Worker (aprovacao-worker.yml mostra-o no fim). Regras decididas pelo Francisco em 2026-12-01: pré-visualização 2h antes, botões OK/Cancelar/Adiar/Comentar, sem resposta dá 1h de tolerância e publica na mesma, comentário deixa o post em espera.",
+  "_nota": "Validação prévia dos posts do Instagram por Telegram. ativo=false: nada muda (o job publica como antes). worker_url: endereço do Worker (aprovacao-worker.yml mostra-o no fim). Regras decididas pelo responsável em 2026-12-01: pré-visualização 2h antes, botões OK/Cancelar/Adiar/Comentar, sem resposta dá 1h de tolerância e publica na mesma, comentário deixa o post em espera.",
   "ativo": true,
   "worker_url": "https://pulso-aberto-bot.pulsoaberto.workers.dev",
   "antecedencia_h": 2,

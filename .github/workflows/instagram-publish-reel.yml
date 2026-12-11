@@ -1,5 +1,5 @@
 name: instagram-publish-reel
-# Publica um Reel aprovado (assets/reels/<pacote>). Só por disparo manual e só com a confirmação expressa de que o Francisco aprovou o vídeo final. Sem agendamento.
+# Publica um Reel aprovado (assets/reels/<pacote>). Só por disparo manual e só com a confirmação expressa de que o responsável aprovou o vídeo final. Sem agendamento.
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         description: "Pasta do pacote, ex.: assets/reels/piloto-partidos-em-numeros"
         required: true
       aprovado_pelo_francisco:
-        description: "Escrever SIM só depois do OK explícito do Francisco ao vídeo final"
+        description: "Escrever SIM só depois do OK explícito do responsável ao vídeo final"
         required: true
         default: "NAO"
 permissions:

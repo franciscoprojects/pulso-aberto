@@ -1,6 +1,6 @@
 # Fase A: só consulta (2026-11-29)
 
-Decisão do Francisco: lançar já a consulta das propostas da AR (sem votos, sem texto livre, sem IA sobre utilizadores), com o Instagram a crescer em paralelo. A Fase B (votos públicos, requisitos J1–J6 de `backlog-requisitos-juridicos.md`) só depois de haver tração **e** de cumprida a checklist legal. Âmbito legal: `07-juridico/05-faseamento.md` (11 itens).
+Decisão do responsável: lançar já a consulta das propostas da AR (sem votos, sem texto livre, sem IA sobre utilizadores), com o Instagram a crescer em paralelo. A Fase B (votos públicos, requisitos J1–J6 de `backlog-requisitos-juridicos.md`) só depois de haver tração **e** de cumprida a checklist legal. Âmbito legal: `07-juridico/05-faseamento.md` (11 itens).
 
 ## Simplificação técnica
 A Fase A não precisa de D1 nem de Worker de leitura. O site é **100 % estático**:
@@ -28,9 +28,9 @@ Consequência: o orçamento de escritas D1 e a carga inicial deixam de estar no 
 Total ≈ 8,5 dias de trabalho concentrado.
 
 ## O que falta para publicar
-1. **Do Francisco:** (a) código de identidade da Amen por email e mudança dos nameservers (eu faço o resto); (b) confirmar o nome do responsável a publicar e o endereço de contacto; (c) ok à medição por Cloudflare Web Analytics.
+1. **Do responsável:** (a) código de identidade da Amen por email e mudança dos nameservers (eu faço o resto); (b) confirmar o nome do responsável a publicar e o endereço de contacto; (c) ok à medição por Cloudflare Web Analytics.
 2. **Da thread jurídica:** textos finais de `textos/*.md` (o que somos, privacidade A, neutralidade/financiamento, base legal) e a confirmação da condição de reutilização dos dados da AR.
-3. **Meu:** A1 a A5, A9. Posso publicar **antes do domínio** num endereço `*.workers.dev` para o Francisco rever; o domínio entra quando a Amen deixar.
+3. **Meu:** A1 a A5, A9. Posso publicar **antes do domínio** num endereço `*.workers.dev` para o responsável rever; o domínio entra quando a Amen deixar.
 
 ## Fora da Fase A (não construir agora)
 Votação, agregados, demografia, justificações, clusters de IA, modo eleitoral, Turnstile, anti-fraude, retenção de textos, contadores de visualizações. As migrações já existentes ficam por aplicar.

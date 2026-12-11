@@ -73,7 +73,7 @@ export function criarPacote(postDir, saidaDir) {
   try {
     var seg = gerarVideo(slides, path.join(tmp, 'reel.mp4'));
     writeFileSync(path.join(tmp, 'legenda.txt'), legendaReel(readFileSync(leg, 'utf8')));
-    // Derivado de um carrossel já publicado (logo já aprovado): dispensa o OK prévio, mantém prévia e Cancelar (decisão do Francisco, 2026-12-11).
+    // Derivado de um carrossel já publicado (logo já aprovado): dispensa o OK prévio, mantém prévia e Cancelar (decisão do responsável, 2026-12-11).
     writeFileSync(path.join(tmp, 'origem.json'), JSON.stringify({ post_aprovado: true, post: path.basename(postDir) }) + '\n');
     renameSync(tmp, saidaDir);
   } catch (e) { rmSync(tmp, { recursive: true, force: true }); throw e; }
