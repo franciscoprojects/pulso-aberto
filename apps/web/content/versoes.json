@@ -151,6 +151,11 @@
       "versao": "0.30",
       "data": "2026-12-07",
       "resumo": "Os cartões das páginas «Novidades» e de cada partido passam a ocupar a mesma largura que na página inicial."
+    },
+    {
+      "versao": "0.31",
+      "data": "2026-12-11",
+      "resumo": "A pesquisa da lista também encontra pelo nome da comissão, e a faixa de números deslizante passa a poder ser percorrida com o teclado."
     }
   ],
   "textos": {

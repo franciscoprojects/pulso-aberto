@@ -1,0 +1,42 @@
+name: instagram-reel-auto
+# Gera automaticamente 1 Reel (vídeo vertical a partir de um carrossel já publicado), no máximo 3 por semana e com 2 dias de intervalo (jobs/reels), e envia-o para o Telegram. A publicação é feita por instagram-reel-publicar: Reels derivados de posts já aprovados saem sozinhos 3 h depois da prévia (2 h de antecedência + 1 h de tolerância) se não forem cancelados no Telegram (decisão do Francisco, 2026-12-11).
+on:
+  schedule:
+    - cron: "20 10 * * 1"
+    - cron: "50 11 * * 1"
+    - cron: "20 10 * * 3"
+    - cron: "50 11 * * 3"
+    - cron: "20 10 * * 5"
+    - cron: "50 11 * * 5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: instagram-reel-aprovacao, cancel-in-progress: false }
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Escolher carrossel e gerar o Reel
+        id: g
+        run: node jobs/reels/escolher.mjs
+      - name: Validar pacote
+        if: steps.g.outputs.pacote != ''
+        run: python3 .github/scripts/publish_reel.py "${{ steps.g.outputs.pacote }}" --validar
+      - name: Guardar o pacote no repositório (URL público do vídeo)
+        if: steps.g.outputs.pacote != ''
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ steps.g.outputs.pacote }}"
+          git commit -m "chore(instagram): Reel ${{ steps.g.outputs.pacote }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Enviar para aprovação no Telegram
+        if: steps.g.outputs.pacote != ''
+        run: node jobs/aprovacao/reel-previa.mjs "${{ steps.g.outputs.pacote }}"

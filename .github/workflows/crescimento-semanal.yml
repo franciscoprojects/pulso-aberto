@@ -1,8 +1,9 @@
 name: crescimento-semanal
-# Relatório semanal de crescimento (Instagram + Cloudflare Web Analytics), só leitura. Resultado no resumo da execução e num comentário da issue fixa "Crescimento: relatório semanal". Não faz commits.
+# Análise de crescimento (Instagram por formato + Cloudflare Web Analytics + ajustes sugeridos), só leitura, 2 vezes por semana (segunda e quinta). Resultado no resumo da execução, num comentário da issue fixa "Crescimento: relatório semanal" e num resumo curto no Telegram. Não faz commits.
 on:
   schedule:
     - cron: "41 8 * * 1"
+    - cron: "41 8 * * 4"
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +19,9 @@ jobs:
       # Token só de leitura (Account Analytics: Read).
       CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       RELATORIO_SAIDA: /tmp/relatorio.md
+      RESUMO_SAIDA: /tmp/resumo.txt
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -34,3 +38,7 @@ jobs:
             N=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$T" -f body="Um comentário por semana, gerado por \`crescimento-semanal\`. Métricas ligadas aos limiares da Fase B (4 semanas seguidas: ≥ 500 contas de alcance por publicação, ≥ 500 seguidores, ≥ 1000 visitantes/mês). Plano: 09-crescimento/plano-crescimento-organico.md." --jq .number)
           fi
           gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F body=@"$RELATORIO_SAIDA" --jq .html_url
+      - name: Resumo no Telegram
+        if: always()
+        continue-on-error: true
+        run: node jobs/crescimento/telegram.mjs /tmp/resumo.txt

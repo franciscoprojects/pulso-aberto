@@ -52,7 +52,7 @@ export async function enviarPrevia(pacote, horaPrev, extra = '', cfg) {
 }
 
 /** Envia a pré-visualização de um Reel (vídeo, legenda e botões OK/Cancelar/Comentar). Sem resposta NÃO publica. */
-export async function enviarPreviaReel(pacote, cfg) {
+export async function enviarPreviaReel(pacote, cfg, { automatico = false, publicaApos } = {}) {
   const chat = (await worker(cfg, 'GET', '/api/chat')).chat;
   const slug = path.basename(pacote), id = idCurto(slug);
   const legenda = readFileSync(path.join(pacote, 'legenda.txt'), 'utf8').trim();
@@ -63,7 +63,9 @@ export async function enviarPreviaReel(pacote, cfg) {
   await telegram('sendMessage', JSON.stringify({ chat_id: chat, text: `LEGENDA:\n\n${legenda}`.slice(0, 4000) }));
   await telegram('sendMessage', JSON.stringify({
     chat_id: chat,
-    text: `🎬 Reel para aprovar: ${slug}\nSó publica depois de carregares em OK. Sem resposta, não publica.`,
+    text: automatico
+      ? `🎬 Reel (versão em vídeo de um post já aprovado): ${slug}\nPublica sozinho por volta das ${formatarLisboa(publicaApos)} (Lisboa) se não cancelares. OK publica já; Cancelar impede.`
+      : `🎬 Reel para aprovar: ${slug}\nSó publica depois de carregares em OK. Sem resposta, não publica.`,
     reply_markup: { inline_keyboard: [[{ text: '✅ OK, publicar', callback_data: `ok:${id}` }, { text: '🚫 Cancelar', callback_data: `cancel:${id}` }], [{ text: '💬 Comentar', callback_data: `comentar:${id}` }]] },
   }));
   return id;
