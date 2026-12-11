@@ -20,7 +20,7 @@ export function payload(c, lote) {
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** GET (só leitura) repete em 429/5xx com backoff; POST (envio) nunca se repete, para não duplicar emails. */
-async function brevo(metodo, caminho, chave, corpo, tentativa = 1) {
+export async function brevo(metodo, caminho, chave, corpo, tentativa = 1) {
   const r = await fetch(`https://api.brevo.com/v3${caminho}`, { method: metodo, headers: { 'api-key': chave, accept: 'application/json', 'content-type': 'application/json' }, body: corpo ? JSON.stringify(corpo) : undefined, signal: AbortSignal.timeout(30000) });
   const t = await r.text();
   if (!r.ok && metodo === 'GET' && (r.status === 429 || r.status >= 500) && tentativa < 5) { await espera(3000 * tentativa); return brevo(metodo, caminho, chave, corpo, tentativa + 1); }
@@ -28,7 +28,7 @@ async function brevo(metodo, caminho, chave, corpo, tentativa = 1) {
   return t ? JSON.parse(t) : {};
 }
 
-async function jaEnviado(chave, para) {
+export async function jaEnviado(chave, para) {
   const r = await brevo('GET', `/smtp/emails?email=${encodeURIComponent(para)}&limit=5`, chave);
   return (r.transactionalEmails ?? []).length > 0;
 }
