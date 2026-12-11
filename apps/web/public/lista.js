@@ -10,7 +10,8 @@
     { k: 'autor', rot: 'Proponente', todos: 'Todos' },
     { k: 'tipo', rot: 'Tipo', todos: 'Todos' },
     { k: 'comissao', rot: 'Comissão', todos: 'Todas' },
-    { k: 'partido', rot: 'Partidos na votação', todos: 'Todos' }
+    { k: 'partido', rot: 'Partidos na votação', todos: 'Todos' },
+    { k: 'fase', rot: 'Fase', todos: 'Todas' }
   ];
   var ISO = /^\d{4}-\d{2}-\d{2}$/;
   var el = function (id) { return document.getElementById(id); };
@@ -19,7 +20,7 @@
   var data = function (s) { return s ? s.split('-').reverse().join('/') : ''; };
   var atrasar = function (f, ms) { var t; return function () { clearTimeout(t); t = setTimeout(f, ms); }; };
   var dados = [], pagina = 1, partidos = [], ref = '', multis = {};
-  var S = { estado: [], autor: [], tipo: [], comissao: [], partido: [] };
+  var S = { estado: [], autor: [], tipo: [], comissao: [], partido: [], fase: [] };
   var chipsDef = []; try { chipsDef = JSON.parse(el('chips').getAttribute('data-estados') || '[]'); } catch (e) { chipsDef = []; }
   var estado = function (r) { return r.d ? (r.d === 'aprovada' && r.m === 'publicada' ? 'Aprovada e publicada' : DEC[r.d]) : (ROT[r.m] || 'Em curso'); };
   var unicos = function (campo) { var m = {}; dados.forEach(function (r) { if (r[campo]) m[r[campo]] = 1; }); return Object.keys(m).sort(function (a, b) { return a.localeCompare(b, 'pt'); }); };
@@ -35,7 +36,7 @@
   function escreverEndereco() {
     var p = [], add = function (k, v) { p.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); };
     if (S.q) add('q', S.q);
-    ['estado', 'autor', 'tipo', 'comissao', 'partido'].forEach(function (k) { S[k].forEach(function (v) { add(k, v); }); });
+    ['estado', 'autor', 'tipo', 'comissao', 'partido', 'fase'].forEach(function (k) { S[k].forEach(function (v) { add(k, v); }); });
     if (S.partido.length && S.posicao !== 'favor') add('posicao', S.posicao);
     if (S.de || S.ate) { if (S.dt !== 'u') add('dt', S.dt); if (S.de) add('de', S.de); if (S.ate) add('ate', S.ate); }
     if (S.ordem !== 'u') add('ordem', S.ordem);
@@ -72,6 +73,7 @@
     if (ign !== 'estado' && S.estado.length && !tem(S.estado, r.d || 'em_curso')) return false;
     if (ign !== 'tipo' && S.tipo.length && !tem(S.tipo, r.t)) return false;
     if (ign !== 'autor' && S.autor.length && !autorCasa(r, S.autor)) return false;
+    if (ign !== 'fase' && S.fase.length && !tem(S.fase, r.m)) return false;
     if (ign !== 'comissao' && S.comissao.length && !tem(S.comissao, r.c)) return false;
     if (ign !== 'partido' && S.partido.length && !S.partido.some(function (p) { return posicaoCasa(r, p); })) return false;
     if (S.de || S.ate) { var d = r[S.dt]; if (!d || (S.de && d < S.de) || (S.ate && d > S.ate)) return false; }
@@ -80,7 +82,7 @@
   var consulta = function (ign, q) { return dados.filter(function (r) { return passa(r, ign, q); }); };
   var casa = {
     autor: function (r, v) { return autorCasa(r, [v]); }, tipo: function (r, v) { return r.t === v; },
-    comissao: function (r, v) { return r.c === v; }, partido: function (r, v) { return posicaoCasa(r, v); }
+    comissao: function (r, v) { return r.c === v; }, partido: function (r, v) { return posicaoCasa(r, v); }, fase: function (r, v) { return r.m === v; }
   };
 
   // ---------- componente de seleção múltipla (botão + painel de caixas de seleção; teclado: Tab/Espaço, Esc fecha)
@@ -116,7 +118,7 @@
     });
     m.val.textContent = sel.length === 0 ? f.todos : (sel.length === 1 ? rotuloValor(f.k, sel[0]) : fmt(sel.length) + ' selecionados');
   }
-  var rotuloValor = function (k, v) { return k === 'autor' && v === 'outros' ? OUTROS : v; };
+  var rotuloValor = function (k, v) { return k === 'autor' && v === 'outros' ? OUTROS : k === 'fase' ? (ROT[v] || v) : v; };
 
   // ---------- filtros ativos (um botão por seleção, com remoção individual)
   function ativos() {
@@ -225,6 +227,7 @@
     var vp = partidos.filter(function (p) { return dados.some(function (r) { return r.p[p]; }); });
     criarMulti(FAC[0], partidos.concat(['Governo', 'outros']), { outros: OUTROS });
     criarMulti(FAC[1], unicos('t')); criarMulti(FAC[2], unicos('c')); criarMulti(FAC[3], vp.length ? vp : partidos);
+    criarMulti(FAC[4], ['entrada', 'admitida', 'em_comissao', 'debate', 'votada_generalidade', 'votada_final', 'publicada', 'encerrada'].filter(function (m) { return dados.some(function (r) { return r.m === m; }); }), ROT);
     lerEndereco();
     var reiniciar = function () { pagina = 1; mostrar(); };
     el('f-q').addEventListener('input', atrasar(reiniciar, 220));
