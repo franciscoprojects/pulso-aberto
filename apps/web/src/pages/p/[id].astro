@@ -10,6 +10,8 @@ const grupoCom = p.comissao?.id ? agruparPorComissao(iniciativas).get(p.comissao
 const outras = outrasDaComissao(grupoCom, p.id);
 const estado = rotuloEstado(p.marco, p.decisao);
 const v = p.votacao;
+const ETAPAS = [['Entrada', ['entrada', 'admitida']], ['Comissão', ['em_comissao']], ['Debate', ['debate']], ['Votação', ['votada_generalidade', 'votada_final']], ['Fim do processo', ['publicada', 'encerrada']]];
+const atual = ETAPAS.findIndex(([, ms]) => ms.includes(p.marco));
 const base = `${p.tipo} ${p.numero ?? ''}. ${estado}. Proponentes: ${rotuloProponentes(p)}.`.replace(/\s+/g, ' ');
 const objeto = p.resumo?.texto?.replace(/\s+/g, ' ').trim();
 const descricao = objeto && base.length < 120 ? `${base} ${objeto}`.slice(0, 157).replace(/\s+\S*$/, '') + '…' : base;
@@ -65,6 +67,10 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
   <section aria-labelledby="h-fases">
     <h2 id="h-fases">Percurso</h2>
     <p class="mut pequeno">Não conhece estes termos? Veja <a href="/como-funciona-o-parlamento/">Como funciona o Parlamento</a>.</p>
+    {atual >= 0 && <>
+      <ol class="etapas" aria-label="Etapas do processo">{ETAPAS.map(([n], i) => <li class={i < atual ? 'feita' : i === atual ? 'atual' : ''} aria-current={i === atual ? 'step' : undefined}><span class="bola" aria-hidden="true"></span><span class="nome">{n}</span></li>)}</ol>
+      <p class="mut pequeno">Etapa atual: <strong>{ETAPAS[atual][0]}</strong>. Nem todas as propostas passam por todas as etapas (por exemplo, quando são retiradas ou rejeitadas).</p>
+    </>}
     <ol class="fases">{p.fases.map((f) => <li><time class="mut">{fmtData(f.data)}</time><span>{f.fase}</span></li>)}</ol>
   </section>
 
@@ -94,6 +100,16 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
 })();
 </script>
 <style is:global>
+  .etapas { list-style:none; margin:.8rem 0 .4rem; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; }
+  .etapas li { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:.35rem; font-size:.85rem; color:var(--mut); padding:0 .2rem; }
+  .etapas li::before { content:""; position:absolute; top:.55rem; left:-50%; width:100%; border-top:2px dashed var(--ctl); }
+  .etapas li:first-child::before { display:none; }
+  .etapas li.feita::before, .etapas li.atual::before { border-top:2px solid var(--pri); }
+  .etapas .bola { position:relative; z-index:1; width:1.1rem; height:1.1rem; border-radius:50%; background:var(--bg); border:2px solid var(--ctl); box-sizing:border-box; }
+  .etapas .feita .bola, .etapas .atual .bola { background:var(--pri); border-color:var(--pri); }
+  .etapas .atual .bola { box-shadow:0 0 0 3px var(--bg), 0 0 0 5px var(--pri); }
+  .etapas .atual .nome { color:var(--fg); font-weight:700; }
+  @media (max-width: 34rem) { .etapas li { font-size:.74rem; } }
   .acoes { margin:.2rem 0 1rem; } .acoes button { font:inherit; min-height:44px; padding:.4rem .9rem; background:var(--card); color:var(--fg); border:1px solid var(--ctl); border-radius:10px; cursor:pointer; } .acoes button:hover { border-color:var(--pri); }
   @media print { .acoes { display:none !important; } }
   .ficha { display:grid; grid-template-columns: max-content 1fr; gap:.5rem 1.6rem; margin:1.2rem 0; padding:1rem 1.2rem; background:var(--card); border:1px solid var(--bd); border-radius:12px; }
