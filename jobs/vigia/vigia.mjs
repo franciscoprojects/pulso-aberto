@@ -9,7 +9,7 @@ import { extrairCrons } from './src/cron.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const WF = path.join(AQUI, '..', '..', '.github', 'workflows');
-const { GH_TOKEN, GITHUB_REPOSITORY: REPO = 'franciscoprojects/pulso-aberto', GITHUB_STEP_SUMMARY } = process.env;
+const { GH_TOKEN, GITHUB_REPOSITORY: REPO = 'pulsoaberto/plataforma', GITHUB_STEP_SUMMARY } = process.env;
 const seco = process.argv.includes('--seco');
 const TITULO = 'Vigia: tarefas planeadas ou páginas com problemas';
 const MARCA = 'vigia-chaves:';

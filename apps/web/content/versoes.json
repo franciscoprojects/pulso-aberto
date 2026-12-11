@@ -181,6 +181,12 @@
       "versao": "0.36",
       "data": "2026-12-11",
       "resumo": "Em «Em breve no Plenário», cada dia mostra as primeiras 5 propostas e as restantes ficam num bloco que se expande («Ver as outras N propostas deste dia»)."
+    },
+    {
+      "versao": "0.37",
+      "data": "2026-12-11",
+      "resumo": "A ligação ao código das estatísticas passa a apontar para o novo endereço do repositório público.",
+      "tipo": "correção"
     }
   ],
   "textos": {

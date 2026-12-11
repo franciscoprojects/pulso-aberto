@@ -9,7 +9,7 @@ jobs:
     env:
       IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
       IG_USER: "17841463798129940"
-      IMG_URL: https://raw.githubusercontent.com/franciscoprojects/pulso-aberto/main/assets/test/teste.jpg
+      IMG_URL: https://raw.githubusercontent.com/pulsoaberto/plataforma/main/assets/test/teste.jpg
     steps:
       - name: Publicar post de teste
         run: |

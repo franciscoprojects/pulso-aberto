@@ -497,7 +497,7 @@ Os logs do Worker estão em mudança de preços a 2026-12-01 `[VERIFICADO]`: nã
 
 ## 16. Resultados da Fase 0 (atualizado a 2026-11-29)
 
-Medidos em execuções reais no GitHub Actions e no D1 (repositório `franciscoprojects/pulso-aberto`, workflows `Spike AR download` e `Spike D1`).
+Medidos em execuções reais no GitHub Actions e no D1 (repositório `pulsoaberto/plataforma`, workflows `Spike AR download` e `Spike D1`).
 
 | Spike | Resultado |
 |---|---|

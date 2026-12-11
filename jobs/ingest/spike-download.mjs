@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, writeFileSync } from 'node:fs';
 
-const UA = 'PulsoAberto-ingest/0.1 (+https://github.com/franciscoprojects/pulso-aberto)';
+const UA = 'PulsoAberto-ingest/0.1 (+https://github.com/pulsoaberto/plataforma)';
 const START = 'https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx';
 const out = { quando: new Date().toISOString(), passos: [] };
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#38;/g, '&');
