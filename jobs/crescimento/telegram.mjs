@@ -1,4 +1,4 @@
-// Envia o resumo curto da análise de crescimento para o Telegram do Francisco. Uso: node telegram.mjs <ficheiro>. Segredos: TELEGRAM_BOT_TOKEN, APROVACAO_API_KEY (nunca impressos).
+// Envia o resumo curto da análise de crescimento para o Telegram do responsável. Uso: node telegram.mjs <ficheiro>. Segredos: TELEGRAM_BOT_TOKEN, APROVACAO_API_KEY (nunca impressos).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

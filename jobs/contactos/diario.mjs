@@ -1,5 +1,5 @@
 // Envio diário automático (até MAX_DIA por dia) dos contactos de jobs/contactos/lote-*.json por Brevo.
-// Regras aprovadas pelo Francisco (2026-12-11): endereços públicos verificados, personalizados, 1 envio por pessoa (histórico do Brevo), parar à 1.ª devolução/queixa.
+// Regras aprovadas pelo responsável (2026-12-11): endereços públicos verificados, personalizados, 1 envio por pessoa (histórico do Brevo), parar à 1.ª devolução/queixa.
 // Falha fechada: se o Brevo não responder, não envia. Segredo: BREVO_API_KEY (nunca impresso).
 import { appendFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

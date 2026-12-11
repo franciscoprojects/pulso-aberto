@@ -2,7 +2,7 @@
 
 Data: 2026-11-28 · Estado: proposta para decisão, sem implementação · Língua: PT-PT
 
-**Legenda:** `[DECISÃO]` já tomada pelo Francisco · `[VERIFICADO]` confirmado nesta sessão numa página oficial (indico a fonte) · `[A VERIFICAR]` não confirmado, não depender sem testar · `[INFERÊNCIA]` raciocínio meu · `[PROPOSTA]` escolha minha, a validar.
+**Legenda:** `[DECISÃO]` já tomada pelo responsável · `[VERIFICADO]` confirmado nesta sessão numa página oficial (indico a fonte) · `[A VERIFICAR]` não confirmado, não depender sem testar · `[INFERÊNCIA]` raciocínio meu · `[PROPOSTA]` escolha minha, a validar.
 Os limites dos serviços foram lidos nas páginas oficiais a 2026-11-28 por leitura assistida (algumas páginas vieram truncadas ou resumidas); os valores mudam e as datas "última atualização" estão na secção 2.
 
 ---
@@ -14,7 +14,7 @@ Os limites dos serviços foram lidos nas páginas oficiais a 2026-11-28 por leit
 3. **A ingestão dos dados da AR não pode correr num Worker** (100 MB de JSON). Corre num job agendado no GitHub Actions, que descarrega, normaliza, calcula estado e votações por partido, e escreve só o *delta* no D1. O sucesso depende de o servidor da AR não bloquear os runners do GitHub `[A VERIFICAR — primeira spike]`.
 4. **A IA é exequível a custo zero** com Workers AI (10 000 neurónios/dia grátis `[VERIFICADO]`): embeddings `bge-m3` chegam para ~9 M de tokens/dia; o rótulo dos clusters custa ~10 neurónios por chamada. O limite real é a **moderação por LLM** (~5 000 justificações/dia). Os resumos IA das propostas (PRD §2.1) **ficam fora do MVP** (secção 12).
 5. **Estimativa:** ~70 dias de engenharia concentrada, ~8–10 semanas de calendário até beta fechada, ±40 %. As 4 semanas de modo sombra da deteção de fraude começam quando houver tráfego real, não antes.
-6. **Bloqueadores que só o Francisco desbloqueia:** conta Cloudflare, repositório GitHub, conta Instagram profissional + app Meta, decisão sobre entidade responsável, pedido de licença à AR, parecer jurídico antes de ligar texto livre e preferência política (secção 13).
+6. **Bloqueadores que só o responsável desbloqueia:** conta Cloudflare, repositório GitHub, conta Instagram profissional + app Meta, decisão sobre entidade responsável, pedido de licença à AR, parecer jurídico antes de ligar texto livre e preferência política (secção 13).
 
 ---
 
@@ -57,11 +57,11 @@ Não verificado (tratar como risco): termos de utilização do plano grátis Clo
 |---|---|---|
 | Neon (Postgres) + Worker/Vercel | 1 GB por projeto, 100 CU-h/mês, 5 GB egress/mês, escala a zero após 5 min, **sem pausa por inatividade**, pgvector disponível | Reserva para migrar se D1 não chegar. Não escolhida: cold start e 100 CU-h/mês são frágeis para tráfego contínuo |
 | Supabase grátis | 500 MB, 5 GB egress, **pausa após 1 semana sem atividade**, 2 projetos ativos, sem backups | Rejeitada: a pausa é incompatível com serviço público |
-| Servidor próprio / PC do Francisco | — | Rejeitada para produção (disponibilidade, exposição) |
+| Servidor próprio / PC do responsável | — | Rejeitada para produção (disponibilidade, exposição) |
 
 **Plano de saída:** SQL portável (sem funções específicas de D1), migrações versionadas e exportação semanal para R2 permitem migrar para Neon/Postgres sem reescrever o modelo. A API fica atrás de uma camada de repositório fina.
 
-### 2.4 "Dependência da Cloudflare" (a dúvida do Francisco)
+### 2.4 "Dependência da Cloudflare" (a dúvida do responsável)
 
 O Turnstile é o "teste de humano" gratuito da Cloudflare (a caixinha "não sou um robô", normalmente invisível). Sem ele, qualquer script votaria milhares de vezes. "Depender" quer dizer: se a Cloudflare alterar o preço, os termos ou ficar em baixo, ninguém consegue **obter um token e votar** até trocarmos de solução. Há também um aspeto de RGPD: a Cloudflare vê o IP dos visitantes, logo é subcontratante e tem de constar da AIPD.
 
@@ -217,7 +217,7 @@ Como não há plano pago, a quota gere-se em vez de se sofrer: **orçamento hor�
 Workflow GitHub Actions agendado (início: 1×/dia; frequência final depois de medir, secção 6.6). Passos:
 
 1. **Descobrir o URL** em cada execução: GET `DAIniciativas.aspx` → seguir a ligação "XVII Legislatura" → extrair `href` com `fich=IniciativasXVII_json`. Nunca guardar o URL. Falha explícita se a estrutura mudar. `User-Agent` identificável e contacto genérico do projeto (a definir).
-2. **Descarregar** (~98 MiB, ~21 s no teste feito no browser do Francisco) para disco; arquivar o gzip em R2 (últimos 7 snapshots + 1 por semana).
+2. **Descarregar** (~98 MiB, ~21 s no teste feito no browser do responsável) para disco; arquivar o gzip em R2 (últimos 7 snapshots + 1 por semana).
 3. **Processar em streaming** (não carregar 100 MB em memória) com tolerância a campos novos/nulos; `JSON.parse` duplo em `Comissao`/`PublicacaoFase`.
 4. **Validar antes de publicar** (*circuit breaker*): nº de iniciativas ≥ 98 % do anterior; nenhuma chave obrigatória em falta; `max(DataFase)` não recua. Se falhar: **não escreve**, abre alerta, mantém dados anteriores.
 5. **Normalizar** e calcular `hash_norm` por iniciativa (título, autores, fases, votações).
@@ -262,7 +262,7 @@ Entrada: string HTML tipo `A Favor: <I>1-PS</I>, <I> L</I>…<BR>Contra:<I>PSD</
 O **Governo, PAR, regiões, comissões e cidadãos não são partidos**: mostrar `autor_tipo` e nome.
 
 ### 6.4 Tipos publicados
-`publicada_no_site` por política: arrancar com Projetos e Propostas de Lei (959) e Projetos/Propostas de Resolução (1 384) e Deliberações; as restantes (inquéritos, apreciações, revisão constitucional) ficam ocultas até haver decisão `[PROPOSTA]`. O PRD diz "todas as propostas"; é decisão do Francisco se queremos todas desde o dia 1 (muda só uma configuração).
+`publicada_no_site` por política: arrancar com Projetos e Propostas de Lei (959) e Projetos/Propostas de Resolução (1 384) e Deliberações; as restantes (inquéritos, apreciações, revisão constitucional) ficam ocultas até haver decisão `[PROPOSTA]`. O PRD diz "todas as propostas"; é decisão do responsável se queremos todas desde o dia 1 (muda só uma configuração).
 
 ### 6.5 Documento oficial
 O PRD assume PDF. Na realidade: 1 388 `.docx`, 101 `.doc`, 150 `.pdf`, **775 sem link**. O botão passa a "Texto oficial na AR (Word/PDF)" e esconde-se quando vazio. Os links são `http://` e de durabilidade não verificada: guardar o URL como veio e não fazer *hotlink* de conteúdo.
@@ -291,16 +291,16 @@ Atenção: **sombra com pouco tráfego calibra mal**. Critério de saída além 
 
 ## 8. Backlog por fases
 
-Estimativas em **dias de engenharia concentrada** (Claude a implementar, Francisco a rever; ±40 %). Prioridade: P0 bloqueia lançamento, P1 desejável no beta, P2 pós-beta.
+Estimativas em **dias de engenharia concentrada** (Claude a implementar, o responsável a rever; ±40 %). Prioridade: P0 bloqueia lançamento, P1 desejável no beta, P2 pós-beta.
 
 ### Fase 0 — Spikes e desbloqueios (4 d + espera)
 | ID | Item | P | Est. | Critério de aceitação |
 |---|---|---|---|---|
-| 0.1 | Download e descoberta do URL a partir de um runner GitHub | P0 | 0,5 | Job obtém o JSON completo e `sha256`, 3 dias seguidos; se bloqueado, alternativa documentada (PC do Francisco via tarefa agendada) |
+| 0.1 | Download e descoberta do URL a partir de um runner GitHub | P0 | 0,5 | Job obtém o JSON completo e `sha256`, 3 dias seguidos; se bloqueado, alternativa documentada (PC do responsável via tarefa agendada) |
 | 0.2 | Medição D1: escritas/voto, atomicidade do UPDATE condicional, latência, CPU do Worker | P0 | 1 | `rows_written` por voto medido; teste de 2 PUT simultâneos afeta 1 linha; CPU < 8 ms no p99 |
 | 0.3 | Validação das regras de estado em ~60 iniciativas | P0 | 1,5 | Quadro de regressão reproduzido ou diferença explicada; R3 confirmada |
 | 0.4 | Turnstile + HMAC + PoW de ponta a ponta | P0 | 1 | Token emitido, voto aceite, token adulterado rejeitado |
-| 0.5 | Instagram: app Meta, conta profissional, publicar um carrossel de teste via API | P0 | 1 (+ Francisco) | Carrossel publicado na conta; token longo renovado |
+| 0.5 | Instagram: app Meta, conta profissional, publicar um carrossel de teste via API | P0 | 1 (+ responsável) | Carrossel publicado na conta; token longo renovado |
 | 0.6 | Pedido de licença à AR; início da medição diária (6.6) | P0 | 0,2 | Email enviado; workflow diário a correr |
 
 ### Fase 1 — Fundações (4 d)
@@ -325,14 +325,14 @@ Emissão de token, voto, edição/anulação única, formulário demográfico co
 
 ### Fase 5 — Controlo de fraude em sombra (6 d)
 Metadados grosseiros por voto, sinais S1–S6 (job horário), `auditoria`, relatório diário por email/issue, vista de revisão. Teste adversário T1–T3 em staging.
-*Aceitação:* sinais calculados para todas as propostas com votos; nenhum IP/UA persistido (teste automático sobre esquema e logs); relatório diário chega ao Francisco.
+*Aceitação:* sinais calculados para todas as propostas com votos; nenhum IP/UA persistido (teste automático sobre esquema e logs); relatório diário chega ao responsável.
 
 ### Fase 6 — Justificações e IA (11 d, em sombra)
 Pré-filtro determinístico, moderação, embeddings (Workers AI), clustering (Actions, Python), rotulagem, validação do rótulo, publicação por *feature flag*. Conjunto de referência de ~200–300 justificações anotadas.
 *Aceitação:* clusters e rótulos gerados para propostas de teste; zero rótulos com URL/nome/citação literal; qualidade medida contra o conjunto de referência antes de `ia_publica=1`.
 
 ### Fase 7 — Instagram (5 d)
-`generate.js` passa a exportar JPEG, endpoint/consulta de dados, hospedagem de imagens (R2 público) e publicação por API com **passo de aprovação** (o Francisco aprova um rascunho; sem aprovação, não publica) ao início, renovação de token, *throttle* abaixo de 50/24 h.
+`generate.js` passa a exportar JPEG, endpoint/consulta de dados, hospedagem de imagens (R2 público) e publicação por API com **passo de aprovação** (o responsável aprova um rascunho; sem aprovação, não publica) ao início, renovação de token, *throttle* abaixo de 50/24 h.
 *Aceitação:* carrossel completo publicado por job; nenhum cartão com decisão "Aprovada" para propostas só aprovadas na generalidade; só propostas em nível "Estabelecido" geram cartões `[sugestão do documento de fraude]`.
 
 ### Fase 8 — Conformidade e conteúdo (4 d, em paralelo)
@@ -379,7 +379,7 @@ Conclusões:
 
 ## 10. Instagram (impacto técnico)
 
-- **Conta e API:** conta Instagram **profissional**; Business Login for Instagram dispensa Página de Facebook `[VERIFICADO]`; permissões `instagram_business_basic` e `instagram_business_content_publish`; Standard Access basta para publicar na **própria** conta, sem *App Review* `[VERIFICADO na documentação; o comportamento do modo de desenvolvimento não ficou claro]`. Requer uma app Meta criada pelo Francisco (conta Facebook/developer). Eu faço o resto; só ele pode criar/autorizar a app e a conta.
+- **Conta e API:** conta Instagram **profissional**; Business Login for Instagram dispensa Página de Facebook `[VERIFICADO]`; permissões `instagram_business_basic` e `instagram_business_content_publish`; Standard Access basta para publicar na **própria** conta, sem *App Review* `[VERIFICADO na documentação; o comportamento do modo de desenvolvimento não ficou claro]`. Requer uma app Meta criada pelo responsável (conta Facebook/developer). Eu faço o resto; só ele pode criar/autorizar a app e a conta.
 - **Fluxo:** criar um *container* por imagem (`is_carousel_item`), depois o container `CAROUSEL`, depois `media_publish`. As imagens têm de estar num URL público **no momento da publicação** (R2).
 - **Alterações no que já existe:** `generate.js` produz PNG; a API só aceita **JPEG** ≤ 8 MB, sRGB, rácio 4:5 a 1,91:1 (1080×1350 serve). Adicionar exportação JPEG. A etapa manual "exportar contagens" passa a uma consulta que alimenta o JSON.
 - **Limites e operação:** 50 publicações/24 h (carrossel conta como 1); token longo de 60 dias com renovação agendada (endpoint de refresh **não lido**, confirmar na spike 0.5); se a API falhar, publico pelo browser como indicaste.
@@ -400,7 +400,7 @@ Conclusões:
 | E2E | Votar em staging, janela de 5 min, degradação sem quota, acessibilidade | Playwright (já instalado) + axe |
 | Segurança | Token adulterado/reutilizado, replay de Turnstile, enumeração de `vote_key`, injeção de instruções em justificações, XSS em texto livre | testes dirigidos + lista de verificação |
 | Adversário | T1 (repetidor), T2 (script), T3 (browser headless) contra staging | script próprio; resultados alimentam limiares |
-| IA | Conjunto de referência (~200–300 anotadas): coerência, fidelidade do rótulo, não agrupadas, estabilidade; injeção | amostra humana do Francisco/voluntários |
+| IA | Conjunto de referência (~200–300 anotadas): coerência, fidelidade do rótulo, não agrupadas, estabilidade; injeção | amostra humana do responsável/voluntários |
 | Carga | Pico simulado em staging | k6 |
 
 **Aviso importante:** as cotas do D1 e do Worker são **por conta**. Um teste de carga em staging consome a mesma cota diária da produção. Executar fora de horas de pico, com volume contabilizado, ou usar uma segunda conta Cloudflare só para testes.
@@ -424,7 +424,7 @@ Princípio: **observar sem identificar**. Nenhum log contém IP, cookie, `device
 | Instagram | publicações, erros, dias até expirar o token | Token < 10 dias |
 | Backups | exportação semanal D1 para R2 (cifrada), restauro testado trimestralmente | Falha do job |
 
-Os logs do Worker estão em mudança de preços a 2026-12-01 `[VERIFICADO]`: não construir o diagnóstico sobre eles. Métricas ficam em D1 (agregadas por hora, poucas linhas por hora). Painel interno: página estática gerada por job, só para o Francisco (sem dados pessoais).
+Os logs do Worker estão em mudança de preços a 2026-12-01 `[VERIFICADO]`: não construir o diagnóstico sobre eles. Métricas ficam em D1 (agregadas por hora, poucas linhas por hora). Painel interno: página estática gerada por job, só para o responsável (sem dados pessoais).
 
 ---
 
@@ -432,7 +432,7 @@ Os logs do Worker estão em mudança de preços a 2026-12-01 `[VERIFICADO]`: nã
 
 | # | Risco | Impacto | Mitigação |
 |---|---|---|---|
-| 1 | Servidor da AR bloqueia runners do GitHub | Sem dados novos | Spike 0.1; alternativa: tarefa agendada no PC do Francisco; pedir autorização à AR |
+| 1 | Servidor da AR bloqueia runners do GitHub | Sem dados novos | Spike 0.1; alternativa: tarefa agendada no PC do responsável; pedir autorização à AR |
 | 2 | Quota D1 de escrita (100 k/dia) esgotada por um pico (ex. post viral) | Votação para até 00:00 UTC | Orçamento horário de emissões; alerta a 70 %; degradação controlada. Sem plano pago (decisão) |
 | 3 | 100 k pedidos/dia esgotados | idem | Leituras via assets estáticos; mesma degradação controlada |
 | 4 | Termos do plano grátis impedem uso institucional/comercial | Interrupção ou conta suspensa | Ler termos antes do lançamento `[A VERIFICAR]`; plano de migração (SQL portável) |
@@ -442,7 +442,7 @@ Os logs do Worker estão em mudança de preços a 2026-12-01 `[VERIFICADO]`: nã
 | 8 | Atraso de ~6 min nos números percebido como erro | Confiança | Texto explicativo e voto próprio imediato |
 | 9 | Moderação insuficiente (quota Workers AI) | Texto abusivo na fila | Pré-filtro determinístico; só publica agregados validados |
 | 10 | Opinião política e texto livre sem parecer jurídico | Legal | *Feature flags* desligadas até haver parecer e AIPD |
-| 11 | Conta Cloudflare/GitHub/Meta no nome pessoal do Francisco | Responsabilidade e continuidade | Decidir entidade responsável; documentar sucessão e acessos |
+| 11 | Conta Cloudflare/GitHub/Meta no nome pessoal do responsável | Responsabilidade e continuidade | Decidir entidade responsável; documentar sucessão e acessos |
 | 12 | Regras da Meta sobre automação/IA, bloqueio da conta | Perde-se o canal | Aprovação humana, ritmo conservador, publicar também no site |
 | 13 | Modo sombra com pouco tráfego não calibra | Limiares fracos | Critério de saída por volume, não só por tempo |
 | 14 | Dependência de uma só pessoa | Gargalo | *Runbook*, alertas, automação, revisão diária mínima |
@@ -491,7 +491,7 @@ Os logs do Worker estão em mudança de preços a 2026-12-01 `[VERIFICADO]`: nã
 4. Mudar 1× nos 5 min; anular nos 5 min obriga a esperar 1 h para voltar a votar (5.3).
 5. Tipos publicados e repositório público: seguem a recomendação (6.4), a confirmar se houver objeção.
 
-**Ações que dependem do Francisco** (a lista curta e o que posso fazer por ele está na thread): criar as contas (Cloudflare, GitHub, Instagram/Meta), enviar o email à AR, decidir a entidade responsável e a conta de contacto, obter parecer jurídico, rever uma amostra da anotação da IA.
+**Ações que dependem do responsável** (a lista curta e o que posso fazer por ele está na thread): criar as contas (Cloudflare, GitHub, Instagram/Meta), enviar o email à AR, decidir a entidade responsável e a conta de contacto, obter parecer jurídico, rever uma amostra da anotação da IA.
 
 ---
 
@@ -507,7 +507,7 @@ Medidos em execuções reais no GitHub Actions e no D1 (repositório `franciscop
 
 Consequências: o orçamento de 5.4 confirma-se (votos ≈ 3–4 escritas, mais justificação e token). Estimativa revista: ~4–6 escritas por voto, ou seja **~17–25 mil votos/dia** antes de esgotar a quota de escritas.
 
-**R2 fora do MVP.** O R2 exige ativação no painel da Cloudflare (erro 10042 ao criar o bucket), que provavelmente pede um cartão `[NÃO VERIFICADO]`. Com orçamento zero não o ativamos. Substituições: (a) snapshots brutos da AR deixam de ser arquivados (re-descarregáveis; guarda-se `sha256`, contagens e `max_data_fase` por execução); (b) imagens do Instagram servidas por URL público do próprio site (assets estáticos) ou GitHub Pages; (c) backups do D1 cifrados (`age`) como artefacto privado de Actions, com a chave de decifra guardada pelo Francisco, além do Time Travel de 7 dias do D1. Isto altera 2.1, 2.2 e a fase 7.
+**R2 fora do MVP.** O R2 exige ativação no painel da Cloudflare (erro 10042 ao criar o bucket), que provavelmente pede um cartão `[NÃO VERIFICADO]`. Com orçamento zero não o ativamos. Substituições: (a) snapshots brutos da AR deixam de ser arquivados (re-descarregáveis; guarda-se `sha256`, contagens e `max_data_fase` por execução); (b) imagens do Instagram servidas por URL público do próprio site (assets estáticos) ou GitHub Pages; (c) backups do D1 cifrados (`age`) como artefacto privado de Actions, com a chave de decifra guardada pelo responsável, além do Time Travel de 7 dias do D1. Isto altera 2.1, 2.2 e a fase 7.
 
 Infraestrutura criada: bases D1 `pulso-ref` e `pulso-votos` (conta do projeto). A chave da Cloudflare está nos Secrets do GitHub; recomenda-se rodá-la antes do lançamento público (foi exposta numa captura de ecrã).
 

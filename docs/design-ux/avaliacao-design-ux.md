@@ -10,7 +10,7 @@ A página inicial tem 8 232 px de altura em desktop e 12 398 px em telemóvel, c
 
 Problemas que considero a corrigir primeiro: (1) versão/histórico incoerentes, (2) página inicial extensa e sem estado partilhável, (3) "Explorar propostas" / "O que vem a seguir" não se comportam como separadores, (4) não existe ligação para o Instagram em lado nenhum do site, (5) estados com cores de "bom/mau".
 
-## 2. Os pontos do Francisco, verificados
+## 2. Os pontos do responsável, verificados
 
 ### 2.1 Versão errada na página "Fontes e reutilização de dados" — confirmado, e é sistémico
 Há **três sistemas de versão independentes**, nenhum validado contra os outros:
@@ -55,7 +55,7 @@ Hoje: «Explorar propostas» é âncora para `#filtros` e «O que vem a seguir»
 Proposta: padrão **tabs** (WAI-ARIA): `role=tablist/tab/tabpanel`, setas esquerda/direita, estado selecionado visível por sombreado + sublinhado grosso + peso (não só cor), e o estado vai para o hash (`#propostas`, `#a-seguir`) para o botão "voltar" do browser e as ligações partilháveis funcionarem. O aviso global passa a apontar para `/#a-seguir`. Manter `/o-que-vai-mudar/` (existe nos posts do Instagram e no sitemap), a mostrar **o mesmo componente Astro** que o separador, para não duplicar conteúdo. Opcional, a decidir: um terceiro separador «Partidos em números» quando as estatísticas saírem (a plataforma já o trata no menu; evitar ter os dois).
 
 ### 2.5 Ligação para o Instagram — nunca existiu no site (resolvido entretanto no `main` pela thread da plataforma, `INSTAGRAM_URL`)
-Verificado no histórico git: o site nunca teve ligação ao Instagram. Só há o texto "@pulsoaberto.pt" em «O que vai mudar» (sem ligação). Se o Francisco se lembra de uma ligação, foi na bio do Instagram a apontar para o site (feita), não o contrário.
+Verificado no histórico git: o site nunca teve ligação ao Instagram. Só há o texto "@pulsoaberto.pt" em «O que vai mudar» (sem ligação). Se o responsável se lembra de uma ligação, foi na bio do Instagram a apontar para o site (feita), não o contrário.
 Proposta: ligação `https://www.instagram.com/pulsoaberto.pt/` (`rel="noopener me"`, texto «Instagram @pulsoaberto.pt», sem logótipo da Meta) no rodapé e em «O que vem a seguir»; não na barra principal. Atualizar a Política de Privacidade só se o site passar a embeber conteúdo da Meta (não é o caso: é uma ligação simples).
 
 ## 3. Problemas priorizados
@@ -75,7 +75,7 @@ Proposta: ligação `https://www.instagram.com/pulsoaberto.pt/` (`rel="noopener 
 10. Cabeçalho no telemóvel ocupa 123 px (logótipo de 220 px + menu em 2 linhas) mais 91 px do aviso (3 linhas). Logótipo ≤ 160 px, menu numa linha, aviso numa linha → ~110 px em vez de 214 px.
 11. Navegação: o menu principal só tem 3 entradas; «Fontes», «O que vai mudar», «Neutralidade» só no rodapé, e o rodapé tem 8–9 ligações numa só linha de texto. Propor: menu = Propostas · Partidos em números (quando existir) · Sobre; rodapé em 3 grupos curtos (Sobre o projeto / Dados e método / Legal e contacto). O logótipo e «Propostas» apontam ambos para `/` (redundante mas aceitável).
 12. Datas em formatos diferentes (ISO vs dd/mm/aaaa). Uma função/forma só; ISO nunca visível ao público.
-13. A frase de fonte do rodapé difere da prometida em «Fontes e reutilização» (2.1). Um só componente «Fonte» para rodapé e fichas, com a redação que o texto legal promete (decisão do Francisco/jurídico se mudar a redação).
+13. A frase de fonte do rodapé difere da prometida em «Fontes e reutilização» (2.1). Um só componente «Fonte» para rodapé e fichas, com a redação que o texto legal promete (decisão do responsável/jurídico se mudar a redação).
 14. Promessa «registamos a correção em /versao» sem secção de correções (2.1).
 15. O índice (`/indice.json`) tem 1 033 KB descomprimidos e é descarregado em todas as visitas à inicial, mesmo para quem só lê «Sobre». Sem urgência hoje; passar a carregar só ao interagir com a lista e, mais tarde, a paginar por partição.
 16. Sem JavaScript a lista não existe e o `noscript` remete para `sitemap.xml` (ilegível para pessoas). Proposta: a inicial gerada no servidor com os 20 mais recentes + ligação a `/propostas/2/…` estáticas, ou pelo menos uma página `/todas/` simples.
@@ -103,7 +103,7 @@ Não mexer em `main` até haver aprovação. Para evitar conflitos com a thread 
 Pedido à outra thread: avisar quando houver PR aberto sobre `index.astro`/`lista.js`/`Base.astro`, para esta thread fazer o PR 3 por cima do estado dela (ou o inverso).
 Esforço estimado (inclui testes e QA em claro/escuro e 375 px): PR1 ~½ dia, PR2 ~½ dia, PR3 ~1–1,5 dias, PR4 ~½ dia.
 
-## 6. Decisões que precisam do Francisco
+## 6. Decisões que precisam do responsável
 1. Aprovar o conjunto de 5 frases do carrossel (e validar a frase 4 com a neutralidade).
 2. Estados neutros (sem verde/vermelho): aprovar? (recomendado)
 3. Terceiro separador «Partidos em números» na inicial, ou só no menu? (recomendo só no menu)

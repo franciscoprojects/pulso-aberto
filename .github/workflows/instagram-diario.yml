@@ -167,7 +167,7 @@ jobs:
           set -eu
           ERRO=$(grep -a -h -m1 "^Error:" "$RUNNER_TEMP/diario.log" 2>/dev/null | cut -c1-300 || true)
           T="Instagram: a ronda diária falhou"
-          case "$ERRO" in *"API access blocked"*|*"OAuthException"*|*"token"*) T="Instagram: acesso à API bloqueado ou token inválido (precisa de ação do Francisco)";; esac
+          case "$ERRO" in *"API access blocked"*|*"OAuthException"*|*"token"*) T="Instagram: acesso à API bloqueado ou token inválido (precisa de ação do responsável)";; esac
           N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
           B="Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Nada foi publicado, ou a publicação não foi confirmada: verificar a conta antes de repetir. Erro: ${ERRO:-n/d}"
           if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi
