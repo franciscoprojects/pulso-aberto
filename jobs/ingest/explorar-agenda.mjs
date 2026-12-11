@@ -30,7 +30,7 @@ try {
   console.log('amostra:\n' + JSON.stringify(arr.slice(0, 3), null, 1).slice(0, 4000));
   const tipos = {}; for (const a of arr) { const k = a.extendedProps?.sectionName ?? a.SectionTitle ?? '?'; tipos[k] = (tipos[k] ?? 0) + 1; }
   console.log('contagem por tipo/secção:', JSON.stringify(tipos).slice(0, 1500));
-  for (const a of arr.filter((x) => /plen/i.test(`${x.extendedProps?.sectionName} ${x.title}`)).slice(0, 8)) console.log('PLENÁRIO:', a.id, a.start, a.title, '|', a.extendedProps?.subtitle, '|', (a.extendedProps?.text ?? '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').slice(0, 900), '| links:', [...(a.extendedProps?.text ?? '').matchAll(/BID=(\d+)/g)].map((m) => m[1]).join(','));
+  for (const a of arr.filter((x) => /plen/i.test(`${x.extendedProps?.sectionName} ${x.title}`)).slice(0, 30)) console.log('PLENÁRIO:', a.id, a.start, a.title, '|', a.extendedProps?.subtitle, '|', (a.extendedProps?.text ?? '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').slice(0, Number(process.env.TEXTO_MAX ?? 900)), '| links:', [...(a.extendedProps?.text ?? '').matchAll(/BID=(\d+)/g)].map((m) => m[1]).join(','));
 } catch { console.log('não é JSON; HTML: pistas');
   const set = new Set();
   for (const m of txt.matchAll(/(?:href|action|src)="([^"]+)"|(?:url|fetch|ajax|get|post)\s*[:(]\s*['"`]([^'"`]+)['"`]/gi)) { const v = (m[1] ?? m[2]).replace(/&amp;/g, '&'); if (!/\.(css|png|jpg|svg|woff2?|ico)(\?|$)/i.test(v) && !/^(#|mailto|javascript)/i.test(v)) set.add(v); }

@@ -15,3 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node jobs/ingest/explorar-agenda.mjs "${{ inputs.url }}"
+        env: { TEXTO_MAX: "4000" }
