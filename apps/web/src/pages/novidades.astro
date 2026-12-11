@@ -6,7 +6,7 @@ const DIAS = 14;
 const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const diaPt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${SEMANA[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${d} de ${MESES[m - 1]}`; };
-const MAX = 8;
+const MAX = 5;
 const proximos = agenda.disponivel ? agenda.dias : [];
 const atualizadoAgenda = agenda.gerado_em ? new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(agenda.gerado_em)).replace(',', ' às') : '';
 const corte = (() => { const d = new Date(`${meta.max_data_fase}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - DIAS); return d.toISOString().slice(0, 10); })();
@@ -23,7 +23,8 @@ for (const p of recentes) { const d = p.data_ultima_fase.slice(0, 10); if (dias.
         <p class="mut pequeno">Reuniões plenárias previstas na Agenda Parlamentar da Assembleia da República, com as propostas na ordem do dia que existem neste site. A agenda pode mudar; o que vale é a oficial. Atualizado em {atualizadoAgenda}.</p>
         <ul class="lista-p">{proximos.map((d) => <li><div class="li-topo"><strong class="dia-ag">{diaPt(d.dia)}</strong>{d.votacoes && <span class="selo">Com votações</span>}</div>
           {d.iniciativas.length > 0 ? <ul class="ag-itens">{d.iniciativas.slice(0, MAX).map((p) => <li><a href={`/p/${p.id}/`}>{p.tipo} {p.numero}</a> · {p.titulo}</li>)}</ul> : <p class="mut pequeno">Sem propostas deste site identificadas na ordem do dia.</p>}
-          {(d.iniciativas.length > MAX || d.foraDoSite > 0) && <p class="mut pequeno">{d.iniciativas.length > MAX ? `Mais ${d.iniciativas.length - MAX} propostas na ordem do dia. ` : ''}{d.foraDoSite > 0 ? `${d.foraDoSite} ${d.foraDoSite === 1 ? 'item' : 'itens'} que não está neste site.` : ''}</p>}
+          {d.iniciativas.length > MAX && <details class="ag-mais"><summary>Ver as outras {d.iniciativas.length - MAX} propostas deste dia</summary><ul class="ag-itens ag-rolar" tabindex="0" aria-label={`Outras ${d.iniciativas.length - MAX} propostas deste dia (lista com deslocamento)`}>{d.iniciativas.slice(MAX).map((p) => <li><a href={`/p/${p.id}/`}>{p.tipo} {p.numero}</a> · {p.titulo}</li>)}</ul></details>}
+          {d.foraDoSite > 0 && <p class="mut pequeno">{d.foraDoSite} {d.foraDoSite === 1 ? 'item' : 'itens'} na ordem do dia que não {d.foraDoSite === 1 ? 'está' : 'estão'} neste site.</p>}
         </li>)}</ul>
       </>) : <p class="mut">A Agenda Parlamentar não está disponível neste momento. Consulte-a diretamente em <a href="https://agenda.parlamento.pt" rel="noopener">agenda.parlamento.pt</a>.</p>}
     </section>
@@ -38,6 +39,8 @@ for (const p of recentes) { const d = p.data_ultima_fase.slice(0, 10); if (dias.
   </article>
 </Base>
 <style is:global>
+  .ag-rolar { max-height:22rem; overflow-y:auto; overscroll-behavior:contain; padding:.2rem .4rem .2rem 0 !important; } .ag-rolar:focus-visible { outline:3px solid var(--pri); outline-offset:2px; }
+  .ag-mais { margin:.3rem 0 .2rem; } .ag-mais summary { cursor:pointer; min-height:44px; display:flex; align-items:center; font-size:.92rem; font-weight:600; color:var(--pri); } .ag-mais summary:focus-visible { outline:3px solid var(--pri); outline-offset:2px; } .ag-mais[open] summary { margin-bottom:.1rem; }
   .dia-ag { color:var(--fg); font-size:.95rem; } .ag-itens { list-style:none; margin:.5rem 0 .2rem; padding:0; display:grid; gap:.35rem; } .lista-p .ag-itens li { position:static; background:none; border:0; border-radius:0; padding:0; font-size:.92rem; line-height:1.4; } .lista-p .ag-itens li:hover { border:0; } .ag-itens a { display:inline-block; padding:.65rem 0; margin:-.65rem 0; }
   .h-dia { font-size:1.05rem; margin:1.6rem 0 .5rem; } .n-dia { font-weight:400; font-size:.88rem; margin-left:.4rem; }
   .lista-p { list-style:none; padding:0; display:grid; gap:.5rem; max-width:none; }
