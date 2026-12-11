@@ -156,6 +156,11 @@
       "versao": "0.31",
       "data": "2026-12-11",
       "resumo": "A pesquisa da lista também encontra pelo nome da comissão, e a faixa de números deslizante passa a poder ser percorrida com o teclado."
+    },
+    {
+      "versao": "0.32",
+      "data": "2026-12-11",
+      "resumo": "Cada proposta tem um botão «Copiar ligação desta proposta» (só aparece quando o navegador o permite; não aparece na impressão)."
     }
   ],
   "textos": {

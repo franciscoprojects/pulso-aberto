@@ -27,6 +27,7 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
     {p.comissao && <><dt>Comissão</dt><dd>{p.comissao.nome}</dd></>}
     <dt>Texto oficial</dt><dd>{p.texto ? <a href={p.texto.url} rel="noopener">Abrir na Assembleia da República{p.texto.formato ? ` (${FORMATO[p.texto.formato] ?? p.texto.formato})` : ''}</a> : 'A Assembleia ainda não publicou o texto.'}</dd>
   </dl>
+  <p class="acoes"><button type="button" id="copiar" hidden>Copiar ligação desta proposta</button> <span id="copiar-estado" class="mut pequeno" role="status"></span></p>
 
   <details class="resumo">
     <summary>O que a proposta determina (texto oficial)</summary>
@@ -81,7 +82,20 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
     Encontrou um erro? <a href="/contacto/">Diga-nos</a>.
   </p>
 </Base>
+<script is:inline>
+(function () {
+  var b = document.getElementById('copiar'), st = document.getElementById('copiar-estado');
+  if (!b || !navigator.clipboard || !navigator.clipboard.writeText) return;
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    var u = location.origin + location.pathname;
+    navigator.clipboard.writeText(u).then(function () { st.textContent = 'Ligação copiada.'; }, function () { st.textContent = 'Não foi possível copiar; copie o endereço da barra do navegador.'; });
+  });
+})();
+</script>
 <style is:global>
+  .acoes { margin:.2rem 0 1rem; } .acoes button { font:inherit; min-height:44px; padding:.4rem .9rem; background:var(--card); color:var(--fg); border:1px solid var(--ctl); border-radius:10px; cursor:pointer; } .acoes button:hover { border-color:var(--pri); }
+  @media print { .acoes { display:none !important; } }
   .ficha { display:grid; grid-template-columns: max-content 1fr; gap:.5rem 1.6rem; margin:1.2rem 0; padding:1rem 1.2rem; background:var(--card); border:1px solid var(--bd); border-radius:12px; }
   .ficha dt { color:var(--mut); } .ficha dd { margin:0; }
   @media (max-width: 34rem) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom:.4rem; } }
