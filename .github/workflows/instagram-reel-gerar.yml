@@ -1,0 +1,81 @@
+name: instagram-reel-gerar
+# Gera Reels a partir de posts já publicados (cartões em vídeo) e envia-os ao Telegram para OK. Não publica nada: a publicação é do instagram-reel-publicar, só com OK.
+# Escolhe o post publicado mais recente (últimos 10 dias) que ainda não tem Reel.
+on:
+  schedule:
+    - cron: "20 9 * * *"
+    - cron: "50 9 * * *"
+    - cron: "20 10 * * *"
+  workflow_dispatch:
+    inputs:
+      pacote:
+        description: "Post de origem (ex.: assets/posts/2026-12-04-315253). Vazio = o mais recente sem Reel"
+        required: false
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: instagram-reel-gerar, cancel-in-progress: false }
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      PACOTE_IN: ${{ inputs.pacote }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 100 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Escolher post de origem
+        id: o
+        run: |
+          set -eu
+          P="${PACOTE_IN:-}"
+          if [ -z "$P" ]; then
+            ULT=$(git log -1 --format=%ct -- assets/reels || echo 0)
+            if [ $(( $(date -u +%s) - ${ULT:-0} )) -lt $((40*3600)) ]; then echo "último Reel há menos de 40 h: nada a gerar"; echo "pacote=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          if [ -z "$P" ]; then
+            for d in $(ls -d assets/posts/20* | sort -r); do
+              n=$(basename "$d")
+              [ -f "assets/reels/$n/reel.mp4" ] && continue
+              [ -f "$d/legenda.txt" ] || continue
+              ls "$d"/*.jpg >/dev/null 2>&1 || continue
+              # só posts com menos de 10 dias (a data é o prefixo do nome)
+              [ "$(date -u -d "${n:0:10}" +%s)" -ge "$(date -u -d '10 days ago' +%s)" ] || continue
+              P="$d"; break
+            done
+          fi
+          echo "pacote=$P" >> "$GITHUB_OUTPUT"
+          echo "origem: ${P:-(nenhuma)}"
+      - name: Gerar Reel
+        if: steps.o.outputs.pacote != ''
+        run: node jobs/instagram/reel-gerar.mjs "${{ steps.o.outputs.pacote }}" assets/reels
+      - name: Guardar na main
+        id: c
+        if: steps.o.outputs.pacote != ''
+        run: |
+          set -eu
+          N=$(basename "${{ steps.o.outputs.pacote }}")
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "assets/reels/$N"
+          git diff --cached --quiet || git commit -m "chore(instagram): reel assets/reels/$N"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "nome=$N" >> "$GITHUB_OUTPUT"
+      - name: Enviar prévia ao Telegram (exige OK)
+        if: steps.c.outputs.nome != ''
+        run: |
+          set -eu
+          python3 .github/scripts/publish_reel.py "assets/reels/${{ steps.c.outputs.nome }}" --validar
+          node jobs/aprovacao/reel-previa.mjs "assets/reels/${{ steps.c.outputs.nome }}"
+      - name: Avisar falha (issue)
+        if: failure()
+        run: |
+          set -eu
+          T="Instagram: a geração de Reels falhou"
+          N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
+          B="Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi
