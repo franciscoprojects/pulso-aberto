@@ -2,7 +2,7 @@ name: contactos-diario
 # Envio diário (até 5/dia) dos contactos pendentes de jobs/contactos/lote-*.json de contacto@pulsoaberto.pt via Brevo. Autorizado pelo Francisco a 2026-12-11. Pára à 1.ª devolução/queixa (30 dias) e avisa no Telegram.
 on:
   schedule:
-    - cron: "40 9 * * 1-5"
+    - cron: "40 9 * * *"
   workflow_dispatch:
 permissions:
   contents: read
