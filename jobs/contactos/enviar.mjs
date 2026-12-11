@@ -14,7 +14,7 @@ export function validar(c) {
 
 export function payload(c, lote) {
   validar(c);
-  return { sender: REMETENTE, to: [{ email: c.para, name: c.nome }], replyTo: { email: REMETENTE.email, name: REMETENTE.name }, subject: c.assunto, textContent: c.corpo, tags: ['contacto-institucional', lote] };
+  return { sender: REMETENTE, to: [{ email: c.para, name: c.nome }], ...(c.cc?.length ? { cc: c.cc } : {}), replyTo: { email: REMETENTE.email, name: REMETENTE.name }, subject: c.assunto, textContent: c.corpo, tags: ['contacto-institucional', lote] };
 }
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
