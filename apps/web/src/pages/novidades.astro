@@ -1,8 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { iniciativas, meta } from '../lib/dados.js';
+import { iniciativas, meta, agenda } from '../lib/dados.js';
 import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, consulta } from '../lib/etiquetas.js';
 const DIAS = 14;
+const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const diaPt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${SEMANA[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${d} de ${MESES[m - 1]}`; };
+const MAX = 8;
+const proximos = agenda.disponivel ? agenda.dias : [];
+const atualizadoAgenda = agenda.gerado_em ? new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(agenda.gerado_em)).replace(',', ' às') : '';
 const corte = (() => { const d = new Date(`${meta.max_data_fase}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - DIAS); return d.toISOString().slice(0, 10); })();
 const recentes = iniciativas.filter((p) => (p.data_ultima_fase ?? '') >= corte).sort((a, b) => b.data_ultima_fase.localeCompare(a.data_ultima_fase) || b.id.localeCompare(a.id));
 const dias = [];
@@ -11,6 +17,17 @@ for (const p of recentes) { const d = p.data_ultima_fase.slice(0, 10); if (dias.
 <Base titulo="Novidades" descricao={`Propostas da Assembleia da República com movimento nos últimos ${DIAS} dias, por dia, com a fase atual e ligação ao registo oficial.`}>
   <article class="texto">
     <h1>Novidades</h1>
+    <section aria-labelledby="h-breve">
+      <h2 id="h-breve" class="h-dia">Em breve no Plenário</h2>
+      {agenda.disponivel ? (proximos.length === 0 ? <p class="mut">A Agenda Parlamentar não tem reuniões plenárias nos próximos dias.</p> : <>
+        <p class="mut pequeno">Reuniões plenárias previstas na Agenda Parlamentar da Assembleia da República, com as propostas na ordem do dia que existem neste site. A agenda pode mudar; o que vale é a oficial. Atualizado em {atualizadoAgenda}.</p>
+        <ul class="lista-p">{proximos.map((d) => <li><div class="li-topo"><strong class="dia-ag">{diaPt(d.dia)}</strong>{d.votacoes && <span class="selo">Com votações</span>}</div>
+          {d.iniciativas.length > 0 ? <ul class="ag-itens">{d.iniciativas.slice(0, MAX).map((p) => <li><a href={`/p/${p.id}/`}>{p.tipo} {p.numero}</a> · {p.titulo}</li>)}</ul> : <p class="mut pequeno">Sem propostas deste site identificadas na ordem do dia.</p>}
+          {(d.iniciativas.length > MAX || d.foraDoSite > 0) && <p class="mut pequeno">{d.iniciativas.length > MAX ? `Mais ${d.iniciativas.length - MAX} propostas na ordem do dia. ` : ''}{d.foraDoSite > 0 ? `${d.foraDoSite} ${d.foraDoSite === 1 ? 'item' : 'itens'} que não está neste site.` : ''}</p>}
+        </li>)}</ul>
+      </>) : <p class="mut">A Agenda Parlamentar não está disponível neste momento. Consulte-a diretamente em <a href="https://agenda.parlamento.pt" rel="noopener">agenda.parlamento.pt</a>.</p>}
+    </section>
+    <h2 class="h-dia">O que mexeu nos últimos dias</h2>
     <p class="mut">Propostas cuja fase mais recente caiu nos últimos {DIAS} dias de dados (de {fmtData(corte)} a {fmtData(meta.max_data_fase)}), do dia mais recente para o mais antigo. Dados consultados em {consulta(meta).texto}. O registo oficial prevalece. Pode acompanhar por <a href="/feed.xml">feed Atom</a>.</p>
     <p><strong>{recentes.length}</strong> {recentes.length === 1 ? 'proposta' : 'propostas'} com movimento.</p>
     {dias.length === 0 && <p class="mut">Sem movimento neste período.</p>}
@@ -21,6 +38,7 @@ for (const p of recentes) { const d = p.data_ultima_fase.slice(0, 10); if (dias.
   </article>
 </Base>
 <style is:global>
+  .dia-ag { color:var(--fg); font-size:.95rem; } .ag-itens { list-style:none; margin:.5rem 0 .2rem; padding:0; display:grid; gap:.35rem; } .lista-p .ag-itens li { position:static; background:none; border:0; border-radius:0; padding:0; font-size:.92rem; line-height:1.4; } .lista-p .ag-itens li:hover { border:0; } .ag-itens a { display:inline-block; padding:.65rem 0; margin:-.65rem 0; }
   .h-dia { font-size:1.05rem; margin:1.6rem 0 .5rem; } .n-dia { font-weight:400; font-size:.88rem; margin-left:.4rem; }
   .lista-p { list-style:none; padding:0; display:grid; gap:.5rem; max-width:none; }
   .lista-p li { position:relative; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.75rem 1rem; transition:border-color .15s ease; } .lista-p li:hover, .lista-p li:focus-within { border-color:var(--pri); }

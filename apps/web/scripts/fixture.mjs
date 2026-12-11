@@ -11,3 +11,4 @@ mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/iniciativas.json', JSON.stringify(itens));
 writeFileSync('src/data/indice.json', JSON.stringify(itens.map(paraIndice)));
 writeFileSync('src/data/meta.json', JSON.stringify({ legislatura: 'XVII', total: itens.length, max_data_fase: '2026-02-03', consultado_em: '2026-11-29', descarregado_em: '2026-11-29T19:41:00.000Z', partidos: PARTIDOS_CONHECIDOS }));
+writeFileSync('src/data/agenda.json', JSON.stringify({ disponivel: true, gerado_em: '2026-11-29T19:41:00.000Z', de: '2026-11-29', ate: '2026-12-20', dias: [{ dia: '2026-12-02', votacoes: false, foraDoSite: 1, iniciativas: [{ id: '1', tipo: 'Projeto de Lei', numero: '1', titulo: 'Proposta de teste 1' }] }, { dia: '2026-12-04', votacoes: true, foraDoSite: 0, iniciativas: [{ id: '2', tipo: 'Projeto de Lei', numero: '2', titulo: 'Proposta de teste 2' }, { id: '3', tipo: 'Proposta de Lei', numero: '3', titulo: 'Proposta de teste 3' }] }] }));
