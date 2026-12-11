@@ -30,4 +30,8 @@ try {
   console.log('amostra:\n' + JSON.stringify(arr.slice(0, 3), null, 1).slice(0, 4000));
   const tipos = {}; for (const a of arr) { const k = a.SectionTitle ?? a.Tipo ?? a.EventType ?? a.OrderDay ?? '?'; tipos[k] = (tipos[k] ?? 0) + 1; }
   console.log('contagem por tipo/secção:', JSON.stringify(tipos).slice(0, 1500));
-} catch { console.log('não é JSON; início:\n' + txt.slice(0, 3000)); }
+} catch { console.log('não é JSON; HTML: pistas');
+  const set = new Set();
+  for (const m of txt.matchAll(/(?:href|action|src)="([^"]+)"|(?:url|fetch|ajax|get|post)\s*[:(]\s*['"`]([^'"`]+)['"`]/gi)) { const v = (m[1] ?? m[2]).replace(/&amp;/g, '&'); if (!/\.(css|png|jpg|svg|woff2?|ico)(\?|$)/i.test(v) && !/^(#|mailto|javascript)/i.test(v)) set.add(v); }
+  console.log([...set].slice(0, 150).join('\n'));
+  for (const m of txt.matchAll(/(vota[cç][^<]{0,80}|json|\.ics|exportar|api\/)/gi)) console.log('ctx:', txt.slice(Math.max(0, m.index - 80), m.index + 120).replace(/\s+/g, ' ')); }
