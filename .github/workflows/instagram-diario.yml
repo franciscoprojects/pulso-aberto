@@ -117,6 +117,8 @@ jobs:
           PUBLICAR: ${{ inputs.publicar }}
         run: |
           set -eu
+          # Disparo manual sem publicar=true é sempre ensaio (nem em modo "auto" publica).
+          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ "$PUBLICAR" != true ]; then echo "publicar=false" >> "$GITHUB_OUTPUT"; echo "ENSAIO manual (publicar != true): não publica."; exit 0; fi
           ATIVO=$(python3 -c 'import json;print(str(json.load(open("jobs/instagram/auto.json"))["ativo"]).lower())')
           OK="${{ steps.site.outputs.ok }}"
           if [ "$PUBLICAR" = true ] || [ "$ATIVO" = true ] || [ "$ATIVO" = auto ]; then

@@ -215,7 +215,7 @@ export function carrosselVaiAVotos(v, { consultadoEm, tema = 'claro' }) {
   const nomes = ['01-capa', ...grupos.map((_, k) => `0${2 + k}-leis`), `0${total}-leitura`];
   const legenda = `${primeiraLinha(v.dia)}
 
-A agenda da Assembleia da República marca votações para ${quando}. Na ordem do dia do Plenário desta semana há ${nLeis}${v.resolucoes ? ` e ${v.resolucoes} ${v.resolucoes === 1 ? 'projeto de resolução' : 'projetos de resolução'}` : ''}. Os cartões 2 a ${1 + grupos.length} listam as leis, pela ordem da agenda.
+A agenda da Assembleia da República marca votações para ${quando}. Na ordem do dia do Plenário desta semana há ${nLeis}${v.resolucoes ? ` e ${v.resolucoes} ${v.resolucoes === 1 ? 'projeto de resolução' : 'projetos de resolução'}` : ''}. ${grupos.length === 1 ? 'O cartão 2 lista' : `Os cartões 2 a ${1 + grupos.length} listam`} as leis, pela ordem da agenda.
 
 Isto é a agenda, não um resultado: a ordem das votações e eventuais adiamentos dependem da Assembleia da República. Depois da votação, o resultado e o voto de cada partido ficam no site.${LINK_NA_BIO ? '\nMais detalhe das propostas no site: link na bio.' : ''}
 
