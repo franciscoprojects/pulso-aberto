@@ -13,6 +13,8 @@ let alvo = process.argv[2];
 if (!alvo) {
   const h = await (await get(PAGINA)).text();
   const links = [...h.matchAll(/href="([^"]+)"/gi)].map((m) => m[1].replace(/&amp;/g, '&')).filter((x) => /fich=|\.json|\.xml|agenda/i.test(x));
+  console.log(`página: ${h.length} bytes; hrefs: ${[...h.matchAll(/href=/gi)].length}`);
+  for (const m of h.matchAll(/(json|xml|fich=|agenda)/gi)) { const i = m.index; console.log('ctx:', h.slice(Math.max(0, i - 120), i + 160).replace(/\s+/g, ' ')); if (m.index > 1e9) break; }
   console.log('ligações candidatas:\n' + [...new Set(links)].join('\n'));
   alvo = links.find((x) => /json/i.test(x) && /agenda/i.test(x)) ?? links.find((x) => /json/i.test(x));
   if (!alvo) { console.log('Nenhuma ligação JSON encontrada.'); process.exit(0); }
