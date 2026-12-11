@@ -1,0 +1,36 @@
+name: contactos-diario
+# Envio diário (até 5/dia) dos contactos pendentes de jobs/contactos/lote-*.json de contacto@pulsoaberto.pt via Brevo. Autorizado pelo Francisco a 2026-12-11. Pára à 1.ª devolução/queixa (30 dias) e avisa no Telegram.
+on:
+  schedule:
+    - cron: "40 9 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: contactos-enviar
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    env:
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      APROVACAO_API_KEY: ${{ secrets.APROVACAO_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Enviar pendentes (máx. 5/dia)
+        id: env
+        run: node jobs/contactos/diario.mjs
+      - name: Avisar no Telegram (só se saiu algum email)
+        if: success() && steps.env.outputs.enviados != '0'
+        run: node jobs/contactos/notificar.mjs "$RUNNER_TEMP/enviados-hoje.json" "${{ steps.env.outputs.enviados }}"
+      - name: Avisar (issue) se parou ou falhou
+        if: failure()
+        run: |
+          set -eu
+          T="Contactos: envio diário parado"
+          N=$(gh issue list --state open --search "\"$T\" in:title" --json number --jq '.[0].number // empty')
+          B="Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Parou por devolução/queixa nos últimos 30 dias ou falha do Brevo. Não enviou nada."
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$B"; else gh issue create --title "$T" --body "$B"; fi
