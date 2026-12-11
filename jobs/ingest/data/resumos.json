@@ -15386,6 +15386,11 @@
   "nulo": true,
   "regra": 2
  },
+ "377485": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e684e445a6b4f5755324c5755314d3249744e474d785a6931694d7a59784c545a6d4d6a51335a6d52684d446c6b5a69356b62324e34&fich=3a46d9e6-e53b-4c1f-b361-6f247fda09df.docx&Inline=true",
+  "nulo": true,
+  "regra": 2
+ },
  "377486": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67334e6d45324e4445354c5445344e3245744e444d30595331694d57566d4c575a6c4e444e684e57526d4e6a566b5953356b62324e34&fich=876a6419-187a-434a-b1ef-fe43a5df65da.docx&Inline=true",
   "tipo": "objeto",
@@ -15518,10 +15523,24 @@
   "nulo": true,
   "regra": 2
  },
+ "377506": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324669597a513459545a684c57566c597a51744e4445324f4330354f4752684c57566b59544178596a67344f444e6d4d53356b62324e34&fich=abc48a6a-eec4-4168-98da-eda01b8883f1.docx&Inline=true",
+  "tipo": "resolutiva",
+  "texto": "[…] suspender a contagem do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP, entre os dias 11 de dezembro de 2026 e 5 de janeiro de 2027, inclusive.»",
+  "truncado": false,
+  "regra": 2
+ },
  "377507": {
   "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526a4e474a69596d526b4c5752684d4449744e4449774e6930344f574d314c5445344d57466d4d5755784e574e6c4e43356b62324e34&fich=dc4bbbdd-da02-4206-89c5-181af1e15ce4.docx&Inline=true",
   "tipo": "resolutiva",
   "texto": "[…] suspender a contagem do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP, entre os dias 7 e 25 de janeiro de 2027, inclusive.»",
+  "truncado": false,
+  "regra": 2
+ },
+ "377508": {
+  "u": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526c4e474d795a444e6b4c575135597a49744e444a6d595331684d7a56694c546b315a474e694e7a566d5a4746685a53356b62324e34&fich=de4c2d3d-d9c2-42fa-a35b-95dcb75fdaae.docx&Inline=true",
+  "tipo": "objeto",
+  "texto": "A presente lei introduz o voto electrónico remoto, a título facultativo, para os eleitores recenseados no estrangeiro nas eleições para a Assembleia da República, procedendo à 7 Cfr. artigos R. 176-3 a R. 176-3-11 do Código Eleitoral francês, atualizados pelo Decreto n.º 2026-349, de 7 de maio de 2026, e do artigo R. 176-4-5 do mesmo Código. 3 alteração da respetiva lei eleitoral, aprovada pela Lei n.º 14/79, de 16 de maio, na sua redação atual.",
   "truncado": false,
   "regra": 2
  }
