@@ -3,7 +3,7 @@
 import { diaSemana, segundaDe, diasEntre } from './selecao.mjs';
 
 const BASE = 'https://agenda.parlamento.pt/Index?handler=Calendar';
-const UA = 'Mozilla/5.0 (compatible; PulsoAberto-agenda/0.1; +https://github.com/franciscoprojects/pulso-aberto)';
+const UA = 'Mozilla/5.0 (compatible; PulsoAberto-agenda/0.1; +https://github.com/pulsoaberto/plataforma)';
 const TIPOS_LEI = ['Proposta de Lei', 'Projeto de Lei'];
 
 const NOMEADAS = (() => {

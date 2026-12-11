@@ -9,7 +9,7 @@ import { paraSite, paraIndice } from './src/export.js';
 import { compararIndices, avisosFrescura, digestMarkdown, haMudancas } from './src/diff-diario.js';
 
 const SITE = process.env.SITE_URL ?? 'https://pulsoaberto.pt';
-const REPO = process.env.GITHUB_REPOSITORY ?? 'franciscoprojects/pulso-aberto';
+const REPO = process.env.GITHUB_REPOSITORY ?? 'pulsoaberto/plataforma';
 const seco = process.argv.includes('--seco');
 
 async function json(url) {
