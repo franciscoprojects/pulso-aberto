@@ -68,7 +68,7 @@
   }
   function posicaoCasa(r, p) { return !!(r.p[p] && tem(r.p[p], S.posicao)); }
   function passa(r, ign, q) {
-    if (q.length) { var t = norm(r.ti + ' ' + r.t + ' ' + (r.n || '')); for (var i = 0; i < q.length; i++) if (t.indexOf(q[i]) < 0) return false; }
+    if (q.length) { var t = norm(r.ti + ' ' + r.t + ' ' + (r.n || '') + ' ' + (r.c || '')); for (var i = 0; i < q.length; i++) if (t.indexOf(q[i]) < 0) return false; }
     if (ign !== 'estado' && S.estado.length && !tem(S.estado, r.d || 'em_curso')) return false;
     if (ign !== 'tipo' && S.tipo.length && !tem(S.tipo, r.t)) return false;
     if (ign !== 'autor' && S.autor.length && !autorCasa(r, S.autor)) return false;
