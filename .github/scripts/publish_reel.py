@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publica um Reel no Instagram a partir de assets/reels/<pacote>/ (reel.mp4 + legenda.txt).
-Idempotente: não publica se já existir uma publicação com a mesma legenda. Token via env IG_TOKEN. Nunca imprime o token.
+Só aparece no separador Reels (share_to_feed=false, decisão do Francisco 2026-12-11). Idempotente: não publica se já existir uma publicação com a mesma legenda. Token via env IG_TOKEN. Nunca imprime o token.
 Uso: publish_reel.py <pacote> [--validar]   (--validar só confere o pacote, sem chamar a API)"""
 import json, os, sys, time, urllib.parse, urllib.request, urllib.error
 
@@ -39,7 +39,7 @@ for m in call("GET", f"{USER}/media", {"fields": "id,caption,permalink", "limit"
     if (m.get("caption") or "").strip() == caption:
         print("JÁ PUBLICADO:", m["permalink"]); sys.exit(0)
 
-c = call("POST", f"{USER}/media", {"media_type": "REELS", "video_url": RAW, "caption": caption, "share_to_feed": "true"})
+c = call("POST", f"{USER}/media", {"media_type": "REELS", "video_url": RAW, "caption": caption, "share_to_feed": "false"})
 cid = c["id"]; print("contentor:", cid)
 for _ in range(60):
     s = call("GET", cid, {"fields": "status_code,status"})
