@@ -4,7 +4,8 @@ import { readFileSync, readdirSync, existsSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { planear, dataLisboa, agendadoJaPublicado, postsDeAgendadosHoje } from './src/selecao.mjs';
-import { carrosselLei, carrosselResumo, carrosselMensal, escrever } from './src/cartoes.mjs';
+import { carrosselLei, carrosselResumo, carrosselMensal, carrosselVaiAVotos, escrever } from './src/cartoes.mjs';
+import { buscarAgenda, diasComVotacoes, iniciativasDaSemana, proximoVaiAVotos } from './src/agenda.mjs';
 import { estatisticasDeSite, decididasDoMes, N_MIN_BLOCO } from './src/mensal.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
@@ -59,11 +60,31 @@ async function agendadoPronto() {
   }
   return null;
 }
+// Agenda da AR: votações marcadas para os próximos dias. Falha da agenda não pára a ronda (avisa e segue sem "vai a votos").
+let vaiAVotos = null;
+if (config.vai_a_votos && !config.modo_eleitoral) {
+  try {
+    const fim = new Date(Date.parse(hoje + 'T00:00:00Z') + 6 * 864e5).toISOString().slice(0, 10);
+    const ini = new Date(Date.parse(hoje + 'T00:00:00Z') - 7 * 864e5).toISOString().slice(0, 10);
+    const eventos = await buscarAgenda(ini, fim);
+    const porId = new Map(itens.map((i) => [String(i.id), i]));
+    const votacoes = diasComVotacoes(eventos).filter((d) => d > hoje).map((d) => iniciativasDaSemana(eventos, d, porId));
+    vaiAVotos = proximoVaiAVotos({ hoje, votacoes, postsIG: posts });
+    console.log(`agenda: ${votacoes.length} dia(s) com votações; ${vaiAVotos ? `vai a votos de ${vaiAVotos.dia}` : 'nada a anunciar hoje'}`);
+  } catch (e) { console.log(`::warning::Agenda da AR indisponível; sem "vai a votos" nesta ronda: ${e.message}`); }
+}
+// Tema alternado: o contrário do último pacote publicado (meta.tema do mais recente por data).
+function temaAlternado() {
+  if (!existsSync(saida)) return 'claro';
+  const pacotes = readdirSync(saida).filter((d) => /^\d{4}-\d{2}-\d{2}/.test(d) && existsSync(path.join(saida, d, 'meta.json'))).sort();
+  for (const d of pacotes.reverse()) { const t = JSON.parse(readFileSync(path.join(saida, d, 'meta.json'), 'utf8')).tema; if (t) return t === 'claro' ? 'escuro' : 'claro'; }
+  return 'claro';
+}
 const mesForcado = arg('mes'); // só para ensaio: gera o resumo mensal desse mês (AAAA-MM) com os dados atuais
 // Posts agendados já publicados hoje (ex.: destaque às 14h) não contam para o limite diário das publicações normais (resumo semanal às 19h).
 const nAgendadosHoje = postsDeAgendadosHoje(agendados.filter((a) => a.verificado).map((a) => ({ ...a, primeira: primeiraLinha(a) })), posts, hoje);
 const configPlano = { ...config, max_por_dia: config.max_por_dia + nAgendadosHoje };
-let plano = mesForcado ? { acao: 'mensal', per: { ano: Number(mesForcado.slice(0, 4)), mes: Number(mesForcado.slice(5)) }, motivo: `ensaio forçado do resumo mensal ${mesForcado}` } : planear({ itens, hoje, postsIG: posts, publicadosIds, config: configPlano, hora, consultadoEm: (meta.consultado_em ?? '').slice(0, 10) });
+let plano = mesForcado ? { acao: 'mensal', per: { ano: Number(mesForcado.slice(0, 4)), mes: Number(mesForcado.slice(5)) }, motivo: `ensaio forçado do resumo mensal ${mesForcado}` } : planear({ itens, hoje, postsIG: posts, publicadosIds, config: configPlano, hora, consultadoEm: (meta.consultado_em ?? '').slice(0, 10), vaiAVotos });
 let estMensal = null;
 if (plano.acao === 'mensal') { // números do mês vêm do JSON publicado pelo site (mesmo cálculo das páginas)
   const chave = `${plano.per.ano}-${String(plano.per.mes).padStart(2, '0')}`;
@@ -87,7 +108,7 @@ console.log(`PLANO ${hoje}: ${plano.acao} — ${plano.motivo}`);
 saidaGH('acao', plano.acao); saidaGH('motivo', plano.motivo.replace(/\n/g, ' '));
 if (plano.acao === 'nada') { saidaGH('pacote', ''); process.exit(0); }
 const ctx = { consultadoEm: meta.consultado_em };
-const pacote = plano.acao === 'individual' ? carrosselLei(plano.item, ctx) : plano.acao === 'mensal' ? carrosselMensal(estMensal, ctx) : carrosselResumo(plano.semana, ctx);
+const pacote = plano.acao === 'vaivotos' ? carrosselVaiAVotos(plano.dados, { ...ctx, tema: temaAlternado() }) : plano.acao === 'individual' ? carrosselLei(plano.item, ctx) : plano.acao === 'mensal' ? carrosselMensal(estMensal, ctx) : carrosselResumo(plano.semana, ctx);
 const pasta = path.join(saida, pacote.slug);
 await escrever(pacote, pasta);
 console.log('Pacote:', pasta);

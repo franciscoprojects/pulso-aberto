@@ -5,6 +5,7 @@
   "paginas_obrigatorias": ["/", "/sobre/", "/privacidade/", "/metodologia/", "/contacto/", "/partidos-em-numeros/"],
   "mensal_desde": "2026-11",
   "sem_normais_ate": "2026-12-01",
+  "vai_a_votos": true,
   "max_por_dia": 1,
   "max_leis_por_semana": 4,
   "janela_individual_dias": 14

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { ORDEM_PARTIDOS, ordenarPartidos } from '@pulso/shared';
 import { rotuloIni, semCartaoEstado } from './selecao.mjs';
 import { N_MIN_BLOCO, N_MIN_PAR } from './mensal.mjs';
+import { diaPt, primeiraLinha } from './agenda.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(AQUI, '..');
@@ -189,6 +190,45 @@ Fonte: Assembleia da República (dados abertos). O Pulso Aberto não tem ligaç�
     `Resoluções e outras iniciativas decididas: ${outras.length}, ${ap(cO.a)} e ${rj(cO.r)}. Fonte: Assembleia da República.`,
   ];
   return { slides, nomes: ['01-resumo', '02-leis', '03-resolucoes'], legenda, alt, slug: `${semana.fim}-resumo-semanal`, tema, meta: { tipo: 'resumo', serie: 'resumo', tema, semana: [semana.inicio, semana.fim], total: todas.length } };
+}
+
+// ---------- "vai a votos" (agenda da AR; informa, não opina) ----------
+const POR_CARTAO = 5, MAX_CARTOES_LISTA = 2;
+export function carrosselVaiAVotos(v, { consultadoEm, tema = 'claro' }) {
+  TEMA = tema;
+  const leis = v.leis; const mostradas = leis.slice(0, POR_CARTAO * MAX_CARTOES_LISTA); const resto = leis.length - mostradas.length;
+  const grupos = []; for (let k = 0; k < mostradas.length; k += POR_CARTAO) grupos.push(mostradas.slice(k, k + POR_CARTAO));
+  const total = 1 + grupos.length + 1; const quando = diaPt(v.dia);
+  const nLeis = leis.length === 1 ? '1 lei' : `${leis.length} leis`;
+  const slides = [
+    `<div class="pad" style="align-items:flex-start">${etiqueta('resumo', `Vai a votos · ${diaMes(v.dia)}`)}<div class="tt">A Assembleia da República tem votações agendadas para ${esc(quando)}</div>
+       <div style="margin-top:60px"><span class="big">${leis.length}</span><span style="font-size:40px;color:var(--mute);margin-left:20px">${leis.length === 1 ? 'lei na ordem do dia da semana' : 'leis na ordem do dia da semana'}</span></div>
+       <div class="meta">Propostas e projetos de lei em debate no Plenário até esse dia.${v.resolucoes ? ` Há ainda ${v.resolucoes} ${v.resolucoes === 1 ? 'projeto de resolução' : 'projetos de resolução'}, que não listamos.` : ''}</div></div>${rodape(1, total)}`,
+    ...grupos.map((g, k) => `<div class="pad" style="justify-content:flex-start;padding-top:96px"><div class="kicker">Leis na ordem do dia · ${k + 1} de ${grupos.length}</div>
+       <div class="lista">${g.map((i) => `<div class="li"><div><small>${esc(rotuloIni(i))}</small><span class="t">${esc(i.titulo)}</span></div><span class="pill pd">${esc(autoriaCurta(i) || '—')}</span></div>`).join('')}</div>
+       ${k === grupos.length - 1 && resto > 0 ? `<div class="src">E mais ${resto} no site.</div>` : ''}</div>${rodape(2 + k, total)}`),
+    `<div class="pad" style="justify-content:flex-start;padding-top:110px"><div class="kicker">Para ler com cuidado</div><div class="kv">
+       <div><b>Isto é a agenda</b><span>Não é um resultado. A ordem das votações e eventuais adiamentos são decididos pela Assembleia da República.</span></div>
+       <div><b>Depois da votação</b><span>O resultado e o voto de cada partido ficam no site, com a mesma ordem de sempre.</span></div></div>
+       <div class="src">Fonte: Agenda Parlamentar da Assembleia da República, obtida a ${esc(dataPt(consultadoEm))}. O Pulso Aberto não tem ligação oficial à Assembleia da República.</div><div style="margin-top:36px">${institucional()}</div></div>${rodape(total, total)}`,
+  ];
+  const nomes = ['01-capa', ...grupos.map((_, k) => `0${2 + k}-leis`), `0${total}-leitura`];
+  const legenda = `${primeiraLinha(v.dia)}
+
+A agenda da Assembleia da República marca votações para ${quando}. Na ordem do dia do Plenário desta semana há ${nLeis}${v.resolucoes ? ` e ${v.resolucoes} ${v.resolucoes === 1 ? 'projeto de resolução' : 'projetos de resolução'}` : ''}. Os cartões 2 a ${1 + grupos.length} listam as leis, pela ordem da agenda.
+
+Isto é a agenda, não um resultado: a ordem das votações e eventuais adiamentos dependem da Assembleia da República. Depois da votação, o resultado e o voto de cada partido ficam no site.${LINK_NA_BIO ? '\nMais detalhe das propostas no site: link na bio.' : ''}
+
+Fonte: Agenda Parlamentar da Assembleia da República. O Pulso Aberto não tem ligação oficial à Assembleia da República. Se vires um erro, escreve-nos: ${CONTACTO}
+
+#assembleiadarepublica #transparencia #politica #portugal
+`;
+  const alt = [
+    `Vai a votos: a Assembleia da República tem votações agendadas para ${quando}. Há ${nLeis} na ordem do dia do Plenário da semana.`,
+    ...grupos.map((g, k) => `Leis na ordem do dia, parte ${k + 1} de ${grupos.length}: ${g.map((i) => `${rotuloIni(i)}, ${i.titulo}`).join('; ')}.${k === grupos.length - 1 && resto > 0 ? ` E mais ${resto} no site.` : ''}`),
+    'Isto é a agenda e não um resultado: a ordem das votações e os adiamentos são decididos pela Assembleia da República. Fonte: Agenda Parlamentar da Assembleia da República.',
+  ];
+  return { slides, nomes, legenda, alt, slug: `${v.dia}-vai-a-votos`, tema, meta: { tipo: 'vaivotos', serie: 'agenda', tema, dia_votacoes: v.dia, leis: leis.map((i) => String(i.id)), resolucoes: v.resolucoes } };
 }
 
 // ---------- resumo mensal de estatísticas (série Explica, escuro) ----------
