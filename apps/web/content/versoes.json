@@ -161,6 +161,11 @@
       "versao": "0.32",
       "data": "2026-12-11",
       "resumo": "Cada proposta tem um botão «Copiar ligação desta proposta» (só aparece quando o navegador o permite; não aparece na impressão)."
+    },
+    {
+      "versao": "0.33",
+      "data": "2026-12-11",
+      "resumo": "No percurso de cada proposta, uma barra de etapas (entrada, comissão, debate, votação, fim do processo) mostra em que ponto está, sem cores de aprovação ou rejeição."
     }
   ],
   "textos": {
