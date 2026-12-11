@@ -176,6 +176,11 @@
       "versao": "0.35",
       "data": "2026-12-11",
       "resumo": "A página «Novidades» passa a mostrar «Em breve no Plenário»: as reuniões plenárias previstas na Agenda Parlamentar, os dias com votações e as propostas na ordem do dia que existem no site."
+    },
+    {
+      "versao": "0.36",
+      "data": "2026-12-11",
+      "resumo": "Em «Em breve no Plenário», cada dia mostra as primeiras 5 propostas e as restantes ficam num bloco que se expande («Ver as outras N propostas deste dia»)."
     }
   ],
   "textos": {
