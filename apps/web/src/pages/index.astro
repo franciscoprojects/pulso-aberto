@@ -29,7 +29,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
       <div class="slides">{FRASES.map((f, i) => <div class="slide" role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
       <div class="dots" id="dots" data-sangra role="group" aria-label="Escolher frase" hidden></div>
     </section>
-    <dl class="numeros" aria-label={`Números até ${fmtData(meta.max_data_fase)}`}>{NUMEROS.map(([n, t]) => <div><dt>{t}</dt><dd>{n.toLocaleString('pt-PT')}</dd></div>)}</dl>
+    <dl class="numeros" tabindex="0" aria-label={`Números até ${fmtData(meta.max_data_fase)}`}>{NUMEROS.map(([n, t]) => <div><dt>{t}</dt><dd>{n.toLocaleString('pt-PT')}</dd></div>)}</dl>
   </section>
 
   <div class="tabs" id="separadores" role="tablist" aria-label="Secções da página inicial" hidden>
@@ -41,7 +41,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
     <h2 class="visually-hidden" id="propostas">Propostas da XVII Legislatura</h2>
     <p class="mut pequeno">Dados até {fmtData(meta.max_data_fase)}. Consultados à Assembleia em {consulta(meta).texto}.</p>
     <form id="filtros" class="filtros" aria-label="Filtrar propostas" onsubmit="return false" data-partidos={JSON.stringify(partidos)} data-ref={meta.max_data_fase}>
-      <label>Pesquisar<input type="search" id="f-q" placeholder="Palavras do título ou número (ex.: 1356)" autocomplete="off" /></label>
+      <label>Pesquisar<input type="search" id="f-q" placeholder="Título, comissão ou número (ex.: 1356)" autocomplete="off" /></label>
       <div class="grelha">
         <div class="campo"><span class="rot" id="l-autor">Proponente</span><div class="multi" id="m-autor"></div></div>
         <div class="campo"><span class="rot" id="l-tipo">Tipo</span><div class="multi" id="m-tipo"></div></div>
@@ -96,6 +96,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
 </Base>
 <style is:global>
   .hero h1 { font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); line-height:1.12; letter-spacing:-.025em; max-width:40rem; margin:.4rem 0 .6rem; }
+  .numeros:focus-visible { outline:3px solid var(--pri); outline-offset:2px; }
   .numeros { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:1.2rem 0 1.6rem; }
   .numeros > div { display:flex; flex-direction:column-reverse; justify-content:flex-end; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.7rem .9rem; }
   .numeros dt { font-size:.82rem; color:var(--mut); line-height:1.35; } .numeros dd { margin:0; font-size:1.7rem; font-weight:700; letter-spacing:-.02em; line-height:1.15; font-variant-numeric:tabular-nums; }
