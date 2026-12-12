@@ -3,10 +3,10 @@
   var $ = function (s) { return document.querySelector(s); };
   var raiz = document.documentElement;
 
-  // ---------- Números do topo: contagem até ao valor (os valores finais já estão no HTML; sem JS ou com "reduzir movimento" não há animação)
+  // ---------- Números do topo: contagem até ao valor (os valores finais já estão no HTML; só na primeira visita da sessão, e sem JS ou com "reduzir movimento" não há animação)
   (function () {
     var dds = document.querySelectorAll('.numeros dd[data-n]');
-    if (!dds.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (!dds.length || !raiz.classList.contains('intro') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     var t0 = null, DUR = 1100;
     var passo = function (t) {
       if (t0 === null) t0 = t;

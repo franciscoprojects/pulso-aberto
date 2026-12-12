@@ -44,6 +44,7 @@ for (const d of diasAgenda) for (const i of d.iniciativas) if (!proxPorId[i.id])
 const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'entradas nos últimos 30 dias'], [mov7, 'com movimento nos últimos 7 dias'], [decididas30, 'encerradas nos últimos 30 dias']];
 ---
 <Base titulo="">
+  <script is:inline slot="hero">try{if(!sessionStorage.getItem('intro')){document.documentElement.classList.add('intro');sessionStorage.setItem('intro','1');}}catch(e){}</script>
   <section class="hero-faixa" slot="hero" aria-labelledby="h-hero"><div class="wrap hero">
     <div class="hero-txt">
       <p class="eyebrow"><span class="pulso" aria-hidden="true"></span>XVII Legislatura · dados oficiais</p>
@@ -141,7 +142,8 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .hero { display:grid; gap:.2rem 2rem; padding-top:1.1rem; padding-bottom:.5rem; }
   .hero h1 { font-size:clamp(1.7rem,1.1rem + 2.6vw,3rem); line-height:1.08; letter-spacing:-.03em; font-weight:800; max-width:40rem; margin:.4rem 0 .6rem; color:#fff; } .hero h1 .acc { color:#7fd6dc; }
   .hero-hemi { display:none; margin:0; position:relative; } .hero-hemi svg { display:block; width:100%; height:auto; } .hero-hemi figcaption { position:absolute; left:0; right:0; top:78%; text-align:center; color:#9cc2c5; font-size:.85rem; pointer-events:none; } .hero-hemi strong { display:block; color:#fff; font-size:1.6rem; font-weight:800; line-height:1.1; margin-bottom:.2rem; }
-  .hero-hemi circle { transform-box:fill-box; transform-origin:center; animation:lugar .5s cubic-bezier(.2,.8,.3,1) backwards; transition:transform .22s cubic-bezier(.3,1.6,.5,1), filter .22s, fill .22s; } .hero-hemi circle:hover { transform:scale(2.4); fill:#b6f3f6; filter:drop-shadow(0 0 6px rgba(76,194,201,.9)) drop-shadow(0 0 14px rgba(76,194,201,.6)); }
+  .hero-hemi circle { transform-box:fill-box; transform-origin:center; transition:transform .22s cubic-bezier(.3,1.6,.5,1), filter .22s, fill .22s; } .hero-hemi circle:hover { transform:scale(2.4); fill:#b6f3f6; filter:drop-shadow(0 0 6px rgba(76,194,201,.9)) drop-shadow(0 0 14px rgba(76,194,201,.6)); }
+  html.intro .hero-hemi circle { animation:lugar .5s cubic-bezier(.2,.8,.3,1) backwards; }
   @keyframes lugar { from { opacity:0; transform:scale(.2); } to { opacity:1; transform:scale(1); } }
   @media (min-width: 56rem) { .hero { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; padding-top:2.2rem; } .hero-hemi { display:block; } .numeros { grid-column:1/-1; } }
   @media (min-width: 56rem) { .hero { padding-top:3.2rem; padding-bottom:1.6rem; gap:.4rem 3rem; } .hero h1 { font-size:clamp(2.4rem,1rem + 2.6vw,3.4rem); margin:.7rem 0 1.1rem; } .car .slide { font-size:1.2rem !important; } .hero-faixa .numeros { margin-top:1.6rem; } .hero-faixa .numeros > div { padding:1.1rem 1.3rem; border-radius:16px; } .hero-faixa .numeros dd { font-size:2.5rem; font-weight:800; letter-spacing:-.03em; } .hero-hemi figcaption strong { font-size:2.7rem; } }
@@ -161,18 +163,18 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .car { margin:0 0 1.1rem; } .car .slide p { margin:0; } .car .slide { margin:.2rem 0; font-size:clamp(1.05rem,3.6vw,1.3rem); line-height:1.35; font-weight:500; }
   .car .slides { display:grid; min-height:3.4rem; } .car .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease, visibility .5s; } .car .slide.on { opacity:1; visibility:visible; transform:none; }
   @media (min-width: 40rem) { .car .slides { min-height:2rem; } }
-  .car .dots { display:flex; margin:-.4rem 0 0 -11px; } .car .dots[hidden] { display:flex; visibility:hidden; }
+  .car .dots { display:flex; min-height:44px; margin:-.4rem 0 0 -11px; } .car .dots[hidden] { display:flex; visibility:hidden; }
   .car .dots button { border:0; background:none; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; padding:0; }
   .car .dots button::before { content:""; width:9px; height:9px; border-radius:99px; background:var(--ctl); opacity:.55; transition:all .2s; }
   .car .dots button:hover::before, .car .dots button:focus-visible::before { opacity:1; background:var(--pri); transform:scale(1.5); }
   .car .dots button[aria-current="true"]::before { background:var(--pri); opacity:1; width:22px; }
   @media (prefers-reduced-motion: reduce) { .car .slide, .car .dots button::before { transition:none; transform:none !important; } }
-  /* abertura: o texto do topo e os números sobem e aparecem em sequência (como no conceito) */
+  /* abertura (só na primeira visita de cada sessão, para não atrasar a navegação): o texto do topo e os números sobem e aparecem em sequência */
   @media (prefers-reduced-motion: no-preference) {
     @keyframes sobe { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-    .hero-txt > *, .hero-faixa .numeros > div { animation:sobe .55s cubic-bezier(.2,.7,.2,1) backwards; }
-    .hero-txt > :nth-child(2) { animation-delay:.08s; } .hero-txt > :nth-child(3) { animation-delay:.16s; } .hero-txt > :nth-child(4) { animation-delay:.24s; }
-    .hero-faixa .numeros > div:nth-child(1) { animation-delay:.3s; } .hero-faixa .numeros > div:nth-child(2) { animation-delay:.38s; } .hero-faixa .numeros > div:nth-child(3) { animation-delay:.46s; } .hero-faixa .numeros > div:nth-child(4) { animation-delay:.54s; }
+    html.intro .hero-txt > *, html.intro .hero-faixa .numeros > div { animation:sobe .55s cubic-bezier(.2,.7,.2,1) backwards; }
+    html.intro .hero-txt > :nth-child(2) { animation-delay:.08s; } html.intro .hero-txt > :nth-child(3) { animation-delay:.16s; } html.intro .hero-txt > :nth-child(4) { animation-delay:.24s; }
+    html.intro .hero-faixa .numeros > div:nth-child(1) { animation-delay:.3s; } html.intro .hero-faixa .numeros > div:nth-child(2) { animation-delay:.38s; } html.intro .hero-faixa .numeros > div:nth-child(3) { animation-delay:.46s; } html.intro .hero-faixa .numeros > div:nth-child(4) { animation-delay:.54s; }
   }
   /* secções da página inicial (uma só página, com âncoras) */
   .sec { scroll-margin-top:5.5rem; margin:0 0 2.2rem; } .sec > h2 { font-size:1.45rem; letter-spacing:-.02em; margin:1.8rem 0 .3rem; }
