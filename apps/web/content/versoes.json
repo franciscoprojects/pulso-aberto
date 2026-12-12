@@ -187,6 +187,11 @@
       "data": "2026-12-11",
       "resumo": "A ligação ao código das estatísticas passa a apontar para o novo endereço do repositório público.",
       "tipo": "correção"
+    },
+    {
+      "versao": "0.38",
+      "data": "2026-12-12",
+      "resumo": "Nova imagem do topo: cabeçalho escuro com o logótipo, faixa de abertura da página inicial com os números em destaque, ilustração dos 230 lugares do hemiciclo e frases que rodam. Os números contam até ao valor ao abrir a página (sem animação com «reduzir movimento»)."
     }
   ],
   "textos": {

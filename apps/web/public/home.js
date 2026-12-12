@@ -25,6 +25,20 @@
     window.addEventListener('hashchange', doEndereco); doEndereco();
   }
 
+  // ---------- Números do topo: contagem até ao valor (os valores finais já estão no HTML; sem JS ou com "reduzir movimento" não há animação)
+  (function () {
+    var dds = document.querySelectorAll('.numeros dd[data-n]');
+    if (!dds.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var t0 = null, DUR = 1100;
+    var passo = function (t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
+      Array.prototype.forEach.call(dds, function (d) { d.textContent = Math.round(Number(d.getAttribute('data-n')) * e).toLocaleString('pt-PT'); });
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  })();
+
   // ---------- Carrossel: sempre em andamento (3 s por frase); pára ao pairar/focar e com "reduzir movimento"
   var car = $('#car'), slides = car ? Array.prototype.slice.call(car.querySelectorAll('.slide')) : [], pontos = $('#dots');
   if (car && slides.length > 1 && pontos) {

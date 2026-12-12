@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import OQueVemASeguir from '../components/OQueVemASeguir.astro';
 import { meta, iniciativas as indice } from '../lib/dados.js';
 import { ESTADO_FILTRO, fmtData, consulta } from '../lib/etiquetas.js';
+import { layout } from '../lib/hemiciclo.js';
+import { LUGARES } from '../lib/estatisticas.js';
 const partidos = meta.partidos;
 const contagem = (k) => indice.filter((x) => (x.decisao ?? 'em_curso') === k).length;
 const PLURAL = { em_curso: 'Em curso', aprovada: 'Aprovadas', rejeitada: 'Rejeitadas', retirada: 'Retiradas', prejudicada: 'Prejudicadas' };
@@ -20,17 +22,27 @@ const antes = (n) => { const d = new Date(`${meta.max_data_fase}T12:00:00Z`); d.
 const mov7 = indice.filter((x) => (x.data_ultima_fase ?? '') >= antes(7)).length;
 const novas30 = indice.filter((x) => (x.data_entrada ?? '') >= antes(30)).length;
 const decididas30 = indice.filter((x) => x.decisao && (x.decisao_data ?? x.data_ultima_fase ?? '') >= antes(30)).length;
+// Hemiciclo decorativo do topo: só ilustra os lugares da Assembleia (sem votos nem partidos).
+const TOTAL = Object.values(LUGARES).reduce((a, b) => a + b, 0);
+const H = layout(TOTAL, 8, 280, 0.38);
+const lugaresH = H.lugares.map((l, i) => { const f = i / TOTAL, c = 1 - Math.abs(l.a / Math.PI - 0.5) * 2; return { ...l, d: Math.round(i * 3), cor: `hsl(184 ${45 + Math.round(f * 20)}% ${38 + Math.round(c * 22)}%)` }; });
 const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'entradas nos últimos 30 dias'], [mov7, 'com movimento nos últimos 7 dias'], [decididas30, 'encerradas nos últimos 30 dias']];
 ---
 <Base titulo="">
-  <section class="hero" aria-labelledby="h-hero">
-    <h1 id="h-hero">O que se decide no Parlamento, em linguagem clara.</h1>
-    <section class="car" id="car" aria-roledescription="carrossel" aria-label="Objetivos da plataforma">
-      <div class="slides">{FRASES.map((f, i) => <div class="slide" role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
-      <div class="dots" id="dots" data-sangra role="group" aria-label="Escolher frase" hidden></div>
-    </section>
-    <dl class="numeros" tabindex="0" aria-label={`Números até ${fmtData(meta.max_data_fase)}`}>{NUMEROS.map(([n, t]) => <div><dt>{t}</dt><dd>{n.toLocaleString('pt-PT')}</dd></div>)}</dl>
-  </section>
+  <section class="hero-faixa" slot="hero" aria-labelledby="h-hero"><div class="wrap hero">
+    <div class="hero-txt">
+      <h1 id="h-hero">O que se decide no Parlamento, <span class="acc">em linguagem clara.</span></h1>
+      <section class="car" id="car" aria-roledescription="carrossel" aria-label="Objetivos da plataforma">
+        <div class="slides">{FRASES.map((f, i) => <div class="slide" role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
+        <div class="dots" id="dots" data-sangra role="group" aria-label="Escolher frase" hidden></div>
+      </section>
+    </div>
+    <figure class="hero-hemi">
+      <svg viewBox={`0 0 ${H.largura} ${H.altura}`} aria-hidden="true" focusable="false">{lugaresH.map((l) => <circle cx={l.x} cy={l.y} r={H.raioLugar} fill={l.cor} style={`animation-delay:${l.d}ms`} />)}</svg>
+      <figcaption><strong>{TOTAL}</strong> lugares no hemiciclo</figcaption>
+    </figure>
+    <dl class="numeros" tabindex="0" aria-label={`Números até ${fmtData(meta.max_data_fase)}`}>{NUMEROS.map(([n, t]) => <div><dt>{t}</dt><dd data-n={n}>{n.toLocaleString('pt-PT')}</dd></div>)}</dl>
+  </div></section>
 
   <div class="tabs" id="separadores" role="tablist" aria-label="Secções da página inicial" hidden>
     <button type="button" role="tab" id="t-propostas" aria-controls="p-propostas" aria-selected="true">Explorar propostas</button>
@@ -96,7 +108,21 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   <script is:inline src="/lista.js" defer></script>
 </Base>
 <style is:global>
-  .hero h1 { font-size:clamp(1.6rem,1.1rem + 2.2vw,2.5rem); line-height:1.12; letter-spacing:-.025em; max-width:40rem; margin:.4rem 0 .6rem; }
+  /* faixa escura do topo da página inicial (a mesma nos dois temas) */
+  .hero-faixa { background:#0c2a2e; color:#fff; border-bottom:1px solid rgba(255,255,255,.1); overflow:hidden; }
+  .hero { display:grid; gap:.2rem 2rem; padding-top:1.1rem; padding-bottom:.5rem; }
+  .hero h1 { font-size:clamp(1.7rem,1.1rem + 2.6vw,3rem); line-height:1.08; letter-spacing:-.03em; font-weight:800; max-width:40rem; margin:.4rem 0 .6rem; color:#fff; } .hero h1 .acc { color:#7fd6dc; }
+  .hero-hemi { display:none; margin:0; } .hero-hemi svg { display:block; width:100%; height:auto; } .hero-hemi figcaption { text-align:center; color:#b9d2d4; font-size:.85rem; margin-top:-.4rem; } .hero-hemi strong { display:block; color:#fff; font-size:1.6rem; font-weight:800; line-height:1.1; }
+  .hero-hemi circle { transform-box:fill-box; transform-origin:center; animation:lugar .5s cubic-bezier(.2,.8,.3,1) backwards; transition:transform .2s cubic-bezier(.3,1.6,.5,1), filter .2s; } .hero-hemi circle:hover { transform:scale(2); filter:drop-shadow(0 0 5px rgba(127,214,220,.9)) brightness(1.5); }
+  @keyframes lugar { from { opacity:0; transform:scale(.2); } to { opacity:1; transform:scale(1); } }
+  @media (min-width: 56rem) { .hero { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; padding-top:2.2rem; } .hero-hemi { display:block; } .numeros { grid-column:1/-1; } }
+  .hero-faixa :focus-visible { outline-color:#7fd6dc; }
+  .hero-faixa .numeros > div { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16); transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .hero-faixa .numeros > div:hover { transform:translateY(-3px); border-color:#7fd6dc; box-shadow:0 10px 26px rgba(0,0,0,.35), 0 0 0 1px rgba(127,214,220,.45); }
+  .hero-faixa .numeros dt { color:#a9cdd0; } .hero-faixa .numeros dd { color:#fff; transition:color .2s; } .hero-faixa .numeros > div:hover dd { color:#b6f3f6; }
+  .hero-faixa .car .slide { color:#cfe3e5; } .hero-faixa .car .dots button::before { background:#fff; opacity:.6; } .hero-faixa .car .dots button:hover::before, .hero-faixa .car .dots button:focus-visible::before, .hero-faixa .car .dots button[aria-current="true"]::before { background:#7fd6dc; opacity:1; }
+  @media (prefers-reduced-motion: reduce) { .hero-hemi circle, .hero-faixa .numeros > div { animation:none; transition:none; } .hero-hemi circle:hover, .hero-faixa .numeros > div:hover { transform:none; } }
+  @media print { .hero-faixa { background:#fff !important; color:#000 !important; } .hero h1, .hero h1 .acc, .hero-faixa .car .slide, .hero-faixa .numeros dd, .hero-faixa .numeros dt { color:#000 !important; } .hero-hemi { display:none; } }
   .numeros:focus-visible { outline:3px solid var(--pri); outline-offset:2px; }
   .numeros { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:1.2rem 0 1.6rem; }
   .numeros > div { display:flex; flex-direction:column-reverse; justify-content:flex-end; background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:.7rem .9rem; }
