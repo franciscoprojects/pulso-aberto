@@ -64,7 +64,12 @@ const grupos = [
     .skip { position:absolute; left:-999px; top:0; background:var(--pri); color:var(--pri-fg); padding:.5rem 1rem; z-index:10; }
     .skip:focus { left:0; }
     .wrap { max-width: 60rem; margin: 0 auto; padding: 0 16px; }
-    header.site { border-bottom:1px solid var(--bd); background:var(--card); }
+    header.site { border-bottom:1px solid rgba(255,255,255,.12); background:#0c2a2e; color:#e9f1f2; }
+    header.site img.logo-claro { display:none !important; } header.site img.logo-escuro { display:block !important; }
+    header.site a:focus-visible, header.site button:focus-visible { outline-color:#7fd6dc; }
+    header.site a.ig { border-color:rgba(255,255,255,.5); color:#fff; } header.site a.ig:hover { border-color:#7fd6dc; color:#7fd6dc; }
+    header.site button.tema { background:transparent; border-color:rgba(255,255,255,.5); } header.site button.tema:hover { border-color:#7fd6dc; } header.site .tema .bola { background:#7fd6dc; color:#06292b; }
+    @media (min-width: 56rem) { header.site { position:sticky; top:0; z-index:15; } }
     header.site .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding-top:12px; padding-bottom:0; }
     img.logo { display:block; width:auto; height:40px; } img.logo-escuro { display:none; } header.site a.marca { display:block; line-height:0; height:40px; }
     .topo { display:flex; align-items:center; gap:12px; height:40px; order:2; }
@@ -75,7 +80,7 @@ const grupos = [
     :root[data-theme="dark"] img.logo-claro { display:none; } :root[data-theme="dark"] img.logo-escuro { display:block; }
     .previa { background:var(--warn); color:#fff; text-align:center; padding:.4rem 1rem; font-size:.9rem; }
     @media (prefers-color-scheme: dark) { .previa { color:#1b1200; } }
-    .aviso-topo { background:var(--card); border-bottom:1px solid var(--bd); text-align:center; padding:.35rem 1rem; line-height:1.3; font-size:.88rem; color:var(--mut); }
+    .aviso-topo { background:#0a2024; border-bottom:1px solid rgba(255,255,255,.1); text-align:center; padding:.35rem 1rem; line-height:1.3; font-size:.88rem; color:#b9d2d4; } .aviso-topo a { color:#7fd6dc; } .aviso-topo strong { color:#fff; }
     .aviso-bloco { border-left:4px solid var(--pri); }
     button.tema { position:relative; display:inline-flex; align-items:center; width:56px; height:32px; min-height:0; padding:0; border-radius:999px; border:1px solid var(--ctl); background:var(--card); font-size:.85rem; line-height:1; }
     button.tema::after, a.ig::after { content:""; position:absolute; inset:-6px; }
@@ -89,11 +94,11 @@ const grupos = [
     input:hover, select:hover, button:hover { border-color: var(--pri); }
     input:focus, select:focus { border-color: var(--pri); }
     select, option { background-color: var(--card); color: var(--fg); }
-    header.site nav { display:flex; align-items:center; order:3; width:100%; margin-top:12px; border-top:1px solid var(--bd); overflow-x:auto; scrollbar-width:none; }
-    header.site nav a { position:relative; margin:0; padding:0 12px; min-height:44px; display:inline-flex; align-items:center; white-space:nowrap; text-decoration:none; color:var(--fg); }
-    header.site nav a:first-child { padding-left:0; } header.site nav a:hover { text-decoration:underline; text-decoration-color:var(--bd); text-underline-offset:6px; }
+    header.site nav { display:flex; align-items:center; order:3; width:100%; margin-top:12px; border-top:1px solid rgba(255,255,255,.14); overflow-x:auto; scrollbar-width:none; }
+    header.site nav a { position:relative; margin:0; padding:0 12px; min-height:44px; display:inline-flex; align-items:center; white-space:nowrap; text-decoration:none; color:#e9f1f2; }
+    header.site nav a:first-child { padding-left:0; } header.site nav a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.5); text-underline-offset:6px; color:#fff; }
     header.site nav a[aria-current="page"] { font-weight:600; }
-    header.site nav a[aria-current="page"]::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--pri); }
+    header.site nav a[aria-current="page"]::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:#7fd6dc; }
     header.site nav a:first-child[aria-current="page"]::after { left:0; } .so-largo { display:none; }
     @media (min-width: 56rem) {
       header.site .wrap { flex-wrap:nowrap; padding-top:16px; padding-bottom:16px; } img.logo, header.site a.marca { height:48px; } .topo { height:48px; order:3; margin-left:12px; }
@@ -128,6 +133,7 @@ const grupos = [
     <div class="topo"><a class="ig" href={cfg.INSTAGRAM_URL} target="_blank" rel="noopener noreferrer me" aria-label="Instagram @pulsoaberto.pt (abre noutro separador)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><button type="button" id="tema" class="tema" role="switch" aria-checked="false" aria-label="Tema escuro" title="Alternar entre tema claro e escuro" hidden><span class="bola" aria-hidden="true"></span></button></div>
     <nav aria-label="Principal"><a href="/" aria-current={ativo('/') ? 'page' : undefined}>Propostas</a><a href="/novidades/" aria-current={ativo('/novidades/') ? 'page' : undefined}>Novidades</a><a href="/partidos-em-numeros/" aria-label="Os partidos em números" aria-current={ativo('/partidos-em-numeros/') ? 'page' : undefined}><span class="so-estreito">Partidos</span><span class="so-largo">Os partidos em números</span></a><a href="/sobre/" aria-current={ativo('/sobre/') ? 'page' : undefined}>Sobre</a><a href="/metodologia/" aria-current={ativo('/metodologia/') ? 'page' : undefined}>Metodologia</a></nav>
   </div></header>
+  <slot name="hero" />
   <main id="conteudo"><div class="wrap">{trilho && <nav class="migalhas" aria-label="Localização"><ol>{trilho.map(([t, h], i) => <li>{h && i < trilho.length - 1 ? <a href={h}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}</ol></nav>}<slot /></div></main>
   <footer class="site"><div class="wrap">
     <p><strong>Pulso Aberto</strong> · Um projeto TOP — Transparência e Opinião Pública · <a href="/versao/">Versão {versao.VERSAO} · {fmtData(versao.DATA_VERSAO)}</a></p>
