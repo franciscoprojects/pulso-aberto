@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Hemiciclo from '../../components/Hemiciclo.astro';
 import { iniciativas, meta, agenda } from '../../lib/dados.js';
-import { ETAPAS, percurso, proximoEvento } from '../../lib/percurso.js';
+import { etapaAtual, percurso, proximoEvento } from '../../lib/percurso.js';
 import { agruparPorComissao, outrasDaComissao } from '../../lib/comissoes.js';
 import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, consulta, POSICAO, FORMATO } from '../../lib/etiquetas.js';
 export function getStaticPaths() { return iniciativas.map((p) => ({ params: { id: p.id }, props: { p } })); }
@@ -11,7 +11,7 @@ const grupoCom = p.comissao?.id ? agruparPorComissao(iniciativas).get(p.comissao
 const outras = outrasDaComissao(grupoCom, p.id);
 const estado = rotuloEstado(p.marco, p.decisao);
 const v = p.votacao;
-const atual = ETAPAS.findIndex(([, ms]) => ms.includes(p.marco));
+const atual = etapaAtual(p.marco);
 const passos = atual >= 0 ? percurso({ fases: p.fases, atual, decisao: p.decisao, decisao_data: p.decisao_data }) : [];
 const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' });
 const proximo = p.decisao ? null : proximoEvento(agenda, p.id, hoje);

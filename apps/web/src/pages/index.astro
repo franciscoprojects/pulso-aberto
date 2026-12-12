@@ -191,6 +191,14 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .lista h3 a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
   .lista .vazio { background:var(--card); border:1px dashed var(--ctl); border-radius:12px; padding:1.2rem 1.2rem 1.4rem; text-align:left; } .lista .vazio:hover, .lista .vazio:focus-within { border-color:var(--ctl); box-shadow:none; } .lista .vazio p { margin:0 0 .5rem; }
   .lista h3 a:focus-visible { outline:none; } .lista li:has(h3 a:focus-visible) { outline:3px solid var(--pri); outline-offset:2px; }
+  /* etapas do percurso nos cartões: bolinhas; ao passar o cursor (ou tocar) o nome da etapa e a data aparecem ao lado (a mesma informação está na página da proposta) */
+  .et { display:flex; align-items:center; margin:.1rem 0 .55rem; padding:0; position:relative; z-index:1; min-height:1.6rem; }
+  .et > span:not(.et-rot) { position:relative; flex:0 0 auto; width:.7rem; height:.7rem; border-radius:50%; border:2px solid var(--ctl); background:var(--bg); box-sizing:border-box; display:grid; place-items:center; font-size:.62rem; font-weight:800; line-height:1; color:var(--pri-fg); }
+  .et > span:not(.et-rot)::after { content:""; position:absolute; inset:-.45rem; border-radius:50%; } /* área de contacto maior */
+  .et > span + span:not(.et-rot) { margin-left:1.45rem; } .et > span + span:not(.et-rot)::before { content:""; position:absolute; right:100%; top:50%; width:1.45rem; border-top:2px dashed var(--ctl); transform:translateY(-50%); }
+  .et > span.feita, .et > span.atual { background:var(--pri); border-color:var(--pri); } .et > span.feita::before, .et > span.atual::before { border-top:2px solid var(--pri) !important; }
+  .et > span.fim { width:1.05rem; height:1.05rem; }
+  .et .et-rot { margin-left:1rem; font-size:.82rem; color:var(--mut); font-variant-numeric:tabular-nums; }
   .meta { display:flex; flex-wrap:wrap; gap:.15rem 0; margin:0; font-size:.86rem; color:var(--mut); line-height:1.5; }
   .meta span + span::before { content:"·"; margin:0 .55rem; opacity:.7; }
   .meta .m-prop { color:var(--fg); }

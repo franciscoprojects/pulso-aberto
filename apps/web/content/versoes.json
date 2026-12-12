@@ -197,6 +197,11 @@
       "versao": "0.39",
       "data": "2026-12-12",
       "resumo": "Página da proposta: o percurso mostra a data de cada etapa e um visto (aprovada) ou uma cruz (rejeitada) na última; novo campo «Próximo evento» (só quando a Agenda Parlamentar oficial já tem a proposta na ordem do dia); no hemiciclo das votações, a favor é cheio, contra é cheio e fraco e abstenção é só contorno, e ao passar o cursor (ou focar/tocar) num partido destacam-se os seus lugares com a legenda por baixo."
+    },
+    {
+      "versao": "0.40",
+      "data": "2026-12-12",
+      "resumo": "Lista de propostas: cada cartão mostra as cinco etapas do percurso em bolinhas, com o nome da etapa e a data ao passar o cursor, e visto ou cruz na última quando a proposta foi aprovada ou rejeitada. Cabeçalho: o interruptor do tema passa a ser um candeeiro de teto, que se acende e apaga ao puxar o fio (versão compacta no telemóvel); sem animação com «reduzir movimento»."
     }
   ],
   "textos": {
