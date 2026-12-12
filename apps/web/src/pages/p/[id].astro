@@ -24,8 +24,8 @@ const tituloPagina = tituloCompleto.length <= 110 ? tituloCompleto : `${tituloCo
 const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos, v.partidos.flatMap((x) => x.posicoes.filter((q) => q.posicao === pos).map((q) => ({ partido: x.partido, n: q.n_deputados })))]).filter(([, l]) => l.length) : [];
 ---
 <Base migalhas={[['Propostas', '/'], [`${p.tipo} ${p.numero ?? ''}`.trim()]]} titulo={tituloPagina} descricao={descricao}>
-    <p><span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{estado}</span> <span class="mut">{p.tipo} {p.numero}</span></p>
-  <h1>{p.titulo}</h1>
+    <p><span class={`selo ${chaveEstado(p.marco, p.decisao)}`}>{estado}</span> <span class="mut">{p.tipo} {p.numero}{p.comissao ? ` · ${p.comissao.nome}` : ''}</span></p>
+  <h1 class="h1-prop">{p.titulo}</h1>
   <dl class="ficha">
     <dt>Proponentes</dt><dd>{rotuloProponentes(p)}</dd>
     <dt>Data de entrada</dt><dd>{fmtData(p.data_entrada)}</dd>
@@ -36,13 +36,15 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
   </dl>
   <p class="acoes"><button type="button" id="copiar" hidden>Copiar ligação desta proposta</button> <span id="copiar-estado" class="mut pequeno" role="status"></span></p>
 
-  <details class="resumo">
-    <summary>O que a proposta determina (texto oficial)</summary>
-    {p.resumo ? <>
-      <blockquote>{p.resumo.texto}</blockquote>
-      <p class="mut pequeno">Copiado, sem alterações, {p.resumo.tipo === 'objeto' ? 'do artigo 1.º (Objeto)' : 'da parte resolutiva'} do documento oficial da Assembleia da República{p.resumo.truncado ? ' (cortado por ser longo; veja o documento completo)' : ''}. Não é um resumo nem uma interpretação do Pulso Aberto. {p.texto && <a href={p.texto.url} rel="noopener">Abrir o documento oficial</a>}. <a href="/metodologia/">Como extraímos este texto</a>.</p>
-    </> : <p class="mut">Texto oficial indisponível para esta proposta: {p.texto ? <>não conseguimos extrair com segurança o que determina. Consulte o <a href={p.texto.url} rel="noopener">documento oficial</a>.</> : 'a Assembleia ainda não publicou o texto.'}</p>}
-  </details>
+  <section aria-labelledby="h-fases">
+    <h2 id="h-fases">Percurso</h2>
+    <p class="mut pequeno">Não conhece estes termos? Veja <a href="/como-funciona-o-parlamento/">Como funciona o Parlamento</a>.</p>
+    {atual >= 0 && <>
+      <ol class="etapas" aria-label="Etapas do processo">{passos.map((e, i) => <li class={e.estado === 'feita' ? 'feita' : e.estado === 'atual' ? 'atual' : ''} aria-current={e.estado === 'atual' ? 'step' : undefined}><span class="bola" aria-hidden="true">{e.marca ? MARCA[e.marca][0] : ''}</span><span class="nome">{e.nome}{e.marca && <span class="visually-hidden">: {MARCA[e.marca][1]}</span>}</span><span class="dt">{e.data ? <time datetime={e.data}>{fmtData(e.data)}</time> : e.estado === 'futura' ? 'sem registo oficial' : 'sem registo'}</span></li>)}</ol>
+      <p class="mut pequeno">Etapa atual: <strong>{passos[atual].nome}</strong>. Nem todas as propostas passam por todas as etapas (por exemplo, quando são retiradas ou rejeitadas).</p>
+    </>}
+    <ol class="fases">{p.fases.map((f) => <li><time class="mut">{fmtData(f.data)}</time><span>{f.fase}</span></li>)}</ol>
+  </section>
 
   {v && (
     <section aria-labelledby="h-votacao">
@@ -64,20 +66,18 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
     </section>
   )}
 
+  <details class="resumo">
+    <summary>O que a proposta determina (texto oficial)</summary>
+    {p.resumo ? <>
+      <blockquote>{p.resumo.texto}</blockquote>
+      <p class="mut pequeno">Copiado, sem alterações, {p.resumo.tipo === 'objeto' ? 'do artigo 1.º (Objeto)' : 'da parte resolutiva'} do documento oficial da Assembleia da República{p.resumo.truncado ? ' (cortado por ser longo; veja o documento completo)' : ''}. Não é um resumo nem uma interpretação do Pulso Aberto. {p.texto && <a href={p.texto.url} rel="noopener">Abrir o documento oficial</a>}. <a href="/metodologia/">Como extraímos este texto</a>.</p>
+    </> : <p class="mut">Texto oficial indisponível para esta proposta: {p.texto ? <>não conseguimos extrair com segurança o que determina. Consulte o <a href={p.texto.url} rel="noopener">documento oficial</a>.</> : 'a Assembleia ainda não publicou o texto.'}</p>}
+  </details>
+
   <aside class="card aviso-bloco" aria-labelledby="h-voto-breve">
     <h2 id="h-voto-breve" style="margin-top:0">A opinião do público chega em breve</h2>
     <p>Ainda não é possível votar nesta proposta. Estamos a garantir que a participação será anónima, voluntária e respeita a lei e os direitos de terceiros. <a href="/o-que-vai-mudar/">O que vai mudar</a></p>
   </aside>
-
-  <section aria-labelledby="h-fases">
-    <h2 id="h-fases">Percurso</h2>
-    <p class="mut pequeno">Não conhece estes termos? Veja <a href="/como-funciona-o-parlamento/">Como funciona o Parlamento</a>.</p>
-    {atual >= 0 && <>
-      <ol class="etapas" aria-label="Etapas do processo">{passos.map((e, i) => <li class={e.estado === 'feita' ? 'feita' : e.estado === 'atual' ? 'atual' : ''} aria-current={e.estado === 'atual' ? 'step' : undefined}><span class="bola" aria-hidden="true">{e.marca ? MARCA[e.marca][0] : ''}</span><span class="nome">{e.nome}{e.marca && <span class="visually-hidden">: {MARCA[e.marca][1]}</span>}</span><span class="dt">{e.data ? <time datetime={e.data}>{fmtData(e.data)}</time> : e.estado === 'futura' ? 'sem registo oficial' : 'sem registo'}</span></li>)}</ol>
-      <p class="mut pequeno">Etapa atual: <strong>{passos[atual].nome}</strong>. Nem todas as propostas passam por todas as etapas (por exemplo, quando são retiradas ou rejeitadas).</p>
-    </>}
-    <ol class="fases">{p.fases.map((f) => <li><time class="mut">{fmtData(f.data)}</time><span>{f.fase}</span></li>)}</ol>
-  </section>
 
   {grupoCom && outras.length > 0 && (
     <section aria-labelledby="h-comissao">
@@ -154,7 +154,9 @@ const grupos = v ? ['favor', 'contra', 'abstencao', 'ausente'].map((pos) => [pos
   @media (max-width: 34rem) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom:.4rem; } }
   .resumo { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:.6rem 1rem; margin:1rem 0; } .resumo summary { cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center; }
   .resumo blockquote { margin:.6rem 0; padding:.2rem 0 .2rem .9rem; border-left:3px solid var(--pri); }
-  .vot-grid { display:grid; gap:0 2rem; } @media (min-width: 56rem) { .vot-grid { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:start; } .vot-lista { padding-top:1rem; } }
+  .h1-prop { font-size:clamp(1.8rem,1.2rem + 2vw,2.6rem); letter-spacing:-.025em; line-height:1.12; font-weight:800; }
+  /* hemiciclo centrado e a toda a largura; os partidos por posição ficam por baixo */
+  .vot-grid { display:grid; gap:.4rem; } .vot-hemi { max-width:47.5rem; width:100%; margin:0 auto; } .vot-lista { max-width:47.5rem; width:100%; margin:0 auto; }
   .votos { list-style:none; padding:0; display:grid; gap:.5rem; margin:.8rem 0; }
   .votos li { display:grid; grid-template-columns:7.5rem 1fr; gap:.4rem .8rem; align-items:start; } .votos .pos { padding-top:.15rem; }
   @media (max-width: 34rem) { .votos li { grid-template-columns:1fr; } }

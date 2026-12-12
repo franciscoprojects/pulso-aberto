@@ -165,6 +165,7 @@
   }
 
   // Etapas do percurso (mesma divisão da página da proposta): bolinhas nos cartões, com etiqueta de etapa e data
+  var AGENDA = null;
   var ETAPAS = ['Entrada', 'Comissão', 'Debate', 'Votação', 'Fim do processo'];
   var ETAPA_DO_MARCO = { entrada: 0, admitida: 0, em_comissao: 1, debate: 2, votada_generalidade: 3, votada_final: 3, publicada: 4, encerrada: 4 };
   function etapas(r) {
@@ -194,12 +195,17 @@
     FAC.forEach(function (f) { atualizarMulti(multis[f.k], q); });
     L.slice(ini, fim).forEach(function (r) {
       var li = document.createElement('li'), sc = r.d || 'em_curso';
-      li.innerHTML = '<div class="li-data"><span class="rot">Última fase</span><time></time></div><div class="li-topo"><span class="selo ' + sc + '"></span><span class="tipo"></span></div><h3><a></a></h3><p class="meta"><span class="m-prop"></span><span class="m-ent"></span><span class="m-fase"></span><span class="m-com"></span></p>';
+      li.innerHTML = '<div class="li-data"><span class="rot">Última fase</span><time></time></div><div class="li-topo"><span class="selo ' + sc + '"></span><span class="tipo"></span></div><h3><a></a></h3><p class="meta"><span class="m-prop"></span><span class="m-ent"></span><span class="m-fase"></span><span class="m-com"></span></p><p class="meta m-seg"><span class="m-etapa"></span><span class="m-prox"></span></p>';
       li.querySelector('.selo').textContent = estado(r); li.querySelector('.tipo').textContent = r.t + ' ' + (r.n || '');
       var a = li.querySelector('a'); a.href = '/p/' + r.id + '/'; a.textContent = r.ti.replace(/\s+/g, ' ').trim();
       li.querySelector('.m-prop').textContent = 'Proponentes: ' + (r.a.length ? r.a.join(', ') : 'não indicado');
       li.querySelector('.m-ent').textContent = 'Entrada: ' + data(r.e); li.querySelector('.li-data time').textContent = data(r.u); li.querySelector('.m-fase').textContent = 'Última fase: ' + data(r.u);
       var c = li.querySelector('.m-com'); if (r.c) c.textContent = r.c; else c.remove();
+      var ea = ETAPA_DO_MARCO[r.m], se = li.querySelector('.m-etapa'), sp = li.querySelector('.m-prox');
+      if (ea === undefined) se.remove(); else se.textContent = 'Etapa atual: ' + ETAPAS[ea];
+      if (r.d) sp.textContent = 'Próximo evento: processo concluído';
+      else if (AGENDA === null) sp.remove();
+      else { var ag = AGENDA[r.id]; sp.textContent = 'Próximo evento: ' + (ag ? 'Plenário a ' + data(ag.split('|')[0]) + (ag.indexOf('|v') > 0 ? ' (dia com votações)' : '') : 'sem data na agenda oficial'); }
       var et = etapas(r); if (et) li.querySelector('h3').insertAdjacentElement('afterend', et);
       frag.appendChild(li);
     });
@@ -244,6 +250,7 @@
     dados = d;
     try { partidos = JSON.parse(el('filtros').getAttribute('data-partidos') || '[]'); } catch (e) { partidos = []; }
     ref = el('filtros').getAttribute('data-ref') || '';
+    try { AGENDA = el('filtros').hasAttribute('data-agenda') ? JSON.parse(el('filtros').getAttribute('data-agenda')) : null; } catch (e) { AGENDA = null; }
     var vp = partidos.filter(function (p) { return dados.some(function (r) { return r.p[p]; }); });
     criarMulti(FAC[0], partidos.concat(['Governo', 'outros']), { outros: OUTROS });
     criarMulti(FAC[1], unicos('t')); criarMulti(FAC[2], unicos('c')); criarMulti(FAC[3], vp.length ? vp : partidos);
