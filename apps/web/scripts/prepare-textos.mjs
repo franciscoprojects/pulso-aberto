@@ -27,7 +27,6 @@ for (const f of readdirSync(ORIGEM).filter((x) => x.endsWith('.md') && x !== 'RE
   if (/Nota interna/i.test(t)) pendentes.push(f);
   t = t.split('\n').filter((l) => !/^[-*\s]*[\[*]*Nota interna/i.test(l.trim())).join('\n');
   t = t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in vars ? vars[k] : (falhas.push(`${f}: variável desconhecida ${k}`), m)));
-  t = t.replaceAll('pulsoaberto@proton.me', vars.EMAIL_CONTACTO); // endereço antigo escrito à mão nos textos de origem
   t = t.replace(/«([^»]+)»/g, (m, n) => (LIGACOES[n] ? `[${n}](${LIGACOES[n]})` : m));
   if (/Nota interna/i.test(t)) falhas.push(`${f}: nota interna por remover`);
   const ent = registo.textos[f.replace(/\.md$/, '')];
