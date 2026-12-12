@@ -217,6 +217,11 @@
       "versao": "0.43",
       "data": "2026-12-12",
       "resumo": "Abertura da página inicial como no conceito: hemiciclo decorativo com lugares mais pequenos e arejados, e com o número de lugares dentro do arco; ao passar o cursor o lugar acende e cresce; o texto e os números sobem em sequência e as frases do carrossel deslizam ao trocar (sem animação com «reduzir movimento»). O carrossel já não mostra as cinco frases por instantes ao abrir a página: só a primeira, com o espaço reservado."
+    },
+    {
+      "versao": "0.44",
+      "data": "2026-12-12",
+      "resumo": "Abertura da página inicial e cabeçalho: a animação de entrada (lugares do hemiciclo, texto e números a subir, contagem dos números) toca só na primeira visita de cada sessão; ao navegar de volta ao início o conteúdo aparece logo, sem atraso. O menu do cabeçalho ficou com mais espaço junto ao logótipo e o botão «Explorar propostas» já não muda de sítio quando as bolinhas do carrossel aparecem."
     }
   ],
   "textos": {
