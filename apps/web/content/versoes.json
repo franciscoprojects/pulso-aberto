@@ -222,6 +222,11 @@
       "versao": "0.44",
       "data": "2026-12-12",
       "resumo": "Abertura da página inicial e cabeçalho: a animação de entrada (lugares do hemiciclo, texto e números a subir, contagem dos números) toca só na primeira visita de cada sessão; ao navegar de volta ao início o conteúdo aparece logo, sem atraso. O menu do cabeçalho ficou com mais espaço junto ao logótipo e o botão «Explorar propostas» já não muda de sítio quando as bolinhas do carrossel aparecem."
+    },
+    {
+      "versao": "0.45",
+      "data": "2026-12-12",
+      "resumo": "Abertura da página inicial: a animação de entrada repete-se ao abrir a página e ao fazer refresh (não ao navegar dentro do site), e os números já não mostram o valor final antes de começarem a contar."
     }
   ],
   "textos": {

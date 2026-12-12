@@ -3,11 +3,13 @@
   var $ = function (s) { return document.querySelector(s); };
   var raiz = document.documentElement;
 
-  // ---------- Números do topo: contagem até ao valor (os valores finais já estão no HTML; só na primeira visita da sessão, e sem JS ou com "reduzir movimento" não há animação)
+  // ---------- Números do topo: contagem até ao valor (os valores finais já estão no HTML; só ao abrir a página ou fazer refresh, e sem JS ou com "reduzir movimento" não há animação)
   (function () {
     var dds = document.querySelectorAll('.numeros dd[data-n]');
-    if (!dds.length || !raiz.classList.contains('intro') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    if (!dds.length || !raiz.classList.contains('intro') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { raiz.classList.add('conta'); return; }
     var t0 = null, DUR = 1100;
+    Array.prototype.forEach.call(dds, function (d) { d.textContent = '0'; });
+    raiz.classList.add('conta');
     var passo = function (t) {
       if (t0 === null) t0 = t;
       var k = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
