@@ -164,6 +164,25 @@
     b.addEventListener('click', function () { pagina = alvo; mostrar(true); }); nav.appendChild(b);
   }
 
+  // Etapas do percurso (mesma divisão da página da proposta): bolinhas nos cartões, com etiqueta de etapa e data
+  var ETAPAS = ['Entrada', 'Comissão', 'Debate', 'Votação', 'Fim do processo'];
+  var ETAPA_DO_MARCO = { entrada: 0, admitida: 0, em_comissao: 1, debate: 2, votada_generalidade: 3, votada_final: 3, publicada: 4, encerrada: 4 };
+  function etapas(r) {
+    var atual = ETAPA_DO_MARCO[r.m]; if (atual === undefined) return null;
+    var ol = document.createElement('div'); ol.className = 'et'; ol.setAttribute('aria-hidden', 'true');
+    ETAPAS.forEach(function (nome, i) {
+      var li = document.createElement('span'), d = r.et && r.et[i];
+      li.className = i < atual ? 'feita' : i === atual ? 'atual' : '';
+      li.setAttribute('data-tip', nome + ' · ' + (d ? data(d) : i > atual ? 'sem registo oficial' : 'sem registo'));
+      if (i === 4 && (r.d === 'aprovada' || r.d === 'rejeitada')) { li.className += ' fim'; li.textContent = r.d === 'aprovada' ? '✓' : '✕'; }
+      ol.appendChild(li);
+    });
+    var rot = document.createElement('span'); rot.className = 'et-rot'; ol.appendChild(rot);
+    var mostra = function (e) { var t = e.target.closest ? e.target.closest('[data-tip]') : null; rot.textContent = t ? t.getAttribute('data-tip') : ''; };
+    ol.addEventListener('mouseover', mostra); ol.addEventListener('click', mostra); ol.addEventListener('mouseleave', function () { rot.textContent = ''; });
+    return ol;
+  }
+
   function mostrar(deslocar) {
     lerControlos();
     var q = norm(S.q).split(/\s+/).filter(Boolean), pp = parseInt(S.pp, 10) || 10, ord = S.ordem;
@@ -181,6 +200,7 @@
       li.querySelector('.m-prop').textContent = 'Proponentes: ' + (r.a.length ? r.a.join(', ') : 'não indicado');
       li.querySelector('.m-ent').textContent = 'Entrada: ' + data(r.e); li.querySelector('.li-data time').textContent = data(r.u); li.querySelector('.m-fase').textContent = 'Última fase: ' + data(r.u);
       var c = li.querySelector('.m-com'); if (r.c) c.textContent = r.c; else c.remove();
+      var et = etapas(r); if (et) li.querySelector('h3').insertAdjacentElement('afterend', et);
       frag.appendChild(li);
     });
     if (!L.length && !invertido) {

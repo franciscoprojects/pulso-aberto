@@ -1,4 +1,5 @@
 import { ordenarPartidos } from '@pulso/shared';
+import { datasParaIndice } from './percurso.js';
 // Converte a iniciativa normalizada no formato consumido pelo site estático.
 export const URL_OFICIAL = (iniId) => `https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=${encodeURIComponent(iniId)}`;
 
@@ -36,5 +37,6 @@ export function paraIndice(p) {
     id: p.id, t: p.tipo, n: p.numero, ti: p.titulo, m: p.marco, d: p.decisao,
     a: p.autor_tipo === 'GP' ? p.gps : [p.autor_outro ?? p.autor_tipo],
     e: p.data_entrada, u: p.data_ultima_fase, v: p.votacao?.data ?? null, c: p.comissao?.nome ?? null, p: pos,
+    et: datasParaIndice(p), // datas por etapa (Entrada, Comissão, Debate, Votação, Fim) para as bolinhas dos cartões
   };
 }

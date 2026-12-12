@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { etapaDaFase, percurso, proximoEvento } from '../src/lib/percurso.js';
+import { etapaDaFase, percurso, proximoEvento, datasParaIndice, etapaAtual } from '../src/lib/percurso.js';
 test('fases mapeadas para etapas; «sem votação» numa baixa à comissão não é votação', () => {
   assert.equal(etapaDaFase('Entrada'), 0);
   assert.equal(etapaDaFase('Baixa comissão sem votação'), 1);
@@ -23,4 +23,11 @@ test('próximo evento: só da agenda oficial, só dias futuros, indefinido se a 
   assert.deepEqual(proximoEvento(ag, 7, '2026-12-12'), { dia: '2026-12-16', votacoes: true });
   assert.equal(proximoEvento(ag, 8, '2026-12-12'), null);
   assert.equal(proximoEvento({ disponivel: false }, 7, '2026-12-12'), undefined);
+});
+test('datas para o índice: vetor de 5 ou null quando não há nenhuma data nem marco conhecido', () => {
+  const fases = [{ fase: 'Entrada', data: '2026-01-02' }];
+  assert.equal(etapaAtual('em_comissao'), 1);
+  assert.deepEqual(datasParaIndice({ fases, marco: 'entrada', decisao: null, decisao_data: null }), ['2026-01-02', null, null, null, null]);
+  assert.equal(datasParaIndice({ fases: [], marco: 'entrada' }), null);
+  assert.equal(datasParaIndice({ fases, marco: 'desconhecido' }), null);
 });
