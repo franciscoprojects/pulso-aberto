@@ -1,7 +1,8 @@
 (function () {
   'use strict';
   var abrir = document.getElementById('pesq-abrir'), dlg = document.getElementById('pesq-dlg');
-  if (!abrir || !dlg || typeof dlg.showModal !== 'function') return;
+  if (!abrir || !dlg) return;
+  if (typeof dlg.showModal !== 'function') { abrir.hidden = true; return; }
   var q = document.getElementById('pesq-q'), res = document.getElementById('pesq-res'), msg = document.getElementById('pesq-msg'), fechar = document.getElementById('pesq-fechar');
   var dados = null, falhou = false;
   var norm = function (x) { return (x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
@@ -30,7 +31,6 @@
     dlg.showModal(); q.focus(); mostrar();
     carregar().then(mostrar);
   }
-  abrir.hidden = false;
   abrir.addEventListener('click', abrirJanela);
   fechar.addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });

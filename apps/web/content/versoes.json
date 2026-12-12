@@ -227,6 +227,11 @@
       "versao": "0.45",
       "data": "2026-12-12",
       "resumo": "Abertura da página inicial: a animação de entrada repete-se ao abrir a página e ao fazer refresh (não ao navegar dentro do site), e os números já não mostram o valor final antes de começarem a contar."
+    },
+    {
+      "versao": "0.46",
+      "data": "2026-12-12",
+      "resumo": "Cabeçalho estável ao abrir ou fazer refresh: os botões da pesquisa e do tema (candeeiro) já estão no sítio desde o primeiro desenho, em vez de aparecerem depois do JavaScript e empurrarem o menu; o candeeiro já nasce com a luz certa no tema escuro."
     }
   ],
   "textos": {
