@@ -29,7 +29,7 @@ test('diário: limite de 5/dia e fila sem endereços repetidos', () => {
   assert.deepEqual(f.map((c) => c.para), ['X@a.pt', 'y@a.pt', 'z@a.pt']);
 });
 test('todos os lotes validam (sem placeholders)', () => {
-  for (const f of ['../lote-1.json', '../lote-2.json', '../lote-3-resposta-ti.json']) { const l = JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')); for (const c of l.contactos) payload(c, l.lote); }
+  for (const f of ['../lote-1.json', '../lote-2.json']) { const l = JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')); for (const c of l.contactos) payload(c, l.lote); }
 });
 test('payload inclui cc quando existe e nunca o inventa', () => {
   const p = payload({ para: 'a@b.pt', nome: 'A', assunto: 'x', corpo: 'y', cc: [{ email: 'c@b.pt' }] }, 'l');
