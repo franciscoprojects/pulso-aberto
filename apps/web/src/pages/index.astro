@@ -44,12 +44,11 @@ for (const d of diasAgenda) for (const i of d.iniciativas) if (!proxPorId[i.id])
 const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'entradas nos últimos 30 dias'], [mov7, 'com movimento nos últimos 7 dias'], [decididas30, 'encerradas nos últimos 30 dias']];
 ---
 <Base titulo="">
-  <script is:inline slot="hero">try{var n=performance.getEntriesByType('navigation')[0],r=document.referrer;if((n&&n.type==='reload')||r.indexOf(location.origin)!==0)document.documentElement.classList.add('intro');}catch(e){}</script>
+  <noscript><style>.car .slides{display:block;min-height:0}.car .slide{opacity:1;visibility:visible;transform:none;margin:.2rem 0}.car .dots{display:none !important}</style></noscript>
   <section class="hero-faixa" slot="hero" aria-labelledby="h-hero"><div class="wrap hero">
     <div class="hero-txt">
       <p class="eyebrow"><span class="pulso" aria-hidden="true"></span>XVII Legislatura · dados oficiais</p>
       <h1 id="h-hero">O que se decide no Parlamento, <span class="acc">em linguagem clara.</span></h1>
-      <noscript><style>.car .slides{display:block;min-height:0}.car .slide{opacity:1;visibility:visible;transform:none;margin:.2rem 0}.car .dots{display:none !important}</style></noscript>
       <section class="car" id="car" aria-roledescription="carrossel" aria-label="Objetivos da plataforma">
         <div class="slides">{FRASES.map((f, i) => <div class={i === 0 ? 'slide on' : 'slide'} role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
         <div class="dots" id="dots" data-sangra role="group" aria-label="Escolher frase" hidden></div>

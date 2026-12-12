@@ -232,6 +232,11 @@
       "versao": "0.46",
       "data": "2026-12-12",
       "resumo": "Cabeçalho estável ao abrir ou fazer refresh: os botões da pesquisa e do tema (candeeiro) já estão no sítio desde o primeiro desenho, em vez de aparecerem depois do JavaScript e empurrarem o menu; o candeeiro já nasce com a luz certa no tema escuro."
+    },
+    {
+      "versao": "0.47",
+      "data": "2026-12-12",
+      "resumo": "Abertura e refresh sem o vazio escuro: a decisão de repetir a animação passou para o início da página (cabeçalho do documento), em vez de um script a meio que fazia a faixa de abertura aparecer tarde; a ordem em que o texto do topo entra também ficou certa."
     }
   ],
   "textos": {
