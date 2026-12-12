@@ -30,6 +30,7 @@ const grupos = [
   <title>{completo}</title>
   <noscript><style>button.pesq, button.tema { display:none !important; }</style></noscript>
   <script is:inline>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <script is:inline>try{var n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||document.referrer.indexOf(location.origin)!==0)document.documentElement.classList.add('intro');}catch(e){}</script>
   <meta name="description" content={descricao} />
   {!versao.publico && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonico} />
