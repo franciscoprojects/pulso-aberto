@@ -212,6 +212,11 @@
       "versao": "0.42",
       "data": "2026-12-12",
       "resumo": "Página inicial numa só página, mais próxima do conceito de redesenho: «Em breve no Plenário» com a agenda dos próximos dias, «Explorar propostas» com os estados à frente dos filtros, faixa «Os partidos em números» e «O que vem a seguir» no fim. Pesquisa em janela (botão no cabeçalho ou Ctrl K), cabeçalho translúcido, etiqueta e botões no topo, linhas «Etapa atual» e «Próximo evento» nos cartões e cores que esbatem ao mudar de tema.  Página da proposta: o percurso passa para antes da votação, o hemiciclo fica centrado e maior, a comissão aparece junto ao tipo e o título é maior."
+    },
+    {
+      "versao": "0.43",
+      "data": "2026-12-12",
+      "resumo": "Abertura da página inicial como no conceito: hemiciclo decorativo com lugares mais pequenos e arejados, e com o número de lugares dentro do arco; ao passar o cursor o lugar acende e cresce; o texto e os números sobem em sequência e as frases do carrossel deslizam ao trocar (sem animação com «reduzir movimento»). O carrossel já não mostra as cinco frases por instantes ao abrir a página: só a primeira, com o espaço reservado."
     }
   ],
   "textos": {
