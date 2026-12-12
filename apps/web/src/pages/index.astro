@@ -48,8 +48,9 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
     <div class="hero-txt">
       <p class="eyebrow"><span class="pulso" aria-hidden="true"></span>XVII Legislatura · dados oficiais</p>
       <h1 id="h-hero">O que se decide no Parlamento, <span class="acc">em linguagem clara.</span></h1>
+      <noscript><style>.car .slides{display:block;min-height:0}.car .slide{opacity:1;visibility:visible;transform:none;margin:.2rem 0}.car .dots{display:none !important}</style></noscript>
       <section class="car" id="car" aria-roledescription="carrossel" aria-label="Objetivos da plataforma">
-        <div class="slides">{FRASES.map((f, i) => <div class="slide" role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
+        <div class="slides">{FRASES.map((f, i) => <div class={i === 0 ? 'slide on' : 'slide'} role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
         <div class="dots" id="dots" data-sangra role="group" aria-label="Escolher frase" hidden></div>
       </section>
       <p class="ctas"><a class="cta cta-pri" href="#explorar">Explorar propostas</a><a class="cta" href="#em-breve">O que vem aí no Plenário</a></p>
@@ -158,9 +159,9 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   @media (max-width: 40rem) { .numeros { display:flex; gap:.5rem; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; margin:.9rem -16px 1.2rem; padding:2px 16px; } .numeros > div { flex:0 0 9.2rem; scroll-snap-align:start; padding:.55rem .75rem; } .numeros dd { font-size:1.4rem; } .numeros dt { font-size:.78rem; } }
   /* carrossel: frase simples + bolinhas; sem JavaScript as frases ficam todas visíveis em lista */
   .car { margin:0 0 1.1rem; } .car .slide p { margin:0; } .car .slide { margin:.2rem 0; font-size:clamp(1.05rem,3.6vw,1.3rem); line-height:1.35; font-weight:500; }
-  .car.js .slides { display:grid; min-height:3.4rem; } .car.js .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease, visibility .5s; } .car.js .slide.on { opacity:1; visibility:visible; transform:none; }
-  @media (min-width: 40rem) { .car.js .slides { min-height:2rem; } }
-  .car .dots { display:flex; margin:-.4rem 0 0 -11px; } .car .dots[hidden] { display:none; }
+  .car .slides { display:grid; min-height:3.4rem; } .car .slide { grid-area:1/1; margin:0; align-self:start; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease, visibility .5s; } .car .slide.on { opacity:1; visibility:visible; transform:none; }
+  @media (min-width: 40rem) { .car .slides { min-height:2rem; } }
+  .car .dots { display:flex; margin:-.4rem 0 0 -11px; } .car .dots[hidden] { display:flex; visibility:hidden; }
   .car .dots button { border:0; background:none; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; padding:0; }
   .car .dots button::before { content:""; width:9px; height:9px; border-radius:99px; background:var(--ctl); opacity:.55; transition:all .2s; }
   .car .dots button:hover::before, .car .dots button:focus-visible::before { opacity:1; background:var(--pri); transform:scale(1.5); }

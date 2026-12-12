@@ -216,7 +216,7 @@
     {
       "versao": "0.43",
       "data": "2026-12-12",
-      "resumo": "Abertura da página inicial como no conceito: hemiciclo decorativo com lugares mais pequenos e arejados, e com o número de lugares dentro do arco; ao passar o cursor o lugar acende e cresce; o texto e os números sobem em sequência e as frases do carrossel deslizam ao trocar (sem animação com «reduzir movimento»)."
+      "resumo": "Abertura da página inicial como no conceito: hemiciclo decorativo com lugares mais pequenos e arejados, e com o número de lugares dentro do arco; ao passar o cursor o lugar acende e cresce; o texto e os números sobem em sequência e as frases do carrossel deslizam ao trocar (sem animação com «reduzir movimento»). O carrossel já não mostra as cinco frases por instantes ao abrir a página: só a primeira, com o espaço reservado."
     }
   ],
   "textos": {
