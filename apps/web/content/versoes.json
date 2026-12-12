@@ -192,6 +192,11 @@
       "versao": "0.38",
       "data": "2026-12-12",
       "resumo": "Nova imagem do topo: cabeçalho escuro com o logótipo, faixa de abertura da página inicial com os números em destaque, ilustração dos 230 lugares do hemiciclo e frases que rodam. Os números contam até ao valor ao abrir a página (sem animação com «reduzir movimento»)."
+    },
+    {
+      "versao": "0.39",
+      "data": "2026-12-12",
+      "resumo": "Página da proposta: o percurso mostra a data de cada etapa e um visto (aprovada) ou uma cruz (rejeitada) na última; novo campo «Próximo evento» (só quando a Agenda Parlamentar oficial já tem a proposta na ordem do dia); no hemiciclo das votações, a favor é cheio, contra é cheio e fraco e abstenção é só contorno, e ao passar o cursor (ou focar/tocar) num partido destacam-se os seus lugares com a legenda por baixo."
     }
   ],
   "textos": {
