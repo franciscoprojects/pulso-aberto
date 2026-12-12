@@ -69,6 +69,12 @@ const grupos = [
     header.site a:focus-visible, header.site button:focus-visible { outline-color:#7fd6dc; }
     header.site a.ig { border-color:rgba(255,255,255,.5); color:#fff; } header.site a.ig:hover { border-color:#7fd6dc; color:#7fd6dc; }
     @media (min-width: 56rem) { header.site { position:sticky; top:0; z-index:15; } }
+    /* transição suave entre páginas (navegadores que a suportam; os outros ignoram). O aviso e o cabeçalho ficam parados e só o resto faz um esbatimento curto. Desligada com «reduzir movimento». */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      .aviso-topo { view-transition-name: aviso; } header.site { view-transition-name: cabecalho; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; animation-timing-function: ease-out; }
+    }
     header.site .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding-top:12px; padding-bottom:0; }
     img.logo { display:block; width:auto; height:40px; } img.logo-escuro { display:none; } header.site a.marca { display:block; line-height:0; height:40px; }
     .topo { display:flex; align-items:center; gap:12px; height:40px; order:2; }

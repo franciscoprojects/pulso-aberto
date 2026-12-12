@@ -202,6 +202,11 @@
       "versao": "0.40",
       "data": "2026-12-12",
       "resumo": "Lista de propostas: cada cartão mostra as cinco etapas do percurso em bolinhas, com o nome da etapa e a data ao passar o cursor, e visto ou cruz na última quando a proposta foi aprovada ou rejeitada. Cabeçalho: o interruptor do tema passa a ser um candeeiro de teto, que se acende e apaga ao puxar o fio (versão compacta no telemóvel); sem animação com «reduzir movimento»."
+    },
+    {
+      "versao": "0.41",
+      "data": "2026-12-12",
+      "resumo": "Transições suaves entre páginas (um esbatimento curto, com o aviso e o cabeçalho parados), nos navegadores que as suportam; sem animação com «reduzir movimento»."
     }
   ],
   "textos": {
