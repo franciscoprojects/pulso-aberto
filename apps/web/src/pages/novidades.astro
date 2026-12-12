@@ -1,11 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { iniciativas, meta, agenda } from '../lib/dados.js';
-import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, consulta } from '../lib/etiquetas.js';
+import { rotuloEstado, chaveEstado, rotuloProponentes, fmtData, consulta, diaPt } from '../lib/etiquetas.js';
 const DIAS = 14;
-const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
-const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-const diaPt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${SEMANA[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${d} de ${MESES[m - 1]}`; };
 const MAX = 5;
 const proximos = agenda.disponivel ? agenda.dias : [];
 const atualizadoAgenda = agenda.gerado_em ? new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(agenda.gerado_em)).replace(',', ' às') : '';

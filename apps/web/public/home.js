@@ -3,28 +3,6 @@
   var $ = function (s) { return document.querySelector(s); };
   var raiz = document.documentElement;
 
-  // ---------- Separadores: o estado vive no endereço (#propostas / #a-seguir), por isso "voltar" funciona
-  var barra = $('#separadores');
-  if (barra) {
-    var tabs = Array.prototype.slice.call(barra.querySelectorAll('[role="tab"]'));
-    var seleciona = function (nome) {
-      tabs.forEach(function (t) {
-        var on = t.id === 't-' + nome, p = document.getElementById(t.getAttribute('aria-controls'));
-        t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; p.hidden = !on;
-      });
-    };
-    var doEndereco = function () { seleciona(location.hash === '#a-seguir' ? 'a-seguir' : 'propostas'); };
-    raiz.classList.add('tabs-js'); barra.hidden = false;
-    tabs.forEach(function (t) { t.addEventListener('click', function () { var h = '#' + t.id.slice(2); if (location.hash !== h) location.hash = h; }); });
-    barra.addEventListener('keydown', function (e) {
-      var i = tabs.indexOf(document.activeElement);
-      if (i < 0 || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
-      var j = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-      e.preventDefault(); tabs[j].focus(); location.hash = '#' + tabs[j].id.slice(2);
-    });
-    window.addEventListener('hashchange', doEndereco); doEndereco();
-  }
-
   // ---------- Números do topo: contagem até ao valor (os valores finais já estão no HTML; sem JS ou com "reduzir movimento" não há animação)
   (function () {
     var dds = document.querySelectorAll('.numeros dd[data-n]');

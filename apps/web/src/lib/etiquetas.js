@@ -26,3 +26,8 @@ export function consulta(meta) {
   const data = `${p.day}/${p.month}/${p.year}`, hora = `${p.hour}:${p.minute}`;
   return { data, hora, texto: `${data} às ${hora} (hora de Lisboa)` };
 }
+
+const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+/** «quarta-feira, 16 de dezembro» a partir de AAAA-MM-DD. */
+export const diaPt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${SEMANA[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${d} de ${MESES[m - 1]}`; };

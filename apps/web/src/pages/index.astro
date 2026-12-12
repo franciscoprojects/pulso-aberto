@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import OQueVemASeguir from '../components/OQueVemASeguir.astro';
-import { meta, iniciativas as indice } from '../lib/dados.js';
-import { ESTADO_FILTRO, fmtData, consulta } from '../lib/etiquetas.js';
+import { meta, agenda, iniciativas as indice } from '../lib/dados.js';
+import { ESTADO_FILTRO, fmtData, consulta, diaPt } from '../lib/etiquetas.js';
 import { layout } from '../lib/hemiciclo.js';
 import { LUGARES } from '../lib/estatisticas.js';
 const partidos = meta.partidos;
@@ -26,16 +26,24 @@ const decididas30 = indice.filter((x) => x.decisao && (x.decisao_data ?? x.data_
 const TOTAL = Object.values(LUGARES).reduce((a, b) => a + b, 0);
 const H = layout(TOTAL, 8, 280, 0.38);
 const lugaresH = H.lugares.map((l, i) => { const f = i / TOTAL, c = 1 - Math.abs(l.a / Math.PI - 0.5) * 2; return { ...l, d: Math.round(i * 3), cor: `hsl(184 ${45 + Math.round(f * 20)}% ${38 + Math.round(c * 22)}%)` }; });
+// Agenda: próximos dias com reunião plenária (3 no máximo) e, por proposta, o primeiro dia em que está na ordem do dia.
+const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' });
+const diasAgenda = agenda.disponivel ? (agenda.dias ?? []).filter((x) => x.dia >= hoje) : [];
+const emBreve = diasAgenda.slice(0, 3), MAX_AG = 4;
+const proxPorId = {};
+for (const d of diasAgenda) for (const i of d.iniciativas) if (!proxPorId[i.id]) proxPorId[i.id] = d.votacoes ? `${d.dia}|v` : d.dia;
 const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'entradas nos últimos 30 dias'], [mov7, 'com movimento nos últimos 7 dias'], [decididas30, 'encerradas nos últimos 30 dias']];
 ---
 <Base titulo="">
   <section class="hero-faixa" slot="hero" aria-labelledby="h-hero"><div class="wrap hero">
     <div class="hero-txt">
+      <p class="eyebrow"><span class="pulso" aria-hidden="true"></span>XVII Legislatura · dados oficiais</p>
       <h1 id="h-hero">O que se decide no Parlamento, <span class="acc">em linguagem clara.</span></h1>
       <section class="car" id="car" aria-roledescription="carrossel" aria-label="Objetivos da plataforma">
         <div class="slides">{FRASES.map((f, i) => <div class="slide" role="group" aria-roledescription="frase" aria-label={`${i + 1} de ${FRASES.length}`}><p>{f}</p></div>)}</div>
         <div class="dots" id="dots" data-sangra role="group" aria-label="Escolher frase" hidden></div>
       </section>
+      <p class="ctas"><a class="cta cta-pri" href="#explorar">Explorar propostas</a><a class="cta" href="#em-breve">O que vem aí no Plenário</a></p>
     </div>
     <figure class="hero-hemi">
       <svg viewBox={`0 0 ${H.largura} ${H.altura}`} aria-hidden="true" focusable="false">{lugaresH.map((l) => <circle cx={l.x} cy={l.y} r={H.raioLugar} fill={l.cor} style={`animation-delay:${l.d}ms`} />)}</svg>
@@ -44,15 +52,32 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
     <dl class="numeros" tabindex="0" aria-label={`Números até ${fmtData(meta.max_data_fase)}`}>{NUMEROS.map(([n, t]) => <div><dt>{t}</dt><dd data-n={n}>{n.toLocaleString('pt-PT')}</dd></div>)}</dl>
   </div></section>
 
-  <div class="tabs" id="separadores" role="tablist" aria-label="Secções da página inicial" hidden>
-    <button type="button" role="tab" id="t-propostas" aria-controls="p-propostas" aria-selected="true">Explorar propostas</button>
-    <button type="button" role="tab" id="t-a-seguir" aria-controls="p-a-seguir" aria-selected="false" tabindex="-1">O que vem a seguir</button>
-  </div>
+  <section id="em-breve" class="sec" aria-labelledby="h-breve">
+    <h2 id="h-breve">Em breve no Plenário</h2>
+    <p class="mut">Agenda Parlamentar da Assembleia: o que vai a debate e a votos nos próximos dias.</p>
+    {!agenda.disponivel ? <p class="mut">A Agenda Parlamentar não está disponível neste momento. Consulte-a em <a href="https://agenda.parlamento.pt" rel="noopener">agenda.parlamento.pt</a>.</p>
+      : emBreve.length === 0 ? <p class="mut">A Agenda Parlamentar não tem reuniões plenárias nos próximos dias.</p>
+      : <ul class="ag-cartoes">{emBreve.map((d) => <li class="ag-cartao"><div class="ag-topo"><strong>{diaPt(d.dia)}</strong><span class={d.votacoes ? 'selo ag-vot' : 'selo'}>{d.votacoes ? 'Com votações' : 'Debate'}</span></div>
+        {d.iniciativas.length > 0 ? <ul class="ag-lista">{d.iniciativas.slice(0, MAX_AG).map((p) => <li><a href={`/p/${p.id}/`}>{p.tipo} {p.numero}</a> · {p.titulo}</li>)}</ul> : <p class="mut pequeno">Sem propostas deste site identificadas na ordem do dia.</p>}
+        {d.iniciativas.length > MAX_AG && <p class="mut pequeno">E mais {d.iniciativas.length - MAX_AG} na <a href="/novidades/">lista completa</a>.</p>}</li>)}</ul>}
+    <p class="pequeno"><a href="/novidades/">Ver a agenda completa e o que mexeu nos últimos dias</a></p>
+  </section>
 
-  <section id="p-propostas" role="tabpanel" aria-labelledby="t-propostas" tabindex="-1">
-    <h2 class="visually-hidden" id="propostas">Propostas da XVII Legislatura</h2>
+  <section id="explorar" class="sec" aria-labelledby="propostas">
+    <h2 id="propostas">Explorar propostas</h2>
     <p class="mut pequeno">Dados até {fmtData(meta.max_data_fase)}. Consultados à Assembleia em {consulta(meta).texto}.</p>
-    <form id="filtros" class="filtros" aria-label="Filtrar propostas" onsubmit="return false" data-partidos={JSON.stringify(partidos)} data-ref={meta.max_data_fase}>
+    <ul class="chips" id="chips" aria-label="Estado da proposta" data-estados={JSON.stringify(estadosComCasos)}></ul>
+    <details class="pequeno glossario"><summary>O que significa cada estado</summary>
+      <ul>
+        <li><strong>Em curso:</strong> ainda sem decisão final da Assembleia.</li>
+        <li><strong>Aprovada / Rejeitada:</strong> decisão final (votação final global, ou votação única quando não há outra).</li>
+        <li><strong>Retirada:</strong> o proponente retirou a iniciativa.</li>
+        <li><strong>Prejudicada:</strong> a Assembleia considera que a iniciativa perdeu o objeto, por exemplo por já ter sido decidida matéria idêntica, e não chega a ser votada no mérito. {semCasos.includes('Prejudicada') ? 'Nesta legislatura ainda não há casos, por isso o estado não aparece nos filtros.' : ''}</li>
+      </ul>
+      <p class="mut">Regras completas na <a href="/metodologia/">metodologia</a>; os termos do Parlamento estão em <a href="/como-funciona-o-parlamento/">Como funciona o Parlamento</a>. O registo oficial prevalece.</p>
+    </details>
+
+    <form id="filtros" class="filtros" aria-label="Filtrar propostas" onsubmit="return false" data-partidos={JSON.stringify(partidos)} data-ref={meta.max_data_fase} data-agenda={JSON.stringify(proxPorId)}>
       <label>Pesquisar<input type="search" id="f-q" placeholder="Título, comissão ou número (ex.: 1356)" autocomplete="off" /></label>
       <div class="grelha">
         <div class="campo"><span class="rot" id="l-autor">Proponente</span><div class="multi" id="m-autor"></div></div>
@@ -75,17 +100,6 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
     </form>
     <ul class="ativos" id="ativos" aria-label="Filtros ativos" hidden></ul>
 
-    <ul class="chips" id="chips" aria-label="Estado da proposta" data-estados={JSON.stringify(estadosComCasos)}></ul>
-    <details class="pequeno glossario"><summary>O que significa cada estado</summary>
-      <ul>
-        <li><strong>Em curso:</strong> ainda sem decisão final da Assembleia.</li>
-        <li><strong>Aprovada / Rejeitada:</strong> decisão final (votação final global, ou votação única quando não há outra).</li>
-        <li><strong>Retirada:</strong> o proponente retirou a iniciativa.</li>
-        <li><strong>Prejudicada:</strong> a Assembleia considera que a iniciativa perdeu o objeto, por exemplo por já ter sido decidida matéria idêntica, e não chega a ser votada no mérito. {semCasos.includes('Prejudicada') ? 'Nesta legislatura ainda não há casos, por isso o estado não aparece nos filtros.' : ''}</li>
-      </ul>
-      <p class="mut">Regras completas na <a href="/metodologia/">metodologia</a>; os termos do Parlamento estão em <a href="/como-funciona-o-parlamento/">Como funciona o Parlamento</a>. O registo oficial prevalece.</p>
-    </details>
-
     <div class="barra">
       <p id="resumo" role="status" aria-live="polite" class="mut pequeno" tabindex="-1">A carregar propostas…</p>
       <div class="barra-dir">
@@ -99,8 +113,12 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
     <noscript><p class="card">Para filtrar é necessário JavaScript. Sem ele, use a <a href="/sitemap.xml">lista completa de páginas</a>.</p></noscript>
   </section>
 
-  <section id="p-a-seguir" role="tabpanel" aria-labelledby="t-a-seguir" tabindex="-1">
-    <h2 class="so-sem-js">O que vem a seguir</h2>
+  <section class="faixa-partidos" aria-labelledby="h-part"><div class="faixa-in">
+    <div><h2 id="h-part">Os partidos em números</h2><p class="mut">Quem propõe, como vota e em que coincide: contagens a partir dos dados abertos, sem rankings e com o método sempre visível.</p></div>
+    <a class="cta cta-pri" href="/partidos-em-numeros/">Ver as estatísticas</a></div></section>
+
+  <section id="a-seguir" class="sec" aria-labelledby="h-seguir">
+    <h2 id="h-seguir" class="visually-hidden">O que vem a seguir</h2>
     <OQueVemASeguir />
   </section>
 
@@ -116,6 +134,7 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .hero-hemi circle { transform-box:fill-box; transform-origin:center; animation:lugar .5s cubic-bezier(.2,.8,.3,1) backwards; transition:transform .2s cubic-bezier(.3,1.6,.5,1), filter .2s; } .hero-hemi circle:hover { transform:scale(2); filter:drop-shadow(0 0 5px rgba(127,214,220,.9)) brightness(1.5); }
   @keyframes lugar { from { opacity:0; transform:scale(.2); } to { opacity:1; transform:scale(1); } }
   @media (min-width: 56rem) { .hero { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; padding-top:2.2rem; } .hero-hemi { display:block; } .numeros { grid-column:1/-1; } }
+  @media (min-width: 56rem) { .hero { padding-top:3.2rem; padding-bottom:1.6rem; gap:.4rem 3rem; } .hero h1 { font-size:clamp(2.4rem,1rem + 2.6vw,3.4rem); margin:.7rem 0 1.1rem; } .car .slide { font-size:1.2rem !important; } .hero-faixa .numeros { margin-top:1.6rem; } .hero-faixa .numeros > div { padding:1.1rem 1.3rem; border-radius:16px; } .hero-faixa .numeros dd { font-size:2.5rem; font-weight:800; letter-spacing:-.03em; } .hero-hemi figcaption strong { font-size:2.7rem; } }
   .hero-faixa :focus-visible { outline-color:#7fd6dc; }
   .hero-faixa .numeros > div { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16); transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
   .hero-faixa .numeros > div:hover { transform:translateY(-3px); border-color:#7fd6dc; box-shadow:0 10px 26px rgba(0,0,0,.35), 0 0 0 1px rgba(127,214,220,.45); }
@@ -138,13 +157,21 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .car .dots button:hover::before, .car .dots button:focus-visible::before { opacity:1; background:var(--pri); transform:scale(1.5); }
   .car .dots button[aria-current="true"]::before { background:var(--pri); opacity:1; width:22px; }
   @media (prefers-reduced-motion: reduce) { .car .slide, .car .dots button::before { transition:none; } }
-  /* separadores */
-  .tabs { display:flex; gap:.25rem; border-bottom:1px solid var(--bd); margin:0 0 1rem; } .tabs[hidden] { display:none; }
-  .tabs [role="tab"] { font:inherit; font-weight:600; padding:.7rem 1.1rem; min-height:44px; border:1px solid transparent; border-bottom:0; border-radius:10px 10px 0 0; background:none; color:var(--mut); margin-bottom:-1px; flex:1 1 0; }
-  @media (min-width: 40rem) { .tabs [role="tab"] { flex:0 0 auto; } }
-  .tabs [role="tab"]:hover { color:var(--fg); border-color:transparent; }
-  .tabs [role="tab"][aria-selected="true"] { background:var(--sel); color:var(--fg); border-color:var(--bd); border-bottom:3px solid var(--pri); }
-  .tabs-js .so-sem-js { display:none; } [role="tabpanel"][hidden] { display:none; }
+  /* secções da página inicial (uma só página, com âncoras) */
+  .sec { scroll-margin-top:5.5rem; margin:0 0 2.2rem; } .sec > h2 { font-size:1.45rem; letter-spacing:-.02em; margin:1.8rem 0 .3rem; }
+  .eyebrow { display:flex; align-items:center; gap:.55rem; margin:.2rem 0 0; font-size:.78rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#7fd6dc; }
+  .pulso { width:9px; height:9px; border-radius:50%; background:#7fd6dc; flex:none; animation:bater 2.2s ease-in-out infinite; } @keyframes bater { 0%,100% { transform:scale(1); opacity:.9; } 50% { transform:scale(1.35); opacity:.45; } }
+  .ctas { display:flex; flex-wrap:wrap; gap:.6rem; margin:.2rem 0 1rem; }
+  a.cta { display:inline-flex; align-items:center; min-height:48px; padding:0 1.3rem; border-radius:12px; border:1px solid rgba(255,255,255,.35); color:#fff; font-weight:600; text-decoration:none; transition:transform .2s ease, background-color .2s ease; } a.cta:hover { transform:translateY(-2px); border-color:#7fd6dc; }
+  a.cta.cta-pri { background:#7fd6dc; border-color:#7fd6dc; color:#06292b; font-weight:700; }
+  .faixa-partidos { margin:0 0 2.2rem; background:var(--sec,var(--card)); border:1px solid var(--bd); border-radius:16px; } .faixa-in { display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:space-between; padding:1.4rem 1.5rem; } .faixa-in h2 { margin:0 0 .3rem; font-size:1.3rem; } .faixa-in p { margin:0; max-width:36rem; }
+  .faixa-partidos a.cta { background:var(--pri); border-color:var(--pri); color:var(--pri-fg); }
+  .ag-cartoes { list-style:none; margin:1rem 0 .6rem; padding:0; display:grid; gap:.8rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+  .ag-cartao { background:var(--card); border:1px solid var(--bd); border-radius:14px; padding:1rem 1.1rem; transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; } .ag-cartao:hover { transform:translateY(-3px); border-color:var(--pri); box-shadow:0 12px 30px rgba(11,110,117,.16); }
+  .ag-topo { display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; } .ag-topo .selo.ag-vot { border-color:var(--pri); color:var(--pri); background:var(--sel); }
+  .ag-lista { list-style:none; margin:.8rem 0 0; padding:0; display:grid; gap:.5rem; font-size:.92rem; line-height:1.4; } .ag-lista a { display:inline-block; padding:.6rem 0; margin:-.6rem 0; font-weight:600; }
+  @media (prefers-reduced-motion: reduce) { .pulso { animation:none; } .ag-cartao, a.cta { transition:none; } .ag-cartao:hover, a.cta:hover { transform:none; } }
+  @media print { .ctas, .eyebrow, #em-breve, .faixa-partidos { display:none !important; } }
   /* filtros: grelha de 2 colunas iguais (1 coluna em ecrã estreito); todos os campos com a mesma altura */
   .filtros { display:grid; gap:.6rem; }
   .grelha { display:grid; gap:.6rem; grid-template-columns:repeat(2,minmax(0,1fr)); } .mais .grelha { padding:.2rem 0 .4rem; }
@@ -204,6 +231,6 @@ const NUMEROS = [[indice.length, 'propostas na XVII Legislatura'], [novas30, 'en
   .meta .m-prop { color:var(--fg); }
   .pag { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem; margin:.9rem 0; } .pag[hidden] { display:none; }
   .pag button { min-width:44px; padding:.4rem .9rem; } .pag button:disabled { opacity:.45; cursor:default; } .pag .atual { padding:0 .5rem; color:var(--mut); }
-  #p-propostas:focus, #p-a-seguir:focus, #resumo:focus { outline:none; }
-  @media (max-width: 40rem) { .numeros { margin:.5rem -16px .7rem; scroll-padding:0 16px; } .car { margin-bottom:.4rem; } .hero h1 { margin:.2rem 0 .4rem; } .barra { gap:.3rem; } .barra-dir { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:.5rem; } label.pp { flex-direction:column; align-items:stretch; gap:.15rem; } label.pp select { width:100%; } #f-limpar { grid-column:1/-1; } .tabs [role="tab"] { padding:.5rem .3rem; font-size:.95rem; } .tabs { margin-bottom:.6rem; } .chips { margin-top:.4rem; } .grelha { gap:.4rem; } }
+  #resumo:focus { outline:none; }
+  @media (max-width: 40rem) { .numeros { margin:.5rem -16px .7rem; scroll-padding:0 16px; } .car { margin-bottom:.4rem; } .hero h1 { margin:.2rem 0 .4rem; } .barra { gap:.3rem; } .barra-dir { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:.5rem; } label.pp { flex-direction:column; align-items:stretch; gap:.15rem; } label.pp select { width:100%; } #f-limpar { grid-column:1/-1; } .chips { margin-top:.4rem; } .grelha { gap:.4rem; } }
 </style>
